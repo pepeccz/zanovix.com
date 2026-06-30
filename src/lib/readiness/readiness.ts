@@ -160,7 +160,7 @@ const SERVICE_META: Record<
 > = {
   geo: { label: 'Ver tu visibilidad en IA', href: '/servicios/visibilidad-en-ia' },
   software: { label: 'Ver software a medida', href: '/servicios/software-a-medida' },
-  auditoria: { label: 'Ver auditoría AI Readiness', href: '/servicios/auditoria-ai-readiness' },
+  auditoria: { label: 'Ver auditoría AI Readiness', href: '/diagnostico' },
 }
 
 /**
