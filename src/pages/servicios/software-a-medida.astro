@@ -54,39 +54,52 @@ const incluye = [
     </header>
 
     <!-- ── Esbozo de automatización: la prueba en vivo (pieza central) ── -->
-    <section class="svc__sim" aria-labelledby="sim-title">
-      <p class="svc__sim-tag">Pre-diagnóstico gratis · lo hace una IA en 1 minuto</p>
-      <h2 id="sim-title" class="display svc__sim-title">
-        ¿Qué se podría automatizar?
-      </h2>
-      <p class="svc__sim-lede">
-        Describe una tarea que repites cada día. Le preguntamos en vivo a una IA
-        qué parte se podría automatizar y qué parte no. Es una orientación
-        gratis a partir de lo que cuentas, no el diagnóstico ni un presupuesto.
-      </p>
-      <AutomationSketch client:visible />
-      <noscript>
-        <p class="svc__sim-noscript">
-          El esbozo en vivo necesita JavaScript activado. Si lo prefieres,
-          cuéntanos la tarea en <a href="/contacto">contacto</a> y la miramos
-          contigo.
-        </p>
-      </noscript>
+    <section class="svc__sim svc__sim--wide" aria-labelledby="sim-title">
+      <div class="svc__sim-inner">
+        <div class="svc__sim-left">
+          <p class="svc__sim-tag">Pre-diagnóstico gratis · lo hace una IA en 1 minuto</p>
+          <h2 id="sim-title" class="display svc__sim-title">
+            ¿Qué se podría automatizar?
+          </h2>
+          <p class="svc__sim-lede">
+            Describe una tarea que repites cada día. Le preguntamos en vivo a una IA
+            qué parte se podría automatizar y qué parte no. Es una orientación
+            gratis a partir de lo que cuentas, no el diagnóstico ni un presupuesto.
+          </p>
+        </div>
+        <div class="svc__sim-right">
+          <AutomationSketch client:visible />
+          <noscript>
+            <p class="svc__sim-noscript">
+              El esbozo en vivo necesita JavaScript activado. Si lo prefieres,
+              cuéntanos la tarea en <a href="/contacto">contacto</a> y la miramos
+              contigo.
+            </p>
+          </noscript>
+        </div>
+      </div>
     </section>
 
-    <section class="svc__block" aria-labelledby="que-es" data-reveal>
-      <h2 id="que-es" class="svc__h2">Qué es y para quién</h2>
-      <p class="svc__body">
-        Software hecho a medida de cómo trabajas tú: la herramienta que te falta
-        para dejar de pelear con hojas de cálculo, correos y tareas repetidas.
-        Donde la IA ayuda de verdad, la metemos por dentro; donde no, la
-        dejamos fuera.
-      </p>
-      <p class="svc__body">
-        Para equipos que han crecido a base de parches y notan que el proceso ya
-        no se sostiene a mano. Si lo tuyo es muy concreto, mejor: cuanto más
-        específico, más se nota la diferencia frente a una plantilla genérica.
-      </p>
+    <section class="svc__block svc__block--wide-2col" id="que-es" aria-labelledby="que-es-h2" data-reveal>
+      <div class="svc__block-2col-inner">
+        <div class="svc__block-label-col">
+          <p class="svc__eyebrow">Qué es</p>
+        </div>
+        <div class="svc__block-content-col">
+          <h2 id="que-es-h2" class="svc__h2">Qué es y para quién</h2>
+          <p class="svc__body">
+            Software hecho a medida de cómo trabajas tú: la herramienta que te falta
+            para dejar de pelear con hojas de cálculo, correos y tareas repetidas.
+            Donde la IA ayuda de verdad, la metemos por dentro; donde no, la
+            dejamos fuera.
+          </p>
+          <p class="svc__body">
+            Para equipos que han crecido a base de parches y notan que el proceso ya
+            no se sostiene a mano. Si lo tuyo es muy concreto, mejor: cuanto más
+            específico, más se nota la diferencia frente a una plantilla genérica.
+          </p>
+        </div>
+      </div>
     </section>
 
     <!-- ── El proceso, antes y después ──────────────────────────────────
@@ -95,14 +108,16 @@ const incluye = [
      * único punto donde de verdad hace falta tu criterio. La persona no
      * desaparece, se reubica. Sin cifras de horas inventadas (vetos vigentes).
      -->
-    <section class="svc__block" aria-labelledby="antes-despues" data-reveal>
-      <h2 id="antes-despues" class="svc__h2">El mismo proceso, antes y después</h2>
-      <p class="svc__body">
+    <section class="svc__block svc__block--wide-diagram" id="antes-despues" aria-labelledby="antes-despues-h2" data-reveal>
+      <h2 id="antes-despues-h2" class="svc__h2 svc__block--wide-diagram__title">El mismo proceso, antes y después</h2>
+      <p class="svc__body svc__block--wide-diagram__lede">
         Automatizar bien no es quitar a la persona de en medio. Es quitarle el
         trabajo mecánico y dejarla justo donde aporta: decidiendo, con todo ya
         preparado.
       </p>
-      <BeforeAfterFlow tone="paper" />
+      <div class="svc__block--wide-diagram__flow">
+        <BeforeAfterFlow tone="paper" />
+      </div>
     </section>
 
     <!-- ── Pausa de marca (forest): cómo construimos ───────────────────
@@ -146,26 +161,101 @@ const incluye = [
       </div>
     </section>
 
-    <section class="svc__cta" aria-labelledby="cta">
-      <h2 id="cta" class="display svc__cta-title">¿Qué te quita el tiempo?</h2>
-      <p class="svc__cta-lede">
-        Esto empieza por el diagnóstico: miramos tu proceso entero antes de
-        construir nada y decidimos si una herramienta a medida tiene sentido.
-        Si seguimos, puede continuar con un acompañamiento mensual sin candado.
-      </p>
-      <a class="cta-primary" href="/diagnostico" data-open-contact data-contact-origin="reservar-diagnostico">Reservar diagnóstico</a>
-      <p class="cta-fallback">
-        Si lo prefieres, escríbenos directo a
-        <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
-      </p>
+    <section class="svc__cta svc__cta--forest" aria-labelledby="cta">
+      <div class="svc__cta-inner">
+        <h2 id="cta" class="display svc__cta-title">¿Qué te quita el tiempo?</h2>
+        <p class="svc__cta-lede">
+          Esto empieza por el diagnóstico: miramos tu proceso entero antes de
+          construir nada y decidimos si una herramienta a medida tiene sentido.
+          Si seguimos, puede continuar con un acompañamiento mensual sin candado.
+        </p>
+        <a class="cta-primary" href="/diagnostico" data-open-contact data-contact-origin="reservar-diagnostico">Reservar diagnóstico</a>
+        <p class="cta-fallback">
+          Si lo prefieres, escríbenos directo a
+          <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
+        </p>
+      </div>
     </section>
   </article>
 </PageLayout>
 
 <style>
-  /* Break the "Qué incluye" section out to the wide container width while
-   * keeping the rest of the article at the narrow container (~720px).
-   * Classic full-bleed breakout: center on viewport, cap at wide container. */
+  /* ── Block 2: AutomationSketch — wide breakout + asymmetric 2-col ──── */
+  .svc__sim--wide {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--container-wide), 100vw);
+    padding-left: var(--spacing-section-x);
+    padding-right: var(--spacing-section-x);
+  }
+  .svc__sim-inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 880px) {
+    .svc__sim-inner {
+      grid-template-columns: minmax(0, 22rem) 1fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+  /* Left column: cap the lede width so it doesn't over-stretch at wide */
+  .svc__sim-left .svc__sim-lede {
+    max-width: 42ch;
+  }
+
+  /* ── Block 3: "Qué es y para quién" — wide breakout + asymmetric 2-col */
+  .svc__block--wide-2col {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--container-wide), 100vw);
+    padding-left: var(--spacing-section-x);
+    padding-right: var(--spacing-section-x);
+  }
+  .svc__block-2col-inner {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  @media (min-width: 880px) {
+    .svc__block-2col-inner {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .svc__block-label-col {
+      padding-top: 0.25rem; /* optical alignment with h2 */
+    }
+  }
+
+  /* ── Block 4: "Antes y después" — wide breakout, diagram spans full width */
+  .svc__block--wide-diagram {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--container-wide), 100vw);
+    padding-left: var(--spacing-section-x);
+    padding-right: var(--spacing-section-x);
+  }
+  .svc__block--wide-diagram__title {
+    max-width: 40ch;
+  }
+  .svc__block--wide-diagram__lede {
+    max-width: 65ch;
+  }
+  /* BeforeAfterFlow wrapper: let it span the full wide container */
+  .svc__block--wide-diagram__flow {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    width: 100%;
+  }
+
+  /* ── Block 5: "Pausa de marca" — global already handles full-bleed forest;
+   * no override needed for the band itself. The global .svc__pause rule uses
+   * margin-inline: calc(50% - 50vw) which achieves the same full-bleed effect.
+   * The background and text colors are already set in global.css. ────────── */
+
+  /* ── Block 6: "Qué incluye" — existing wide/asymmetric styles (kept) ─── */
   .svc__incluye-wide {
     position: relative;
     left: 50%;
@@ -229,5 +319,50 @@ const incluye = [
     .svc__incluye-item:first-child {
       border-top: 1px solid var(--color-rule);
     }
+  }
+
+  /* ── Block 7: CTA — full-bleed forest band ──────────────────────────── */
+  .svc__cta--forest {
+    /* Full-bleed breakout, same technique as .svc__pause in global.css */
+    margin-inline: calc(50% - 50vw);
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    /* Override global .svc__cta border and margin */
+    border-top: none;
+    background-color: var(--color-forest);
+  }
+  .svc__cta-inner {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  /* Text colors for forest surface */
+  .svc__cta--forest .svc__cta-title {
+    color: var(--paper-on-dark);
+  }
+  .svc__cta--forest .svc__cta-lede {
+    color: var(--paper-on-dark-soft);
+  }
+  /* Primary button on forest surface: solid teal-deep so it reads on dark bg */
+  .svc__cta--forest .cta-primary {
+    background-color: var(--color-teal-deep);
+    color: var(--paper-on-dark);
+    border-color: transparent;
+  }
+  .svc__cta--forest .cta-primary:hover {
+    background-color: var(--color-teal);
+  }
+  .svc__cta--forest .cta-primary:focus-visible {
+    outline-color: var(--color-teal-bright, var(--color-teal));
+  }
+  /* Fallback mailto link on forest surface */
+  .svc__cta--forest .cta-fallback {
+    color: var(--paper-on-dark-mute);
+  }
+  .svc__cta--forest .cta-fallback a {
+    color: var(--paper-on-dark);
+    text-decoration-color: var(--color-teal-deep);
+  }
+  .svc__cta--forest .cta-fallback a:hover {
+    text-decoration-color: var(--color-teal);
   }
 </style>
