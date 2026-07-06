@@ -2,7 +2,7 @@
 
 Sitio web institucional de Zanovix — IA aplicada a empresas.
 
-> **Estado:** v2, en construcción. Stack: Astro 5 + Node adapter + Docker.
+> **Estado:** v2, en construcción. Stack: Astro 6 + Node adapter + Docker.
 > El v0 anterior (Next.js 15 + Shadcn) vive en la branch `archive/v0-shadcn-landing`.
 
 ## Para qué sirve
