@@ -33,12 +33,16 @@ interface Props {
   showCompanion?: boolean
   /** Per-page JSON-LD schema object(s). Forwarded to Base.astro's head slot. */
   jsonLd?: object | object[]
+  /** Imagen social (Open Graph / Twitter). Forwarded a Base.astro. */
+  image?: string
+  /** Tipo Open Graph. Forwarded a Base.astro. */
+  ogType?: string
 }
 
-const { title, description, page = '', jsonLd } = Astro.props
+const { title, description, page = '', jsonLd, image, ogType } = Astro.props
 ---
 
-<Base title={title} description={description} page={page}>
+<Base title={title} description={description} page={page} image={image} ogType={ogType}>
   <!-- Per-page JSON-LD schema forwarded to Base.astro's named head slot -->
   {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((obj) => (
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(obj)} />
@@ -75,6 +79,14 @@ const { title, description, page = '', jsonLd } = Astro.props
           <ul class="flex list-none gap-6 m-0 p-0 flex-wrap">
             <li>
               <a
+                href="/diagnostico"
+                class="font-[var(--font-brand)] text-[var(--text-eyebrow)] text-[var(--ink-mute-strong)] no-underline uppercase tracking-widest hover:text-[var(--color-ink)] transition-colors duration-200"
+              >
+                Diagnóstico
+              </a>
+            </li>
+            <li>
+              <a
                 href="/manifiesto"
                 class="font-[var(--font-brand)] text-[var(--text-eyebrow)] text-[var(--ink-mute-strong)] no-underline uppercase tracking-widest hover:text-[var(--color-ink)] transition-colors duration-200"
               >
@@ -103,7 +115,7 @@ const { title, description, page = '', jsonLd } = Astro.props
                 target="_blank"
                 rel="noopener noreferrer"
                 class="font-[var(--font-brand)] text-[var(--text-eyebrow)] text-[var(--ink-mute-strong)] no-underline uppercase tracking-widest hover:text-[var(--color-ink)] transition-colors duration-200"
-                aria-label="GitHub de Zanovix (abre en nueva pestaña)"
+                aria-label="GitHub de Pepe Cabeza (abre en nueva pestaña)"
               >
                 GitHub
               </a>
