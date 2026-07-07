@@ -61,20 +61,24 @@ async function readBody(request: Request): Promise<RawCheckout> {
 // ─── Construccion de la URL de retorno (pagina de origen) ──────────────────
 
 /**
- * Pagina de detalle de la que vino la compra, segun el servicio validado.
- * Diagnostico tiene tiers (se preserva en la query); Auditoria no.
+ * URL de error hacia la pagina de detalle de la que vino la compra, segun el
+ * servicio validado. Orden de query params fijo: error primero, tier despues
+ * (?error=<code>&tier=<tier>), tal cual la cita literal del spec/design —
+ * antes el helper anterior anteponia tier por como componia las dos partes
+ * (detailPageUrl + withError), aunque el orden no afecta a la lectura via
+ * URLSearchParams en las paginas de detalle, se normaliza para que la URL
+ * generada coincida con el contrato documentado. Diagnostico preserva el
+ * tier (crudo si vino invalido, validado en el resto de casos); Auditoria
+ * nunca lleva tier.
  */
-function detailPageUrl(service: Service, tierId?: string): string {
-  if (service.code === 'ZNX-DIAG') {
-    return tierId ? `/tienda/diagnostico-ia?tier=${encodeURIComponent(tierId)}` : '/tienda/diagnostico-ia'
+function errorRedirectUrl(service: Service, code: string, tierId?: string): string {
+  const base = service.code === 'ZNX-DIAG' ? '/tienda/diagnostico-ia' : '/tienda/auditoria-visibilidad-ia'
+  const params = new URLSearchParams()
+  params.set('error', code)
+  if (service.code === 'ZNX-DIAG' && tierId) {
+    params.set('tier', tierId)
   }
-  return '/tienda/auditoria-visibilidad-ia'
-}
-
-/** Anade ?error=<code> (o &error=<code> si ya hay query) a una URL relativa. */
-function withError(url: string, code: string): string {
-  const separator = url.includes('?') ? '&' : '?'
-  return `${url}${separator}error=${encodeURIComponent(code)}`
+  return `${base}?${params.toString()}`
 }
 
 // ─── Handler ────────────────────────────────────────────────────────────────
@@ -97,15 +101,13 @@ export const POST: APIRoute = async ({ request, site, redirect }) => {
   // invalido) en la redireccion, para no perder la seleccion del comprador.
   const tier = findTier(service, body.tier)
   if (!tier) {
-    return redirect(withError(detailPageUrl(service, body.tier), 'invalid_service'), 303)
+    return redirect(errorRedirectUrl(service, 'invalid_service', body.tier), 303)
   }
 
   // A partir de aqui service/tier ya son validos: toda redireccion de error
   // usa el tier validado (no el crudo).
-  const origin = detailPageUrl(service, tier.id)
-
   if (!body.consent) {
-    return redirect(withError(origin, 'consent_required'), 303)
+    return redirect(errorRedirectUrl(service, 'consent_required', tier.id), 303)
   }
 
   try {
@@ -155,9 +157,17 @@ export const POST: APIRoute = async ({ request, site, redirect }) => {
     }
 
     return redirect(session.url, 303)
-  } catch {
+  } catch (err) {
     // Stripe inalcanzable, env mal configurada, o cualquier otro fallo: no se
     // cobra y no se deja un estado ambiguo. Catch-all unico (spec Rev 4).
-    return redirect(withError(origin, 'stripe_unavailable'), 303)
+    // Visibilidad operativa (micro-fix, sin datos sensibles): nunca se loguea
+    // STRIPE_SECRET_KEY ni el idempotency_token, solo lo minimo para poder
+    // diagnosticar el fallo de pago en los logs del servidor.
+    console.error('[checkout] fallo al crear la sesion de Stripe', {
+      service_code: service.code,
+      tier: tier.id,
+      error: err instanceof Error ? err.message : String(err),
+    })
+    return redirect(errorRedirectUrl(service, 'stripe_unavailable', tier.id), 303)
   }
 }
