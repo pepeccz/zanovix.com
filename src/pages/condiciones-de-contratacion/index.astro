@@ -1,0 +1,318 @@
+---
+/**
+ * condiciones-de-contratacion/index.astro — condiciones de venta de /tienda
+ *
+ * Cubre lo que exige la spec (dominio terms-of-sale, requirement "Condiciones
+ * de Contratacion Page"): identificacion del vendedor, tratamiento de precio
+ * e IVA, forma de pago, plazos de ejecucion/entrega, derecho de desistimiento
+ * de 14 dias (art. 71 y ss. TRLGDCU) y el texto de renuncia expresa del
+ * art. 103.a TRLGDCU que se recoge via la casilla de consentimiento del
+ * checkout (ver auditoria-visibilidad-ia.astro / diagnostico-ia.astro).
+ *
+ * Tambien deja constancia de que la prueba de esa renuncia es la metadata de
+ * la sesion de Stripe (`consent_withdrawal_waiver: 'true'`, `consent_ts` en
+ * ISO) creada por src/pages/api/checkout.ts — sin IP ni User-Agent
+ * (minimizacion de datos, ver design ADR-4 / Interfaces).
+ *
+ * BD-3 (tasks #7555): pendiente de revision por un abogado antes de que la
+ * tienda cobre con clave Stripe LIVE. Esta version se publica en BORRADOR,
+ * marcado de forma visible en la propia pagina (ver .draft-notice mas abajo)
+ * — no debe tratarse como asesoramiento legal validado hasta esa revision.
+ */
+import PageLayout from '../../layouts/PageLayout.astro'
+---
+
+<PageLayout
+  title="Condiciones de contratación · Zanovix"
+  description="Condiciones de venta de los servicios comprables en la tienda de Zanovix: precio e IVA, forma de pago, plazos, derecho de desistimiento y renuncia expresa (art. 103.a TRLGDCU)."
+  page="condiciones-de-contratacion"
+>
+  <!-- ── Aviso de borrador (BD-3, pendiente de abogado) ────────────── -->
+  <div class="draft-notice" aria-label="Aviso sobre el estado de esta página">
+    <p class="draft-notice__tag">Borrador · pendiente de revisión legal</p>
+    <p class="draft-notice__body">
+      Este texto lo hemos redactado nosotros a partir de la normativa aplicable,
+      pero todavía no lo ha revisado un abogado. Mientras esto no se actualice,
+      no lo trates como asesoramiento legal validado. Si tienes dudas antes de
+      comprar, escríbenos primero.
+    </p>
+  </div>
+
+  <!-- ── Intro ─────────────────────────────────────────────────────── -->
+  <section class="lead" aria-labelledby="lead-title">
+    <h1 id="lead-title" class="display lead__title">Condiciones de contratación</h1>
+    <p class="lead__body">
+      Estas son las condiciones que aplican cuando compras uno de los servicios
+      de pago único que se venden en <a href="/tienda">la tienda</a>: la
+      Auditoría de Visibilidad IA y el Diagnóstico IA + Roadmap. No sustituyen
+      al <a href="/aviso-legal">aviso legal</a> ni a la
+      <a href="/privacidad">política de privacidad</a>, que siguen aplicando.
+    </p>
+  </section>
+
+  <!-- ── 1. Identificación del vendedor ──────────────────────────────── -->
+  <section class="block" aria-labelledby="vendedor-title">
+    <h2 id="vendedor-title" class="display block__title">1. Identificación del vendedor</h2>
+    <p class="block__body">
+      El vendedor es Pepe Cabeza Cruz (NIF 77429548W), trabajador autónomo que
+      opera bajo el nombre comercial Zanovix, con domicilio en Urb. Haza del
+      Algarrobo, 50, 29650 Mijas (Málaga). Puedes escribir a
+      <a href="mailto:info@zanovix.com">info@zanovix.com</a> o consultar la
+      identificación completa en el <a href="/aviso-legal">aviso legal</a>.
+    </p>
+  </section>
+
+  <!-- ── 2. Precio, IVA y forma de pago ──────────────────────────────── -->
+  <section class="block" aria-labelledby="precio-title">
+    <h2 id="precio-title" class="display block__title">2. Precio, IVA y forma de pago</h2>
+    <p class="block__body">
+      Cada servicio comprable muestra en su propia página el precio neto, el
+      21&nbsp;% de IVA desglosado aparte y el total bruto, que es el importe
+      que realmente se cobra. Los precios vigentes están siempre en
+      <a href="/tienda">la tienda</a>; esta página no los repite para no
+      quedarse desactualizada si cambian.
+    </p>
+    <p class="block__body">
+      El pago se procesa mediante Stripe, con tarjeta, en un pago único (no
+      hay suscripción ni pagos recurrentes en estos dos servicios). Zanovix no
+      ve ni almacena el número de tu tarjeta: lo gestiona Stripe directamente.
+      Para las facturas a empresa o autónomo, Stripe te pide el NIF/CIF durante
+      el pago.
+    </p>
+  </section>
+
+  <!-- ── 3. Ejecución del servicio y plazos ──────────────────────────── -->
+  <section class="block" aria-labelledby="ejecucion-title">
+    <h2 id="ejecucion-title" class="display block__title">3. Ejecución del servicio y plazos</h2>
+    <p class="block__body">
+      Al completar el pago, empezamos a preparar tu servicio antes de que acabe
+      el plazo legal de desistimiento (ver punto 4): así lo autorizas
+      expresamente al marcar la casilla de consentimiento en el formulario de
+      compra. Nos ponemos en contacto contigo para arrancar: en la Auditoría de
+      Visibilidad IA, para agendar la llamada donde te presentamos el informe;
+      en el Diagnóstico IA + Roadmap, para enviarte el cuestionario previo y
+      concretar la reunión de descubrimiento.
+    </p>
+    <p class="block__body">
+      No damos aquí una fecha fija de entrega para todos los casos: el plazo
+      concreto se acuerda contigo en ese primer contacto, porque depende de tu
+      disponibilidad y de la complejidad de tu caso. Si en algún momento el
+      plazo se retrasa por nuestra parte, te lo decimos con antelación.
+    </p>
+  </section>
+
+  <!-- ── 4. Derecho de desistimiento y renuncia expresa ──────────────── -->
+  <section class="block" aria-labelledby="desistimiento-title">
+    <h2 id="desistimiento-title" class="display block__title">4. Derecho de desistimiento y renuncia expresa</h2>
+    <p class="block__body">
+      Como consumidor, tienes derecho a desistir de la compra en un plazo de 14
+      días naturales desde la contratación, sin necesidad de justificarlo, de
+      acuerdo con el Real Decreto Legislativo 1/2007 (TRLGDCU).
+    </p>
+    <p class="block__body">
+      Ese derecho tiene una excepción legal cuando el servicio ya se ha
+      prestado por completo con tu autorización previa y expresa (art. 103.a
+      TRLGDCU): en ese caso, pierdes el derecho de desistimiento una vez el
+      servicio está terminado. Por eso, en el formulario de compra te pedimos
+      que marques una casilla con este texto exacto antes de pagar:
+    </p>
+    <blockquote class="waiver">
+      "Acepto las condiciones de contratación y solicito expresamente que el
+      servicio empiece antes de que acabe el plazo de desistimiento de 14
+      días, renunciando a ese derecho una vez completado (art. 103.a del
+      TRLGDCU)."
+    </blockquote>
+    <p class="block__body">
+      Si no marcas esa casilla, no procesamos el pago: el formulario te lo pide
+      como paso obligatorio, no como letra pequeña posterior.
+    </p>
+  </section>
+
+  <!-- ── 5. Prueba de la renuncia: qué guarda Stripe ─────────────────── -->
+  <section class="block" aria-labelledby="prueba-title">
+    <h2 id="prueba-title" class="display block__title">5. Prueba de la renuncia: qué guarda Stripe</h2>
+    <p class="block__body">
+      Cuando marcas la casilla y pagas, la sesión de Stripe que se crea guarda
+      dos datos como metadata: que aceptaste la renuncia
+      (<code>consent_withdrawal_waiver: 'true'</code>) y el momento exacto en
+      que lo hiciste (<code>consent_ts</code>, en formato ISO). Ese registro,
+      dentro del propio panel de Stripe, es la prueba que conservamos de tu
+      aceptación.
+    </p>
+    <p class="block__body">
+      Por minimización de datos, no guardamos tu dirección IP ni el
+      user-agent de tu navegador junto a ese consentimiento: solo el hecho de
+      que aceptaste y cuándo.
+    </p>
+  </section>
+
+  <!-- ── 6. Facturación ───────────────────────────────────────────────── -->
+  <section class="block" aria-labelledby="facturacion-title">
+    <h2 id="facturacion-title" class="display block__title">6. Facturación</h2>
+    <p class="block__body">
+      La factura no la emite Stripe: se genera manualmente a partir del pago
+      registrado en Stripe, usando el NIF/CIF que hayas facilitado durante el
+      checkout. Stripe sí te envía por email el justificante de cobro en el
+      momento del pago; la factura fiscal llega después, por el canal que
+      hayas indicado.
+    </p>
+  </section>
+
+  <!-- ── Cierre / contacto ──────────────────────────────────────────── -->
+  <section class="close" aria-labelledby="close-title">
+    <h2 id="close-title" class="display close__title">¿Alguna duda antes de comprar?</h2>
+    <p class="close__lede">
+      Escríbenos antes de pagar si algo no te queda claro. Preferimos
+      resolverlo antes que después.
+    </p>
+    <a class="cta-primary" href="/contacto" data-open-contact data-contact-origin="condiciones-de-contratacion">Escribirnos</a>
+    <p class="cta-fallback">
+      Si lo prefieres, escríbenos directo a
+      <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
+    </p>
+    <p class="close__meta">Málaga · ES · vendedor: Pepe Cabeza Cruz (Zanovix)</p>
+  </section>
+</PageLayout>
+
+<style>
+  /* ── Aviso de borrador (hairline, sin depender solo del color) ───── */
+  .draft-notice {
+    max-width: var(--container-narrow);
+    margin: var(--spacing-hero-y) auto 0;
+    padding: clamp(1rem, 2.5vw, 1.5rem) var(--spacing-section-x);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 10px;
+    background: var(--teal-faint);
+  }
+  .draft-notice__tag {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    margin: 0 0 0.5rem;
+  }
+  .draft-notice__body {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 64ch;
+  }
+
+  /* ── Intro ────────────────────────────────────────────────────── */
+  .lead {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .lead__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1.5rem;
+    max-width: 24ch;
+  }
+  .lead__body {
+    font-size: var(--text-lede);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .lead__body a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .lead__body a:hover {
+    text-decoration-color: var(--color-teal);
+  }
+
+  /* ── Bloques de contenido ─────────────────────────────────────── */
+  .block {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .block__title {
+    font-size: var(--text-h2);
+    color: var(--color-ink);
+    margin: 0 0 1.25rem;
+    max-width: 32ch;
+  }
+  .block__body {
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 64ch;
+    margin: 0 0 1.25rem;
+  }
+  .block__body:last-child {
+    margin-bottom: 0;
+  }
+  .block__body a,
+  .block__body code {
+    color: var(--color-ink);
+  }
+  .block__body a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .block__body a:hover {
+    text-decoration-color: var(--color-teal);
+  }
+  .block__body code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+
+  /* ── Cita textual de la renuncia (art. 103.a TRLGDCU) ────────────── */
+  .waiver {
+    max-width: 64ch;
+    margin: 0 0 1.25rem;
+    padding: clamp(1rem, 2vw, 1.25rem) clamp(1.1rem, 2.5vw, 1.5rem);
+    border-left: 3px solid var(--color-teal-deep);
+    background: var(--color-surface);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-ink);
+    font-style: italic;
+  }
+
+  /* ── Cierre ───────────────────────────────────────────────────── */
+  .close {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .close__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+    max-width: 20ch;
+  }
+  .close__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 2rem;
+  }
+  .close__meta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    margin: 1.75rem 0 0;
+  }
+</style>
