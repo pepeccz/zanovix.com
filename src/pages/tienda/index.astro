@@ -98,6 +98,9 @@ function priceLine(service: (typeof buyable)[number]): string {
                 <span>{priceLine(service)}</span>
                 <span class="list__go" aria-hidden="true">Ver y comprar →</span>
               </p>
+              <p class="list__price-note">
+                Importe bruto pendiente de verificación final con el gestor.
+              </p>
             </a>
           </li>
         ))
@@ -133,6 +136,18 @@ function priceLine(service: (typeof buyable)[number]): string {
 </PageLayout>
 
 <style>
+  /* Nota de precio bruto pendiente de verificacion (spec: Store Listing Page,
+   * "gross figures MUST be marked pending gestor/accountant verification").
+   * Mismo patron visual que `.detail__price-note` en las paginas de detalle
+   * (auditoria-visibilidad-ia.astro / diagnostico-ia.astro), adaptado al
+   * layout de tarjeta de listado: ocupa el ancho completo de la tarjeta.
+   */
+  .list__price-note {
+    grid-column: 1 / -1;
+    font-size: var(--text-eyebrow);
+    color: var(--ink-mute-strong);
+    margin: 0.35rem 0 0;
+  }
   .intro {
     max-width: var(--container-wide);
     margin: 0 auto;

@@ -128,7 +128,7 @@ Fuente: tasks "Blocking External Dependencies".
 
 | ID | Bloqueo | A qué afecta |
 |---|---|---|
-| BD-2 | Confirmación del gestor/contable de los importes brutos (Auditoría 471,90 €; Diagnóstico 726 / 1.089 / 1.815 €) | Cierra el aviso de "pendiente de verificación final con el gestor" en las páginas de detalle y el listado; bloquea la creación de los Price IDs **LIVE** (sección 1) y el go-live |
+| BD-2 | Confirmación del gestor/contable de los importes brutos (Auditoría 471,90 €; Diagnóstico 726 / 1.089 / 1.815 €) | El aviso "pendiente de verificación final con el gestor" ya figura junto al precio en las dos páginas de detalle y en el listado (`/tienda`); BD-2 confirma los importes brutos en sí, lo que permite retirar el aviso y crear los Price IDs **LIVE** (sección 1) para el go-live |
 | BD-3 | Revisión por un abogado (no-IA) del contenido de `/condiciones-de-contratacion` | Solo bloquea el go-live; la página ya existe y está publicada en estado de borrador marcado (`.draft-notice`), lista para esa revisión |
 
 - [ ] BD-2 confirmado por el gestor.
