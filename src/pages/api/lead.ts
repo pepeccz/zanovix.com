@@ -5,7 +5,7 @@
  * filtra bots y envia el lead por email via el modulo aislado de envio.
  *
  * Bajo output: 'server', SSR es el modo POR DEFECTO de todo el sitio; esta
- * ruta no necesito ningun opt-in especial. El `prerender = false` de mas
+ * ruta no necesita ningun opt-in especial. El `prerender = false` de mas
  * abajo es redundante con ese default (se deja solo como documentacion
  * explicita en el propio archivo, no cambia el comportamiento).
  *

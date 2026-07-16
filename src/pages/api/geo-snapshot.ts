@@ -7,7 +7,7 @@
  * GeoSnapshot. EL PRODUCTO ES LA HONESTIDAD: no se fabrica nada (ver geo.ts).
  *
  * Bajo output: 'server', SSR es el modo por defecto de todo el sitio; esta
- * ruta no necesito ningun opt-in especial mas alla del `prerender = false`
+ * ruta no necesita ningun opt-in especial mas alla del `prerender = false`
  * explicito de mas abajo (redundante con el default, se deja como
  * documentacion).
  *
