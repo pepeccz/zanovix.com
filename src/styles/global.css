@@ -1237,6 +1237,102 @@ h1, h2, h3, blockquote {
   text-decoration-color: var(--color-teal);
 }
 
+/* ── Lista whole-card-anchor (extraida de servicios/index.astro, ADR-1a) ──
+ * Patron de lista con hairlines: cada item es un <a> de tarjeta completa
+ * (whole-card anchor), sin card-grid ni sombra. Nacio en servicios/index.astro
+ * como <style> con scope de pagina; se extrae aqui porque /tienda necesita el
+ * mismo patron para sus tarjetas comprables (ver design ADR-1a) y duplicarlo
+ * habria creado exactamente el tipo de drift que este sistema evita en otros
+ * sitios. servicios/index.astro consume estas mismas clases globales ahora
+ * (su <style> local ya no las redefine).
+ */
+.list {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 var(--spacing-section-x);
+}
+.list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list__item {
+  border-top: 1px solid var(--color-rule);
+}
+.list__item:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.list__link {
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(1.5rem, 3vw, 2.75rem) 0;
+  text-decoration: none;
+  color: inherit;
+}
+@media (min-width: 760px) {
+  .list__link {
+    grid-template-columns: minmax(0, 24rem) 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+}
+.list__name {
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-size: var(--text-h2);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-ink);
+  margin: 0;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.list__lede {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin: 0;
+}
+.list__for {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+  font-family: var(--font-brand);
+  font-size: var(--text-eyebrow);
+  color: var(--ink-mute);
+  margin: 0.25rem 0 0;
+}
+.list__go {
+  color: var(--ink-mute-strong);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.list__link:hover .list__go,
+.list__link:focus-visible .list__go {
+  color: var(--color-teal-deep);
+}
+@media (min-width: 760px) {
+  .list__for {
+    justify-content: space-between;
+  }
+}
+/* Estado interactivo en todo el bloque enlazado */
+.list__link:hover .list__name,
+.list__link:focus-visible .list__name {
+  color: var(--color-teal-deep);
+}
+.list__link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .list__link:hover .list__go {
+    transform: translateX(3px);
+  }
+}
+
 /* ── CTA al formulario (cierres de pagina) ────────────────────────────
  * Boton primario que lleva a /contacto (el formulario). Reemplaza el mailto
  * gigante como via principal. El email directo queda como linea secundaria

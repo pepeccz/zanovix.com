@@ -205,93 +205,11 @@ const servicios = [
     margin: 0;
   }
 
-  /* ── Lista ────────────────────────────────────────────────────── */
-  .list {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--spacing-section-x);
-  }
-  .list__items {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .list__item {
-    border-top: 1px solid var(--color-rule);
-  }
-  .list__item:last-child {
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .list__link {
-    display: grid;
-    gap: 0.5rem;
-    padding: clamp(1.5rem, 3vw, 2.75rem) 0;
-    text-decoration: none;
-    color: inherit;
-  }
-  @media (min-width: 760px) {
-    .list__link {
-      grid-template-columns: minmax(0, 24rem) 1fr;
-      column-gap: clamp(2rem, 5vw, 5rem);
-      align-items: start;
-    }
-  }
-  .list__name {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h2);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-ink);
-    margin: 0;
-    transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .list__lede {
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 52ch;
-    margin: 0;
-  }
-  .list__for {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    align-items: baseline;
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    color: var(--ink-mute);
-    margin: 0.25rem 0 0;
-  }
-  .list__go {
-    color: var(--ink-mute-strong);
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .list__link:hover .list__go,
-  .list__link:focus-visible .list__go {
-    color: var(--color-teal-deep);
-  }
-  @media (min-width: 760px) {
-    .list__for {
-      justify-content: space-between;
-    }
-  }
-  /* Estado interactivo en todo el bloque enlazado */
-  .list__link:hover .list__name,
-  .list__link:focus-visible .list__name {
-    color: var(--color-teal-deep);
-  }
-  .list__link:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 4px;
-    border-radius: 2px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .list__link:hover .list__go {
-      transform: translateX(3px);
-    }
-  }
+  /* ── Lista ────────────────────────────────────────────────────────
+   * .list* extraido a global.css (ADR-1a, tienda-servicios): ahora es
+   * compartido con /tienda para su patron de tarjetas comprables. Este
+   * archivo consume las clases globales sin redefinirlas.
+   */
 
   /* ── Cierre ───────────────────────────────────────────────────── */
   .close {

@@ -37,9 +37,14 @@ interface Props {
   image?: string
   /** Tipo Open Graph. Forwarded a Base.astro. */
   ogType?: string
+  /** Valor de <meta name="robots">, p.ej. 'noindex'. Forwarded a Base.astro's
+   *  named head slot. Solo lo pasan las paginas que lo necesitan (p.ej.
+   *  /tienda/gracias y /tienda/cancelado); el resto de paginas omite la prop
+   *  y no se renderiza ningun meta robots (igual que hoy). */
+  robots?: string
 }
 
-const { title, description, page = '', jsonLd, image, ogType } = Astro.props
+const { title, description, page = '', jsonLd, image, ogType, robots } = Astro.props
 ---
 
 <Base title={title} description={description} page={page} image={image} ogType={ogType}>
@@ -47,6 +52,7 @@ const { title, description, page = '', jsonLd, image, ogType } = Astro.props
   {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((obj) => (
     <script type="application/ld+json" slot="head" set:html={JSON.stringify(obj)} />
   ))}
+  {robots && <meta name="robots" content={robots} slot="head" />}
 
   <!-- Skip link de accesibilidad (visible al tabular) -->
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>

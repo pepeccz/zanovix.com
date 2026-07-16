@@ -7,15 +7,28 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build/config
 // Note: In Astro 6, 'hybrid' was renamed to 'static' (same behavior).
-// SSR pages opt-in via `export const prerender = false`.
+// Bajo output: 'server', SSR es el modo POR DEFECTO para cada ruta; las
+// paginas optan a static explicitamente con `export const prerender = true`
+// (unico caso en el repo: src/pages/casos/[...slug].astro).
 export default defineConfig({
   // URL canonica del sitio: la usan el sitemap y las URLs absolutas.
   site: 'https://zanovix.com',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  // sitemap: genera sitemap-index.xml para las rutas prerenderizadas. Excluye
-  // las paginas de desarrollo (/dev/*), que no deben indexarse.
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/dev/') })],
+  // sitemap: genera sitemap-index.xml para las rutas indexables del sitio
+  // (la mayoria SSR bajo output: 'server', no "prerenderizadas"). Excluye las
+  // paginas de desarrollo (/dev/*) y las paginas de resultado de checkout de
+  // /tienda (gracias/cancelado): son paginas por-transaccion sin contenido
+  // canonico ni valor SEO propio, no deben indexarse ni listarse.
+  integrations: [
+    react(),
+    sitemap({
+      filter: (page) =>
+        !page.includes('/dev/') &&
+        !page.includes('/tienda/gracias') &&
+        !page.includes('/tienda/cancelado'),
+    }),
+  ],
   // La antigua "Auditoría AI Readiness" se promueve a /diagnostico (la puerta
   // del embudo). 301 permanente para preservar SEO y enlaces existentes.
   redirects: {
