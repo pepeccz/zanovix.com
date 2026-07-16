@@ -7,7 +7,10 @@
  * mejor sensacion; el cliente la pinta token a token. Si el streaming falla,
  * se degrada a una respuesta completa.
  *
- * Ruta on-demand (prerender = false). El resto del sitio sigue estatico.
+ * Bajo output: 'server', SSR es el modo por defecto de todo el sitio; esta
+ * ruta no necesito ningun opt-in especial mas alla del `prerender = false`
+ * explicito de mas abajo (redundante con el default, se deja como
+ * documentacion).
  *
  * CLAVE EN RUNTIME: la API key se lee con runtimeEnv('OPENROUTER_API_KEY')
  * (process.env primero), no con import.meta.env inlineado en build. Asi en

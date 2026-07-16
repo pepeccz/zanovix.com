@@ -42,7 +42,8 @@
  * SERVER-ONLY: lee las variables sensibles con runtimeEnv (process.env en
  * runtime, no import.meta.env inlineado en build) e importa nodemailer (modulo
  * de Node). No debe importarse jamas desde codigo de cliente. Se usa solo
- * dentro de rutas SSR (prerender = false).
+ * dentro de rutas SSR (el modo por defecto de todo el sitio bajo
+ * output: 'server', no una excepcion).
  */
 
 import nodemailer from 'nodemailer'

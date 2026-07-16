@@ -4,9 +4,10 @@
  * Recibe el formulario de /contacto (y el cierre del Companion), valida,
  * filtra bots y envia el lead por email via el modulo aislado de envio.
  *
- * Esta ruta es on-demand (prerender = false). El resto del sitio sigue
- * prerenderizado estatico: cada ruta opta por SSR individualmente, no se
- * cambia el output global del proyecto.
+ * Bajo output: 'server', SSR es el modo POR DEFECTO de todo el sitio; esta
+ * ruta no necesito ningun opt-in especial. El `prerender = false` de mas
+ * abajo es redundante con ese default (se deja solo como documentacion
+ * explicita en el propio archivo, no cambia el comportamiento).
  *
  * Anti-spam (sin captcha de terceros, decision del plan):
  *   - honeypot: campo oculto "company_url" que un humano deja vacio.
