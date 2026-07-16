@@ -206,6 +206,12 @@ const { title, description, page = '', jsonLd, image, ogType, robots } = Astro.p
      * (--spacing-hero-y), por lo que no rompe heros con su propio aire. */
     .page-main {
       padding-top: 4rem;
+      /* Guard contra scroll horizontal de las secciones a sangre (breakouts con
+       * `margin-inline: calc(50% - 50vw)`): el 50vw incluye el ancho de la barra
+       * de scroll, así que sin este recorte el body desborda ~scrollbar px a lo
+       * ancho. `clip` recorta ese excedente sin crear contenedor de scroll (no
+       * rompe position:sticky, a diferencia de overflow:hidden). */
+      overflow-x: clip;
     }
   </style>
 </Base>

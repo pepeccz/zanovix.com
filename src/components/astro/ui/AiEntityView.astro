@@ -1,0 +1,367 @@
+---
+/**
+ * AiEntityView.astro — "La misma empresa, vista por una IA" (sección GEO)
+ *
+ * Componente Astro puro (sin isla): comparación de dos estados de cómo una IA
+ * lee la empresa antes y después del trabajo de GEO (visibilidad en IA).
+ *
+ *   - "Antes": panel plano tipo lectura técnica fragmentada (mundo paper,
+ *     mono, ink-mute): entidades sueltas, sin relación entre sí para una IA.
+ *   - "Ahora": panel drenched (forest) con un grafo de entidades semántico
+ *     construido con HTML real (no texto-en-imagen): nodo central Organization
+ *     conectado por hairlines a Person (E-E-A-T), 3 Service (divisiones),
+ *     "9 fincas" (EventVenue), llms.txt y FAQPage. Debajo, chips mono con los
+ *     crawlers de IA admitidos explícitamente en robots.txt.
+ *
+ * El grafo se construye con CSS (grid + pseudo-elementos de línea), sin SVG:
+ * mismo espíritu que MethodDiagram.astro (nodos + conectores a medida, texto
+ * real accesible). data-reveal con stagger por nodo (mecanismo global, ver
+ * src/lib/motion/reveal.ts).
+ *
+ * Cierre honesto: la sección termina con una línea que enmarca todo esto como
+ * base técnica de citabilidad, con la medición en curso (no una promesa de
+ * ranking ni una cifra).
+ */
+
+// Lecturas fragmentadas que una IA obtenía antes de la limpieza SEO/GEO.
+const antes = [
+  'Entidades sueltas: nada las relacionaba entre sí para una IA.',
+  'Un segundo teléfono que una IA atribuía a un catering competidor.',
+  'La versión en inglés con titles y metas escritos en español.',
+  'Sin llms.txt: ninguna guía para un lector de IA.',
+  'Dos schemas SEO en conflicto (Yoast + Rank Math) corrompiendo canonicals.',
+]
+
+// Nodos satélite del grafo de entidades actual, conectados al nodo central.
+const nodos = [
+  { tipo: 'Person', nombre: 'Fundador', nota: 'señal E-E-A-T' },
+  { tipo: 'Service', nombre: 'Catering corporativo y eventos de empresa' },
+  { tipo: 'Service', nombre: 'Hoteles y servicios de restauración' },
+  { tipo: 'Service', nombre: 'Bodas internacionales y kosher' },
+  { tipo: 'EventVenue', nombre: '9 fincas' },
+  { tipo: 'Documento IA', nombre: 'llms.txt' },
+  { tipo: 'Schema', nombre: 'FAQPage' },
+]
+
+// Crawlers de IA con whitelist explícita en robots.txt (dossier del caso).
+const crawlers = [
+  'GPTBot',
+  'ChatGPT-User',
+  'OAI-SearchBot',
+  'ClaudeBot',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Google-Extended',
+  'Bingbot',
+  'Applebot',
+  'meta-externalagent',
+  'CCBot',
+  'cohere-ai',
+]
+---
+
+<div class="aev">
+  <div class="aev__head" data-reveal>
+    <p class="aev__head-eyebrow">Por qué ahora te lee bien</p>
+    <h3 class="aev__head-title">De datos sueltos a una entidad que una IA entiende</h3>
+    <p class="aev__head-lead">
+      Una IA no lee tu web como un humano: reconstruye tu empresa a partir de las
+      señales que encuentra. Antes esas señales llegaban rotas o sueltas. Esto es
+      lo que cambió por dentro.
+    </p>
+  </div>
+
+  <div class="aev__grid">
+    <!-- ── Antes: lectura fragmentada (mundo paper, mono) ─────────── -->
+    <section class="aev__panel aev__panel--before" aria-labelledby="aev-before-title">
+      <p id="aev-before-title" class="aev__eyebrow">Antes · señales rotas</p>
+      <ul class="aev__frag-list">
+        {
+          antes.map((linea, i) => (
+            <li class="aev__frag-item" data-reveal data-reveal-i={i}>
+              <span class="aev__frag-marker" aria-hidden="true">·</span>
+              {linea}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- ── Ahora: grafo de entidades (mundo forest) ───────────────── -->
+    <section class="aev__panel aev__panel--after" aria-labelledby="aev-after-title">
+      <p id="aev-after-title" class="aev__eyebrow aev__eyebrow--dark">Ahora · una entidad legible</p>
+
+      <div class="aev__graph">
+        <div class="aev__central" data-reveal>
+          <p class="aev__central-type">Organization</p>
+          <p class="aev__central-name">Smart Catering Málaga</p>
+        </div>
+
+        <span class="aev__bar" aria-hidden="true"></span>
+
+        <ul class="aev__nodes">
+          {
+            nodos.map((n, i) => (
+              <li class="aev__node" data-reveal data-reveal-i={i}>
+                <p class="aev__node-type">{n.tipo}</p>
+                <p class="aev__node-name">{n.nombre}</p>
+                {n.nota && <p class="aev__node-note">{n.nota}</p>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="aev__crawlers" data-reveal>
+        <p class="aev__crawlers-label">Crawlers de IA admitidos en robots.txt</p>
+        <ul class="aev__chips">
+          {crawlers.map((c) => <li class="aev__chip">{c}</li>)}
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <p class="aev__close" data-reveal>
+    Esto es trabajo técnico de base para que una IA pueda citar a Smart
+    Catering Málaga con datos correctos. La web acaba de salir a producción:
+    la medición del impacto está en curso, no publicamos una cifra que
+    todavía no tenemos.
+  </p>
+</div>
+
+<style>
+  .aev {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* ── Cabecera del mecanismo ─────────────────────────────────────── */
+  .aev__head-eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.85rem;
+  }
+  .aev__head-title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+  .aev__head-lead {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .aev__grid {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    /* Filete separador entre "antes" y "ahora". */
+    border-top: 1px solid var(--color-rule);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  @media (min-width: 880px) {
+    .aev__grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      align-items: stretch;
+      gap: 0;
+    }
+  }
+
+  .aev__panel {
+    padding: 0;
+  }
+  /* "Antes": lista plana sobre paper, centrada en vertical para NO dejar hueco
+   * muerto frente a la tarjeta forest (más alta). Sin card: fragmentos sueltos. */
+  .aev__panel--before {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (min-width: 880px) {
+    .aev__panel--before {
+      padding: clamp(0.5rem, 2vw, 1.5rem) clamp(2rem, 4vw, 3rem)
+        clamp(0.5rem, 2vw, 1.5rem) 0;
+      border-bottom: none;
+      border-right: 1px solid var(--color-rule);
+    }
+  }
+  /* "Ahora": la tarjeta drenched (forest) con el grafo de entidades. */
+  .aev__panel--after {
+    background: var(--color-forest);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 4px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  @media (min-width: 880px) {
+    .aev__panel--after {
+      margin-left: clamp(2rem, 4vw, 3rem);
+    }
+  }
+
+  .aev__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0 0 1.25rem;
+  }
+  .aev__eyebrow--dark {
+    color: var(--paper-on-dark-soft);
+  }
+
+  /* ── Antes: lectura fragmentada, mono ──────────────────────────── */
+  .aev__frag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .aev__frag-item {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .aev__frag-item:first-child {
+    border-top: none;
+  }
+  .aev__frag-marker {
+    color: var(--ink-mute);
+    flex: none;
+  }
+
+  /* ── Ahora: grafo de entidades ──────────────────────────────────── */
+  .aev__graph {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .aev__central {
+    border: 1px solid var(--color-teal-bright);
+    border-radius: 4px;
+    padding: 0.85rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .aev__central-type {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-teal-bright);
+    margin: 0 0 0.2rem;
+  }
+  .aev__central-name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    letter-spacing: -0.02em;
+    color: var(--paper-on-dark);
+    margin: 0;
+  }
+  .aev__bar {
+    display: block;
+    width: min(100%, 32rem);
+    height: 1px;
+    background: var(--color-rule-invert);
+    margin-bottom: 0;
+  }
+  .aev__nodes {
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+    width: 100%;
+  }
+  @media (min-width: 620px) {
+    .aev__nodes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .aev__node {
+    position: relative;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-rule-invert);
+  }
+  .aev__node-type {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-teal-bright);
+    margin: 0 0 0.3rem;
+  }
+  .aev__node-name {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: 1.4;
+    color: var(--paper-on-dark);
+    margin: 0;
+  }
+  .aev__node-note {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--paper-on-dark-mute);
+    margin: 0.25rem 0 0;
+  }
+
+  /* ── Chips de crawlers ──────────────────────────────────────────── */
+  .aev__crawlers {
+    border-top: 1px solid var(--color-rule-invert);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .aev__crawlers-label {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--paper-on-dark-soft);
+    margin: 0 0 0.85rem;
+  }
+  .aev__chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .aev__chip {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--paper-on-dark);
+    border: 1px solid var(--color-rule-invert);
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+  }
+
+  /* ── Cierre honesto ─────────────────────────────────────────────── */
+  .aev__close {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin: 0;
+  }
+</style>

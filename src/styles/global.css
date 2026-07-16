@@ -3237,3 +3237,123 @@ h1, h2, h3, blockquote {
 .assistant-msg--sketch-evidence .assistant-msg__body {
   display: none;
 }
+
+/* ── BeforeAfterSlider (isla React, caso Smart Catering) ────────────
+ * Comparador antes/después con divisor arrastrable (pointer events) +
+ * <input type="range"> accesible. Plano: sin box-shadow, hairline +
+ * acento teal en el divisor (excepción deliberada de 2px, como el
+ * subrayado de mailto). Ver src/components/react/BeforeAfterSlider.tsx.
+ */
+.bas {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+}
+.bas__stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 6px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  background: var(--color-surface);
+}
+.bas__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.bas__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bas__label {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.25rem);
+  z-index: 2;
+  font-family: var(--font-brand);
+  font-size: var(--text-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  background: var(--paper-overlay);
+  backdrop-filter: blur(4px);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.bas__label--before {
+  left: clamp(0.75rem, 2vw, 1.25rem);
+}
+.bas__label--after {
+  right: clamp(0.75rem, 2vw, 1.25rem);
+}
+.bas__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-teal-deep);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+.bas__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(2.5rem, 3vw, 3.25rem);
+  height: clamp(2.5rem, 3vw, 3.25rem);
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule-strong);
+  display: grid;
+  place-items: center;
+}
+.bas__handle-arrows {
+  color: var(--color-teal-deep);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.bas__control {
+  margin-top: 1rem;
+}
+.bas__range {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 1px;
+  background: var(--color-rule-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bas__range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--color-teal-deep);
+  border: 1px solid var(--color-paper);
+  cursor: pointer;
+}
+.bas__range::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--color-teal-deep);
+  border: 1px solid var(--color-paper);
+  cursor: pointer;
+}
+.bas__range:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}

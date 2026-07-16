@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config'
 import node from '@astrojs/node'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
+import mdx from '@astrojs/mdx'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build/config
@@ -22,6 +23,7 @@ export default defineConfig({
   // canonico ni valor SEO propio, no deben indexarse ni listarse.
   integrations: [
     react(),
+    mdx(),
     sitemap({
       filter: (page) =>
         !page.includes('/dev/') &&

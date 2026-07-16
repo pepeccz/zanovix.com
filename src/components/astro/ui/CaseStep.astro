@@ -1,0 +1,185 @@
+---
+/**
+ * CaseStep.astro — bloque de trabajo de un caso (composición ancha)
+ *
+ * Sustituye la columna larga de prosa por un bloque compuesto: raíl izquierdo
+ * con número de paso (mono, dato funcional) + etiqueta corta, y a la derecha un
+ * lead en negrita, cuerpo breve y, opcionalmente, un enlace contextual. Separado
+ * por filete de 1px, sin card ni sombra (plano absoluto). El objetivo es el ritmo
+ * ancho y editorial que pedía el rediseño, no un muro de texto a la izquierda.
+ *
+ * El cuerpo largo (2-3 frases, listas hairline) llega por <slot>; el lead y la
+ * cabecera por props para mantener el MDX limpio.
+ *
+ * Props:
+ *   - step:    número de paso (p.ej. "01"). Mono, funcional.
+ *   - eyebrow: etiqueta corta uppercase (servicio / fase).
+ *   - title:   titular del bloque (display de marca).
+ *   - lead:    frase-guía en negrita (opcional).
+ *   - link:    { href, label } enlace contextual (opcional).
+ *   - id:      id para aria-labelledby del titular (opcional).
+ */
+interface Props {
+  step: string
+  eyebrow?: string
+  title: string
+  lead?: string
+  link?: { href: string; label: string }
+  id?: string
+}
+
+const { step, eyebrow, title, lead, link, id } = Astro.props
+const titleId = id ?? `step-${step}`
+---
+
+<section class="cstep" aria-labelledby={titleId}>
+  <div class="cstep__rail">
+    <span class="cstep__num" aria-hidden="true">{step}</span>
+    {eyebrow && <p class="cstep__eyebrow">{eyebrow}</p>}
+  </div>
+
+  <div class="cstep__main">
+    <h3 id={titleId} class="cstep__title">{title}</h3>
+    {lead && <p class="cstep__lead">{lead}</p>}
+    <div class="cstep__body">
+      <slot />
+    </div>
+    {
+      link && (
+        <p class="cstep__link">
+          <a href={link.href}>{link.label}</a>
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .cstep {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-top: 1px solid var(--color-rule);
+  }
+  @media (min-width: 760px) {
+    .cstep {
+      grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+      column-gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  /* Raíl izquierdo: número de paso (mono funcional) + etiqueta. */
+  .cstep__rail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .cstep__num {
+    font-family: var(--font-mono);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1;
+    color: var(--color-teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .cstep__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  /* Columna principal. */
+  .cstep__title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .cstep__lead {
+    font-size: var(--text-lede);
+    line-height: 1.5;
+    color: var(--color-ink);
+    font-weight: 600;
+    max-width: 52ch;
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+  }
+  .cstep__body {
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+  .cstep__body :global(p) {
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+  }
+  .cstep__body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .cstep__body :global(strong) {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .cstep__body :global(a) {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 0.2em;
+  }
+  .cstep__body :global(a:hover) {
+    text-decoration-color: var(--color-teal);
+  }
+
+  /* Lista hairline en vez de bullets: cada ítem separado por filete. */
+  .cstep__body :global(ul) {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .cstep__body :global(ul li) {
+    position: relative;
+    padding: 0.7rem 0 0.7rem 1.1rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .cstep__body :global(ul li::before) {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.15rem;
+    width: 0.45rem;
+    height: 1px;
+    background: var(--color-teal-deep);
+  }
+  .cstep__body :global(ul li:last-child) {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  /* Enlace contextual al servicio / producto. */
+  .cstep__link {
+    margin: 1.5rem 0 0;
+  }
+  .cstep__link a {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cstep__link a:hover {
+    text-decoration-color: var(--color-teal);
+  }
+</style>

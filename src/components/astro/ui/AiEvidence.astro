@@ -1,0 +1,228 @@
+---
+/**
+ * AiEvidence.astro — "Lo que responde una IA hoy" (prueba real, mundo forest)
+ *
+ * Muestra capturas reales de asistentes de IA respondiendo sobre el cliente. Son
+ * transcripciones altas de chat, así que cada una vive dentro de una figura de
+ * alto fijo con scroll interno (overflow-y) y una barra de pie mono con la app,
+ * la pregunta literal y la fecha de captura. Así la sección queda compuesta y no
+ * se descuadra por la altura de las imágenes.
+ *
+ * Honestidad nº1: se presenta como lo que es (capturas reales, fechadas, de
+ * herramientas cuya respuesta varía entre sesiones). NO se afirma ningún ranking.
+ * La nota de pie enmarca qué es reproducible hoy y qué depende de más factores
+ * que la web.
+ *
+ * A11y: cada zona de scroll es tabindex=0 con aria-label descriptivo (scroll por
+ * teclado); la barra de pie es texto real, no imagen. data-reveal con stagger
+ * (mecanismo global, ver src/lib/motion/reveal.ts). Los <img> llevan alt honesto.
+ *
+ * Props:
+ *   - figures: array de { src, width, height, app, query, alt }.
+ *   - date:    fecha de captura mostrada en cada barra de pie.
+ * Slots: "intro" (2-3 frases antes) y "note" (nota honesta de pie). Ambos con
+ *   texto por defecto si no se pasan.
+ */
+interface Figure {
+  src: string
+  width: number
+  height: number
+  app: string
+  query: string
+  alt: string
+}
+
+interface Props {
+  figures: Figure[]
+  date?: string
+}
+
+const { figures, date = '16 de julio de 2026' } = Astro.props
+---
+
+<div class="aiev">
+  <div class="aiev__intro" data-reveal>
+    <p class="aiev__eyebrow">Lo que responde una IA hoy</p>
+    <div class="aiev__intro-body">
+      <slot name="intro">
+        <p>
+          Esto es lo que contestan hoy varios asistentes cuando les preguntas por
+          Smart Catering Málaga. No son maquetas: son capturas reales, fechadas.
+          Léelas con calma, cada una se desplaza por dentro.
+        </p>
+      </slot>
+    </div>
+  </div>
+
+  <ul class="aiev__grid">
+    {
+      figures.map((f, i) => (
+        <li class="aiev__cell" data-reveal data-reveal-i={i}>
+          <figure class="aiev__fig">
+            <div
+              class="aiev__scroll"
+              tabindex="0"
+              role="group"
+              aria-label={`Captura de ${f.app} respondiendo: ${f.query}. Desplázate dentro para leer la respuesta completa.`}
+            >
+              <img
+                class="aiev__img"
+                src={f.src}
+                alt={f.alt}
+                width={f.width}
+                height={f.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="aiev__cap">
+              <span class="aiev__cap-app">{f.app}</span>
+              <span class="aiev__cap-query">“{f.query}”</span>
+              <span class="aiev__cap-date">Captura real · {date}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="aiev__note" data-reveal>
+    <slot name="note">
+      <p>
+        Estas herramientas dan respuestas que varían entre sesiones y dependen de
+        más factores que tu web (entre ellos, tu reputación en reseñas). Lo que sí
+        es real y reproducible hoy: la IA lee bien la entidad, describe las
+        divisiones de negocio correctas, cita el sitio oficial como fuente y
+        nombra a la empresa en su lista de recomendaciones. No prometemos ningún
+        puesto en ningún ranking.
+      </p>
+    </slot>
+  </div>
+</div>
+
+<style>
+  .aiev {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* ── Intro ──────────────────────────────────────────────────────── */
+  .aiev__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--paper-on-dark-mute);
+    margin: 0 0 0.85rem;
+  }
+  .aiev__intro-body :global(p) {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--paper-on-dark);
+    max-width: 60ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* ── Rejilla asimétrica (dos-más-uno en desktop) ─────────────────── */
+  .aiev__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  @media (min-width: 880px) {
+    .aiev__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .aiev__cell:nth-child(1) {
+      grid-column: 1 / 4;
+    }
+    .aiev__cell:nth-child(2) {
+      grid-column: 4 / 7;
+    }
+    .aiev__cell:nth-child(3) {
+      grid-column: 2 / 6;
+    }
+  }
+
+  /* ── Figura: marco filete + scroll interno + barra de pie ────────── */
+  .aiev__fig {
+    margin: 0;
+    border: 1px solid var(--color-rule-invert);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--color-forest-deep);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .aiev__scroll {
+    height: clamp(360px, 52vh, 560px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: var(--color-forest-deep);
+  }
+  .aiev__scroll:focus-visible {
+    outline: 2px solid var(--color-teal-bright);
+    outline-offset: -2px;
+  }
+  .aiev__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Pista visual de que hay más contenido: barra de scroll sobria. */
+  .aiev__scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-teal-bright) transparent;
+  }
+  .aiev__scroll::-webkit-scrollbar {
+    width: 8px;
+  }
+  .aiev__scroll::-webkit-scrollbar-thumb {
+    background: var(--color-teal-bright);
+    border-radius: 999px;
+  }
+
+  .aiev__cap {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--color-rule-invert);
+    font-family: var(--font-mono);
+    background: var(--color-forest);
+  }
+  .aiev__cap-app {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-teal-bright);
+  }
+  .aiev__cap-query {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--paper-on-dark);
+  }
+  .aiev__cap-date {
+    font-size: 0.68rem;
+    color: var(--paper-on-dark-mute);
+  }
+
+  /* ── Nota honesta de pie ─────────────────────────────────────────── */
+  .aiev__note {
+    border-top: 1px solid var(--color-rule-invert);
+    padding-top: clamp(1.5rem, 3vw, 2rem);
+  }
+  .aiev__note :global(p) {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    line-height: 1.7;
+    color: var(--paper-on-dark-soft);
+    max-width: 74ch;
+    margin: 0;
+  }
+</style>
