@@ -1,0 +1,138 @@
+---
+title: "Smart Catering Málaga: una web nueva y una empresa legible para las IA"
+sector: "Catering para eventos"
+zona: "Málaga y Costa del Sol"
+year: 2026
+summary: "Rediseño completo de smartcateringmalaga.com y trabajo de visibilidad en IA (GEO): de una web genérica con el SEO roto a una arquitectura por líneas de negocio, con datos estructurados propios y un llms.txt escrito a mano."
+services:
+  - "Diseño y desarrollo web"
+  - "Visibilidad en IA"
+problem: "Smart Catering Málaga (catering para eventos de empresa, hoteles y bodas, con 9 fincas asociadas en Málaga y la Costa del Sol) tenía una web genérica que mezclaba particulares y empresas sin jerarquía. Por dentro estaba peor: dos plugins de SEO pisándose en canonicals y datos estructurados, la versión en inglés con títulos y metadatos en español, un sitemap con noindex mal puesto y un segundo teléfono que una IA llegó a atribuir a un catering competidor. No existía llms.txt ni ninguna entidad estructurada que una IA pudiera leer con claridad."
+approach: "Reconstruimos el sitio por líneas de negocio, paramos la sangría del SEO técnico y montamos desde cero la capa de datos que hace legible la empresa para una IA."
+results: "La web salió a producción a mediados de julio de 2026. Está recién publicada: la medición del impacto está en curso y no publicamos ninguna cifra que todavía no podamos atribuir con seguridad a este trabajo. Cuando la tengamos, con su contexto, sustituirá este párrafo."
+cover: "smartcatering/home-after.webp"
+logo: "smartcatering/scm-logo-horizontal.svg"
+logoAlt: "Logotipo de Smart Catering Málaga"
+liveUrl: "https://smartcateringmalaga.com"
+liveLabel: "Ver la web en producción"
+wide: true
+order: 1
+draft: false
+---
+
+import BeforeAfterSlider from '../../components/react/BeforeAfterSlider'
+import CaseBreakout from '../../components/astro/ui/CaseBreakout.astro'
+import CaseStep from '../../components/astro/ui/CaseStep.astro'
+import AiEntityView from '../../components/astro/ui/AiEntityView.astro'
+import AiEvidence from '../../components/astro/ui/AiEvidence.astro'
+import beforeImg from '../../assets/casos/smartcatering/home-before.webp'
+import afterImg from '../../assets/casos/smartcatering/home-after.webp'
+import evChatgptMarca from '../../assets/casos/smartcatering/evidencia-chatgpt-marca.webp'
+import evChatgptRecom from '../../assets/casos/smartcatering/evidencia-chatgpt-recomendacion.webp'
+import evPerplexity from '../../assets/casos/smartcatering/evidencia-perplexity-marca.webp'
+
+export const figures = [
+  {
+    src: evChatgptMarca.src,
+    width: evChatgptMarca.width,
+    height: evChatgptMarca.height,
+    app: 'ChatGPT · con búsqueda web',
+    query: '¿Qué es Smart Catering Málaga y qué servicios ofrece?',
+    alt: 'Captura de ChatGPT: describe Smart Catering Málaga con su ficha de negocio (4,9 estrellas y mapa), enumera correctamente las divisiones de negocio (bodas, eventos corporativos, eventos privados y colectividades) y enlaza a smartcateringmalaga.com como fuente.',
+  },
+  {
+    src: evChatgptRecom.src,
+    width: evChatgptRecom.width,
+    height: evChatgptRecom.height,
+    app: 'ChatGPT · con búsqueda web',
+    query: 'Recomiéndame caterings para un evento de empresa en Málaga',
+    alt: 'Captura de ChatGPT: Smart Catering Málaga aparece en el carrusel de mapa (4,9), en la tabla comparativa como "empresas, coffee breaks, cócteles y eventos personalizados" y en la propia lista de recomendaciones de ChatGPT para una presentación o networking.',
+  },
+  {
+    src: evPerplexity.src,
+    width: evPerplexity.width,
+    height: evPerplexity.height,
+    app: 'Perplexity',
+    query: '¿Qué es Smart Catering Málaga y qué servicios ofrece?',
+    alt: 'Captura de Perplexity respondiendo sobre Smart Catering Málaga con una descripción correcta de la empresa y sus servicios, citando 10 fuentes.',
+  },
+]
+
+<CaseBreakout tone="surface" label="Comparación de la web antes y después">
+  <BeforeAfterSlider
+    client:visible
+    before={beforeImg.src}
+    after={afterImg.src}
+    width={beforeImg.width}
+    height={beforeImg.height}
+    beforeAlt="Captura de la home antigua de Smart Catering Málaga, con diseño genérico y sin jerarquía entre público particular y empresas."
+    afterAlt="Captura de la home actual de Smart Catering Málaga, ya en producción, con la nueva arquitectura de tres divisiones de negocio."
+  />
+  <div class="case-fignote">
+    Arrastra para comparar. En la versión antigua (izquierda), la barra superior
+    mostraba un segundo teléfono de contacto que una IA llegó a atribuir a un
+    catering competidor. Es un detalle real y visible: así de literales son las
+    señales con las que una IA reconstruye tu empresa.
+  </div>
+</CaseBreakout>
+
+El trabajo tuvo tres frentes, en este orden.
+
+<CaseStep
+  step="01"
+  eyebrow="Diseño y desarrollo web"
+  title="De una web sin jerarquía a tres líneas de negocio claras"
+  lead="La web anterior no distinguía entre quien buscaba catering para su boda y quien buscaba proveedor para un hotel. Todo competía en la misma página."
+  link={{ href: '/servicios/diseno-desarrollo-web', label: 'Diseño y desarrollo web' }}
+>
+  Reconstruimos la arquitectura de información en tres divisiones y montamos un
+  child theme a medida, sin page builder. Migramos las 9 fincas asociadas de
+  plantillas Elementor sueltas a plantillas propias con datos estructurados, en
+  español e inglés.
+
+  - Catering corporativo y eventos de empresa
+  - Hoteles y servicios de restauración
+  - Bodas internacionales y kosher
+  - Catálogo de plugins limpiado de cerca de 46 a 26
+</CaseStep>
+
+<CaseStep
+  step="02"
+  eyebrow="SEO técnico"
+  title="Parar la sangría técnica antes de escribir una palabra nueva"
+  lead="Dos plugins de SEO (Yoast y Rank Math) llevaban tiempo activos a la vez, pisándose en canonicals y datos estructurados."
+>
+  La versión en inglés servía títulos y metadescripciones en español, y el NAP
+  (nombre, dirección, teléfono) era inconsistente, con ese segundo número que una
+  IA atribuía a la competencia. Antes de tocar el diseño, había que dejar limpios
+  los cimientos.
+
+  - Resuelto el conflicto entre plugins de SEO
+  - Corregidos canonicals y hreflang
+  - Traducidas las metas en inglés y unificado el NAP
+  - Reescritos títulos y metadescripciones en las páginas clave
+</CaseStep>
+
+<CaseStep
+  step="03"
+  eyebrow="Visibilidad en IA"
+  title="Que una IA también entienda quién eres (GEO)"
+  lead="Arreglar el SEO no basta si una IA sigue leyendo la empresa como un montón de datos sueltos."
+  link={{ href: '/servicios/visibilidad-en-ia', label: 'Visibilidad en IA' }}
+>
+  Escribimos a mano un `@graph` de JSON-LD completo (Organization,
+  LocalBusiness/FoodEstablishment, un Person para el fundador como señal E-E-A-T,
+  un Service por división, un EventVenue por cada finca y un FAQPage), un
+  `llms.txt` curado y un `robots.txt` con whitelist explícita de los crawlers de
+  IA que queremos que lean el sitio.
+
+  Si quieres saber cómo lee hoy una IA a tu propia empresa, el primer paso honesto
+  es la [auditoría de visibilidad en IA](/tienda/auditoria-visibilidad-ia): una
+  lectura de dónde estás, sin prometerte un puesto en ningún ranking.
+</CaseStep>
+
+<AiEntityView />
+
+<CaseBreakout tone="forest" petals={true} label="Lo que responde una IA hoy sobre Smart Catering Málaga">
+  <AiEvidence figures={figures} date="16 de julio de 2026" />
+</CaseBreakout>

@@ -170,9 +170,11 @@ const embudo = [
         ¿Empezamos por entenderte?
       </h2>
       <p class="dgn__reserve-lede">
-        Cuéntanos cómo trabajáis hoy y qué os gustaría quitaros de encima.
-        Acordamos el diagnóstico y, según tu caso, definimos ahí el coste.
-        Sin sorpresas y sin presupuestos a ciegas.
+        Cuéntanos cómo trabajáis hoy y qué os gustaría quitaros de encima. Este
+        diagnóstico tiene alcance abierto: lo acordamos contigo y el coste se
+        define según lo que veamos en tu caso, sin presupuestos a ciegas. Si
+        prefieres un alcance ya cerrado y con precio público, el Diagnóstico
+        IA + Roadmap por tramos fijos está en <a href="/tienda">la tienda</a>.
       </p>
       <a
         class="cta-primary"
@@ -388,6 +390,17 @@ const embudo = [
     color: var(--color-ink);
     margin: 0 0 1rem;
     max-width: 18ch;
+  }
+  .dgn__reserve-lede a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .dgn__reserve-lede a:hover {
+    text-decoration-color: var(--color-teal);
   }
   .dgn__reserve-lede {
     font-size: var(--text-lede);

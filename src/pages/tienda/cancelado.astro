@@ -1,0 +1,120 @@
+---
+/**
+ * tienda/cancelado.astro — pagina de cancelacion de checkout (SSR)
+ *
+ * SSR por defecto (output: 'server'), sin export const prerender (design
+ * ADR-5 / spec ssr-prerender-behavior). Stripe redirige aqui cuando el
+ * comprador abandona el checkout, con
+ * `cancel_url = <site>/tienda/cancelado?service=<code>&tier=<tier>` (Rev 4:
+ * parametrizada, simetrica con `success_url`), fijado server-side por
+ * api/checkout.ts al crear la sesion.
+ *
+ * No se ha cobrado nada. Si `service`/`tier` validan contra el catalogo, se
+ * enlaza de vuelta a la pagina de detalle exacta (con ancla al tramo si es
+ * Diagnostico, que ya tiene un id `tier-<id>` en su encabezado de
+ * formulario — el equivalente mas cercano a "preseleccionar" que soporta hoy
+ * esa pagina, sin necesitar un mecanismo nuevo). Si no validan, fallback
+ * generico a /tienda.
+ *
+ * noindex + exclusion de sitemap (ver PageLayout `robots` prop y
+ * astro.config.mjs): pagina por-transaccion sin contenido canonico.
+ */
+import PageLayout from '../../layouts/PageLayout.astro'
+import { findService, findTier } from '../../data/tienda'
+
+Astro.response.headers.set('Cache-Control', 'no-store')
+
+const serviceCode = Astro.url.searchParams.get('service')
+const tierParam = Astro.url.searchParams.get('tier')
+
+const service = serviceCode ? findService(serviceCode) : undefined
+const tier = service && tierParam ? findTier(service, tierParam) : undefined
+
+const DETAIL_PATH: Record<string, string> = {
+  'ZNX-AUD-IA': '/tienda/auditoria-visibilidad-ia',
+  'ZNX-DIAG': '/tienda/diagnostico-ia',
+}
+
+// Diagnostico tiene 3 formularios en una pagina, cada uno con
+// id={`tier-${tier.id}`} en su h2 (ver diagnostico-ia.astro): el ancla
+// desplaza la vista hasta el tramo exacto que se intento comprar.
+const backLink: string | null =
+  service && tier
+    ? service.code === 'ZNX-DIAG'
+      ? `${DETAIL_PATH[service.code]}#tier-${tier.id}`
+      : DETAIL_PATH[service.code]
+    : null
+const backLabel = service && tier ? `Volver a ${service.name}` : 'Volver a la tienda'
+---
+
+<PageLayout
+  title="Compra cancelada · Zanovix"
+  description="No se ha realizado ningún cobro."
+  page="tienda"
+  robots="noindex"
+>
+  <article class="outcome">
+    <p class="outcome__eyebrow">Compra cancelada</p>
+    <h1 class="display outcome__title">No se ha cobrado nada.</h1>
+    <p class="outcome__lede">
+      Has salido del pago sin completarlo. No se ha realizado ningún cargo. Si fue un error o
+      quieres retomarlo, puedes volver a intentarlo cuando quieras.
+    </p>
+
+    <p class="outcome__back"><a href={backLink ?? '/tienda'}>{backLabel} →</a></p>
+  </article>
+</PageLayout>
+
+<style>
+  .outcome {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .outcome__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .outcome__eyebrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-teal-deep);
+  }
+  .outcome__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1.25rem;
+  }
+  .outcome__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 2rem;
+  }
+  .outcome__back {
+    margin: 0;
+  }
+  .outcome__back a {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    text-decoration: none;
+  }
+  .outcome__back a:hover {
+    color: var(--color-ink);
+  }
+</style>

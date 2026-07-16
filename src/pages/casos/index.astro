@@ -1,48 +1,73 @@
 ---
 /**
- * casos/index.astro — Casos en modo honesto (posicionamiento Puente)
+ * casos/index.astro — Índice de casos (posicionamiento Puente)
  *
- * Zanovix está empezando: aún no hay casos publicables con número duro
- * atribuible solo a nosotros. En vez de inventar métricas o rellenar con
- * casos prestados, esta página enseña con orgullo CÓMO trabajamos, QUÉ
- * mostrará un caso cuando exista y QUÉ métricas honestas publicaremos. El
- * tono es confiado, no de disculpa: "estamos empezando, así trabajamos".
+ * Ya hay casos publicables. Esta página los muestra con presencia editorial:
+ * el caso destacado (menor `order`) se cuenta en grande, con portada y logo del
+ * cliente; los siguientes caen en una lista compacta con hairline. La cadencia:
+ * hero reformulado -> casos (protagonistas) -> cómo trabajamos un caso (mundo
+ * forest, MethodDiagram) -> qué medimos -> cierre al diagnóstico.
  *
  * Decisiones de diseño:
- *   - Cadencia distinta a /servicios (que usa lista de enlaces con hairline).
- *     Aquí: intro plana + sección de proceso en mundo forest (drenched) como
- *     cambio de mundo deliberado (no card-grid) + métricas honestas en lista
- *     hairline + hueco diseñado para insertar casos/testimonios reales.
- *   - Sin eyebrow por sección, sin numeración 01/02/03 de relleno: los pasos
- *     del proceso SÍ son una secuencia real, así que el orden informa.
- *   - El compañero (dock) se monta desde PageLayout en internas.
+ *   - El caso destacado es una entrada ancha, NO una card flotante: portada
+ *     (Astro Image, sizes reales) compuesta con un bloque enmarcado por hairline
+ *     (logo, eyebrow sector·zona·año, título, resumen, tags de servicio, "Ver el
+ *     caso"). Plano, hairline 1px, cero sombra.
+ *   - Los casos siguientes reutilizan el patrón de lista con hairline, con
+ *     miniatura pequeña. Ambas ramas (destacado + resto) existen ya, aunque hoy
+ *     solo haya un caso.
+ *   - Degradación honesta: si un caso no tiene portada/logo, la entrada cae a su
+ *     forma de solo texto (fila de lista), nunca se rompe.
+ *   - El método (MethodDiagram, mundo forest) baja debajo de los casos: cuando
+ *     ya hay caso, la prueba manda; el método lo respalda, no lo sustituye.
  *
- * Honestidad (no negociable): sin nombres de cliente sin permiso (ni
- * SmartCatering), sin métricas inventadas, sin 80.000 € ni +31,8 %.
+ * Honestidad (no negociable): sin nombres de cliente sin permiso, sin métricas
+ * inventadas, sin porcentajes ni 80.000 €. Los números solo cuando son nuestros y
+ * atribuibles a este trabajo. El caso de portada declara su medición en curso, así
+ * que el índice NO insinúa cifras.
  *
- * Dos estados, mismo archivo:
- *   - 0 casos publicados (estado actual): se conserva el modo honesto
- *     "estamos empezando / aquí irá el primer caso".
- *   - N casos publicados: se lista la colección `casos` (solo no-draft)
- *     enlazando a cada página /casos/<slug>, antes del hueco reservado.
- *
- * Los borradores (draft:true) NUNCA aparecen aquí, ni en dev ni en producción.
+ * Un caso hoy, N mañana: el patrón (destacado + resto) es repetible sin tocar
+ * este archivo. Los borradores (draft:true) NUNCA aparecen aquí, ni en dev.
  */
 import { getCollection } from 'astro:content'
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
 import PageLayout from '../../layouts/PageLayout.astro'
 import MethodDiagram from '../../components/astro/ui/MethodDiagram.astro'
 import BrandPetals from '../../components/astro/ui/BrandPetals.astro'
+
+/**
+ * Assets de casos resueltos por ruta (mismo enfoque que casos/[...slug].astro):
+ * import.meta.glob eager mapea cada asset bajo src/assets/casos a su módulo, así
+ * el índice resuelve portada/logo desde un string del frontmatter, sin importes
+ * por caso. Si el asset no existe, devuelve undefined y la entrada degrada.
+ */
+const caseAssets = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/casos/**/*.{svg,png,jpg,jpeg,webp,avif}',
+  { eager: true },
+)
+function resolveAsset(rel?: string): ImageMetadata | undefined {
+  if (!rel) return undefined
+  return caseAssets[`../../assets/casos/${rel}`]?.default
+}
 
 // Solo casos publicados (excluye draft SIEMPRE, también en dev), ordenados.
 const casos = (await getCollection('casos', ({ data }) => data.draft !== true)).sort(
   (a, b) => a.data.order - b.data.order,
 )
 const hayCasos = casos.length > 0
+// Destacado = menor order (primero tras el sort). Resto = el futuro.
+const [destacado, ...resto] = casos
 
-// El proceso real lo dibuja MethodDiagram (variant full, forest), reutilizado
-// de /metodologia: misma secuencia, mismo flujo a medida, sin duplicar copia.
+const href = (caso: (typeof casos)[number]) => `/casos/${caso.data.slug ?? caso.id}`
+const meta = (caso: (typeof casos)[number]) =>
+  [caso.data.sector, caso.data.zona, caso.data.year].filter(Boolean).join(' · ')
 
-// Métricas que publicaremos cuando existan, con honestidad sobre el método.
+// Assets del destacado, resueltos una vez.
+const destCover = destacado ? resolveAsset(destacado.data.cover) : undefined
+const destLogo = destacado ? resolveAsset(destacado.data.logo) : undefined
+
+// Métricas honestas: qué medimos y cuándo publicamos números (presente, no futuro).
 const metricas = [
   {
     nombre: 'Share of Recommendation',
@@ -61,29 +86,123 @@ const metricas = [
 
 <PageLayout
   title="Casos · Zanovix"
-  description="Estamos empezando y lo contamos con honestidad. Así trabajamos, qué mostrará un caso y qué métricas publicaremos cuando existan. Sin números prestados ni inventados."
+  description="Casos reales de Zanovix: el problema que traía el cliente, cómo lo abordamos y qué cambió. Los números solo cuando son nuestros y atribuibles, ni prestados ni inventados."
   page="casos"
 >
-  <!-- ── Intro: estado honesto, tono confiado ───────────────────── -->
+  <!-- ── Hero: los casos ya existen, tono confiado ───────────────── -->
   <section class="lead" aria-labelledby="lead-title">
     <h1 id="lead-title" class="display lead__title" data-reveal>
-      Aún no llenamos esta página de cifras. Y preferimos contarte por qué.
+      Casos reales, contados con el trabajo por delante.
     </h1>
     <p class="lead__body" data-reveal>
-      Zanovix está empezando. Podríamos pegar aquí logos y porcentajes
-      prestados, pero entonces esta página no valdría nada para ti. Así que
-      hacemos lo contrario: te enseñamos cómo trabajamos y qué verás en un
-      caso cuando lo publiquemos, con números que de verdad sean nuestros.
+      Cada uno cuenta lo que pasó de verdad: el problema que traía el cliente,
+      cómo lo abordamos y qué cambió. Los números solo cuando sean nuestros y se
+      puedan atribuir a este trabajo. Ni prestados ni inventados.
     </p>
     <p class="lead__sign">IA aplicada, con ingeniería pausada.</p>
   </section>
 
-  <!-- ── Proceso: mundo forest, diagrama de método reutilizado ───────
-   * Antes era una lista bespoke .steps que repetía conceptualmente el
-   * MethodDiagram de /metodologia. Ahora reutiliza ese mismo componente
-   * (variant full, forest): un flujo dirigido a medida, no más texto. El
-   * motivo de marca sella el bloque. Significado: el método ES la prueba del
-   * rigor cuando aún no hay casos publicados.
+  <!-- ── Casos: el destacado en grande, el resto en lista ────────── -->
+  {
+    hayCasos && destacado && (
+      <section class="casos" aria-labelledby="casos-title">
+        <h2 id="casos-title" class="casos__label">Casos publicados</h2>
+
+        <article class="case-feat" data-reveal>
+          <a
+            class:list={['case-feat__link', { 'case-feat__link--textonly': !destCover }]}
+            href={href(destacado)}
+          >
+            {destCover && (
+              <div class="case-feat__media">
+                <Image
+                  class="case-feat__img"
+                  src={destCover}
+                  alt=""
+                  widths={[480, 720, 1040]}
+                  sizes="(min-width: 900px) 48vw, 100vw"
+                  loading="eager"
+                />
+              </div>
+            )}
+            <div class="case-feat__panel">
+              {destLogo && (
+                <span class="case-feat__logo">
+                  <img
+                    src={destLogo.src}
+                    alt={destacado.data.logoAlt ?? ''}
+                    width={destLogo.width || 160}
+                    height={destLogo.height || 48}
+                    loading="eager"
+                    decoding="async"
+                  />
+                </span>
+              )}
+              <p class="case-feat__meta">{meta(destacado)}</p>
+              <h3 class="case-feat__title">{destacado.data.title}</h3>
+              <p class="case-feat__summary">{destacado.data.summary}</p>
+              {destacado.data.services.length > 0 && (
+                <ul class="case-feat__services" aria-label="Servicios implicados">
+                  {destacado.data.services.map((s) => (
+                    <li class="case-feat__service">{s}</li>
+                  ))}
+                </ul>
+              )}
+              <span class="case-feat__cta">
+                Ver el caso
+                <span class="case-feat__arrow" aria-hidden="true">
+                  →
+                </span>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        {resto.length > 0 && (
+          <div class="casos-rest">
+            <h3 class="casos-rest__label">Más casos</h3>
+            <ul class="casos-rest__list">
+              {resto.map((caso, i) => {
+                const thumb = resolveAsset(caso.data.cover)
+                return (
+                  <li class="case-row" data-reveal data-reveal-i={i}>
+                    <a
+                      class:list={['case-row__link', { 'case-row__link--textonly': !thumb }]}
+                      href={href(caso)}
+                    >
+                      {thumb && (
+                        <span class="case-row__thumb">
+                          <Image
+                            class="case-row__img"
+                            src={thumb}
+                            alt=""
+                            widths={[160, 320]}
+                            sizes="160px"
+                            loading="lazy"
+                          />
+                        </span>
+                      )}
+                      <span class="case-row__body">
+                        <span class="case-row__meta">{meta(caso)}</span>
+                        <span class="case-row__title">{caso.data.title}</span>
+                        <span class="case-row__summary">{caso.data.summary}</span>
+                        <span class="case-row__cta" aria-hidden="true">Ver el caso →</span>
+                      </span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <!-- ── Cómo trabajamos un caso: mundo forest, método reutilizado ───
+   * Reutiliza el MethodDiagram de /metodologia (variant full, forest): un flujo
+   * dirigido a medida, la misma secuencia real. Ahora vive DEBAJO de los casos:
+   * cuando ya hay prueba publicada, el método la respalda, no la sustituye.
    -->
   <section class="proceso" aria-labelledby="proceso-title">
     <div class="proceso__inner">
@@ -106,12 +225,15 @@ const metricas = [
       <aside class="metrics__aside" data-reveal>
         <p class="metrics__eyebrow">Lo que medimos</p>
         <h2 id="metrics-title" class="display metrics__title">
-          Qué publicaremos cuando exista
+          Qué medimos, y cuándo publicamos números.
         </h2>
         <p class="metrics__lede">
           No prometemos un puesto en ningún ranking, porque ese ranking no
-          existe. Medimos cosas que sí se pueden medir y que te importan de
-          verdad. Cuando tengamos cifras propias, irán aquí, con su contexto.
+          existe. Medimos cosas que sí se pueden medir y que te importan. Cuando
+          una cifra sea nuestra y se pueda atribuir al trabajo, la publicamos
+          aquí con su contexto. El caso que abre esta página está recién
+          publicado: su medición sigue en curso, así que todavía no verás cifras
+          suyas.
         </p>
       </aside>
       <div>
@@ -129,61 +251,10 @@ const metricas = [
     </div>
   </section>
 
-  <!-- ── Lista de casos publicados (solo si los hay) ─────────────── -->
-  {
-    hayCasos && (
-      <section class="cases" aria-labelledby="cases-title">
-        <div class="cases__head">
-          <h2 id="cases-title" class="display cases__title">Casos publicados</h2>
-          <p class="cases__lede">
-            Cada uno cuenta el trabajo real: el problema, cómo lo abordamos y qué
-            cambió. Sin números prestados ni inventados.
-          </p>
-        </div>
-        <ul class="cases__list">
-          {casos.map((caso) => (
-            <li class="case-card">
-              <a class="case-card__link" href={`/casos/${caso.data.slug ?? caso.id}`}>
-                <p class="case-card__meta">
-                  {[caso.data.sector, caso.data.zona, caso.data.year]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </p>
-                <h3 class="case-card__title">{caso.data.title}</h3>
-                <p class="case-card__summary">{caso.data.summary}</p>
-                <span class="case-card__cta" aria-hidden="true">Ver el caso</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <!-- ── Hueco diseñado para el primer caso real (estado vacío) ───── -->
-  {
-    !hayCasos && (
-      <section class="slot" aria-labelledby="slot-title">
-        <div class="slot__panel" data-reveal>
-          <p class="slot__tag">Reservado</p>
-          <h2 id="slot-title" class="slot__title">
-            Aquí irá el primer caso, con nombre y cifras propias.
-          </h2>
-          <p class="slot__body">
-            Cuando un proyecto tenga su línea base medida y permiso para contarlo,
-            ocupará este sitio: el trabajo real, lo que cambió y la persona que lo
-            vivió, con su nombre. Hasta entonces, lo dejamos honestamente vacío en
-            lugar de inventarlo.
-          </p>
-        </div>
-      </section>
-    )
-  }
-
   <!-- ── Cierre: a la conversación ───────────────────────────────── -->
   <section class="close" aria-labelledby="close-title">
     <h2 id="close-title" class="display close__title" data-reveal>
-      ¿Quieres ser de los primeros?
+      ¿Quieres ser el próximo caso?
     </h2>
     <p class="close__lede">
       Si te encaja cómo trabajamos, empieza por el diagnóstico: miramos tu
@@ -200,7 +271,7 @@ const metricas = [
 </PageLayout>
 
 <style>
-  /* ── Intro ────────────────────────────────────────────────────── */
+  /* ── Hero ─────────────────────────────────────────────────────── */
   .lead {
     max-width: var(--container-wide);
     margin: 0 auto;
@@ -216,7 +287,7 @@ const metricas = [
     font-size: var(--text-lede);
     line-height: 1.55;
     color: var(--ink-soft);
-    max-width: 56ch;
+    max-width: 58ch;
     margin: 0 0 1.5rem;
   }
   .lead__sign {
@@ -225,6 +296,270 @@ const metricas = [
     letter-spacing: 0.08em;
     color: var(--ink-mute);
     margin: 0;
+  }
+
+  /* ── Casos ────────────────────────────────────────────────────── */
+  .casos {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .casos__label {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .casos__label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.4em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-teal-deep);
+  }
+
+  /* ── Caso destacado: entrada ancha editorial (no card flotante) ── */
+  .case-feat {
+    position: relative;
+  }
+  .case-feat__link {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    text-decoration: none;
+    color: inherit;
+  }
+  @media (min-width: 900px) {
+    .case-feat__link:not(.case-feat__link--textonly) {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+  }
+  .case-feat__link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 6px;
+    border-radius: 3px;
+  }
+
+  /* Portada: filete sobrio para dar borde al pantallazo, sin sombra. */
+  .case-feat__media {
+    border: 1px solid var(--color-rule);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .case-feat__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Bloque enmarcado por hairline con la ficha del caso. */
+  .case-feat__panel {
+    border: 1px solid var(--color-rule);
+    border-radius: 6px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .case-feat__logo {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 6px;
+    background: var(--color-paper);
+  }
+  .case-feat__logo img {
+    display: block;
+    height: clamp(1.4rem, 2vw, 1.85rem);
+    width: auto;
+    max-width: min(50vw, 12rem);
+  }
+  .case-feat__meta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0;
+  }
+  .case-feat__title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h2);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--color-ink);
+    margin: 0;
+    text-wrap: balance;
+    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .case-feat__summary {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 56ch;
+    margin: 0;
+  }
+  .case-feat__services {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.6rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+  }
+  .case-feat__service {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    color: var(--color-ink);
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 999px;
+  }
+  .case-feat__cta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* ink para AA; el subrayado teal da el acento (el teal no llega en texto). */
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 0.25em;
+    margin-top: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .case-feat__arrow {
+    color: var(--ink-mute-strong);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .case-feat__link:hover .case-feat__title,
+  .case-feat__link:focus-visible .case-feat__title {
+    color: var(--color-teal-deep);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-feat__link:hover .case-feat__img {
+      transform: scale(1.02);
+    }
+    .case-feat__link:hover .case-feat__arrow,
+    .case-feat__link:focus-visible .case-feat__arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  /* ── Más casos: lista compacta con hairline y miniatura ────────── */
+  .casos-rest {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .casos-rest__label {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.5rem;
+  }
+  .casos-rest__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .case-row {
+    border-top: 1px solid var(--color-rule);
+  }
+  .case-row:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .case-row__link {
+    display: grid;
+    gap: 0.85rem 1.5rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem) 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  @media (min-width: 640px) {
+    .case-row__link:not(.case-row__link--textonly) {
+      grid-template-columns: clamp(7rem, 14vw, 10rem) 1fr;
+      column-gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+  }
+  .case-row__thumb {
+    display: block;
+    border: 1px solid var(--color-rule);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .case-row__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .case-row__body {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .case-row__meta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+  }
+  .case-row__title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--color-ink);
+    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .case-row__summary {
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+  .case-row__cta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 0.25em;
+    margin-top: 0.2rem;
+  }
+  .case-row__link:hover .case-row__title,
+  .case-row__link:focus-visible .case-row__title {
+    color: var(--color-teal-deep);
+  }
+  .case-row__link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   /* ── Proceso (mundo forest drenched) ──────────────────────────── */
@@ -258,19 +593,15 @@ const metricas = [
   .proceso__lede {
     font-size: var(--text-lede);
     line-height: 1.6;
-    /* paper a ~82% sobre forest: contraste alto, lectura cálida */
     color: color-mix(in oklab, var(--color-paper) 86%, transparent);
     margin: 0;
   }
+
   /* ── Métricas honestas ────────────────────────────────────────── */
   .metrics {
     max-width: var(--container-wide);
     margin: 0 auto;
     padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  .metrics__head {
-    max-width: 60ch;
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
   }
   .metrics__title {
     font-size: var(--text-h1);
@@ -284,34 +615,13 @@ const metricas = [
     color: var(--ink-soft);
     margin: 0;
   }
-  .metrics__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .metric {
-    display: grid;
-    gap: 0.4rem;
-    padding: clamp(1.25rem, 2.5vw, 2rem) 0;
-    border-top: 1px solid var(--color-rule);
-  }
-  .metric:last-child {
-    border-bottom: 1px solid var(--color-rule);
-  }
-  @media (min-width: 720px) {
-    .metric {
-      grid-template-columns: minmax(0, 22rem) 1fr;
-      column-gap: clamp(1.5rem, 4vw, 4rem);
-      align-items: baseline;
-    }
-  }
   .metric__name {
     font-family: var(--font-display);
     font-weight: 540;
     font-size: var(--text-h3);
     letter-spacing: -0.025em;
     color: var(--color-ink);
-    margin: 0;
+    margin: 0 0 0.4rem;
   }
   .metric__desc {
     font-size: var(--text-body);
@@ -320,173 +630,6 @@ const metricas = [
     max-width: 52ch;
     margin: 0;
   }
-
-  /* ── Lista de casos publicados (estado con N casos) ───────────── */
-  .cases {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
-  }
-  .cases__head {
-    max-width: 60ch;
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
-  }
-  .cases__title {
-    font-size: var(--text-h1);
-    color: var(--color-ink);
-    margin: 0 0 0.85rem;
-    max-width: 20ch;
-  }
-  .cases__lede {
-    font-size: var(--text-lede);
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-  .cases__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .case-card {
-    border-top: 1px solid var(--color-rule);
-  }
-  .case-card:last-child {
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .case-card__link {
-    display: grid;
-    gap: 0.5rem;
-    padding: clamp(1.5rem, 3vw, 2.5rem) 0;
-    color: inherit;
-    text-decoration: none;
-    transition: background 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .case-card__link:hover .case-card__title,
-  .case-card__link:focus-visible .case-card__title {
-    color: var(--color-teal-deep);
-  }
-  .case-card__link:focus-visible {
-    outline: 2px solid var(--color-teal-deep);
-    outline-offset: 4px;
-    border-radius: 2px;
-  }
-  .case-card__meta {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-mute-strong);
-    margin: 0;
-  }
-  .case-card__title {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h2);
-    letter-spacing: -0.03em;
-    color: var(--color-ink);
-    margin: 0;
-    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .case-card__summary {
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--ink-soft);
-    max-width: 60ch;
-    margin: 0;
-  }
-  .case-card__cta {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    /* ink para AA; el teal no llega en texto pequeño. El subrayado da el acento. */
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-teal-deep);
-    text-underline-offset: 0.25em;
-    margin-top: 0.35rem;
-  }
-
-  /* ── Hueco reservado para el primer caso real ─────────────────── */
-  .slot {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
-  }
-  .slot__panel {
-    border: 1px dashed var(--color-rule-strong);
-    border-radius: 4px;
-    padding: clamp(2rem, 5vw, 3.5rem);
-  }
-  .slot__tag {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-mute-strong);
-    margin: 0 0 1rem;
-  }
-  .slot__title {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h2);
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    color: var(--color-ink);
-    margin: 0 0 1rem;
-    max-width: 24ch;
-  }
-  .slot__body {
-    font-size: var(--text-body);
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 60ch;
-    margin: 0;
-  }
-
-  /* ── Cierre ───────────────────────────────────────────────────── */
-  .close {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
-  }
-  .close__title {
-    font-size: var(--text-h1);
-    color: var(--color-ink);
-    margin: 0 0 1rem;
-    max-width: 18ch;
-  }
-  .close__lede {
-    font-size: var(--text-lede);
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 52ch;
-    margin: 0 0 2rem;
-  }
-  .close__mail {
-    font-family: var(--font-mono);
-    font-size: clamp(1.5rem, 3vw + 0.5rem, 2.75rem);
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-teal-deep);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
-    display: inline-block;
-    margin-bottom: 1.75rem;
-    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .close__mail:hover {
-    text-decoration-color: var(--color-teal);
-  }
-  .close__meta {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-    margin: 0;
-  }
-
-  /* ── Metricas 2-col ──────────────────────────────────────────── */
   .metrics__2col {
     display: grid;
     gap: clamp(2rem, 4vw, 3.5rem);
@@ -542,5 +685,32 @@ const metricas = [
     .metrics__hairline-item:first-child {
       border-top: 1px solid var(--color-rule);
     }
+  }
+
+  /* ── Cierre ───────────────────────────────────────────────────── */
+  .close {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .close__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+    max-width: 18ch;
+  }
+  .close__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    margin: 0 0 2rem;
+  }
+  .close__meta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    margin: 0;
   }
 </style>

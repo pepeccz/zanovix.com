@@ -1,0 +1,149 @@
+---
+/**
+ * tienda/gracias.astro — pagina de exito tras el pago (SSR)
+ *
+ * SSR por defecto (output: 'server'), sin export const prerender (design
+ * ADR-5 / spec ssr-prerender-behavior). Stripe redirige aqui con
+ * `success_url = <site>/tienda/gracias?service=<code>&tier=<tier>`, fijado
+ * server-side por api/checkout.ts al crear la sesion — NO depende de
+ * `session_id` ni hace ninguna llamada a Stripe.
+ *
+ * IMPORTANTE (design ADR-5, framing correction): esta pagina es guia
+ * informativa de "que pasa ahora", NO una confirmacion de compra que cambie
+ * estado. `service`/`tier` son query params planos, visibles/manipulables
+ * por cualquiera que cargue la URL directamente; nada que cambie estado
+ * (crear pedido, dar de alta un acceso, cobrar) depende de que esta pagina
+ * se renderice bien o siquiera se renderice. El registro autoritativo de la
+ * compra es el dashboard de Stripe, cruzado a mano con Odoo (ver runbook).
+ * Si los params faltan o no validan contra el catalogo, se muestra un
+ * mensaje de exito generico en vez de fallar.
+ *
+ * noindex + exclusion de sitemap (ver PageLayout `robots` prop y
+ * astro.config.mjs): es una pagina por-transaccion sin contenido canonico.
+ */
+import PageLayout from '../../layouts/PageLayout.astro'
+import { findService, findTier } from '../../data/tienda'
+
+Astro.response.headers.set('Cache-Control', 'no-store')
+
+const serviceCode = Astro.url.searchParams.get('service')
+const tierParam = Astro.url.searchParams.get('tier')
+
+const service = serviceCode ? findService(serviceCode) : undefined
+const tier = service && tierParam ? findTier(service, tierParam) : undefined
+
+// Copia especifica por servicio (spec checkout-outcome: Auditoria -> flujo
+// onboarding-auditoria-pagada; Diagnostico -> cuestionario previo + reunion
+// de descubrimiento). Si no valida, fallback generico no especifico.
+const nextSteps: { title: string; body: string } | null =
+  service && tier
+    ? service.code === 'ZNX-AUD-IA'
+      ? {
+          title: '¿Qué pasa ahora?',
+          body:
+            'En breve recibirás un correo para arrancar el onboarding de la auditoría: te pediremos acceso a lo mínimo necesario (analítica, ficha de Google) y coordinaremos la llamada donde te presentamos el informe.',
+        }
+      : {
+          title: '¿Qué pasa ahora?',
+          body:
+            'Te escribiremos para enviarte el cuestionario previo (15 minutos) y coordinar la reunión de descubrimiento donde miramos tus procesos a fondo.',
+        }
+    : null
+---
+
+<PageLayout
+  title="Gracias · Zanovix"
+  description="Pago recibido. Te contamos qué pasa ahora."
+  page="tienda"
+  robots="noindex"
+>
+  <article class="outcome">
+    <p class="outcome__eyebrow">Pago recibido</p>
+    <h1 class="display outcome__title">Gracias.</h1>
+
+    {nextSteps ? (
+      <>
+        <p class="outcome__lede">{nextSteps.body}</p>
+        <p class="outcome__note">
+          Recibirás el recibo de pago directamente de Stripe. No hace falta que nos escribas: nos
+          pondremos en contacto contigo con el siguiente paso.
+        </p>
+      </>
+    ) : (
+      <p class="outcome__lede">
+        Hemos recibido tu pago. Nos pondremos en contacto contigo en breve con el siguiente paso.
+        Si tienes cualquier duda mientras tanto, escríbenos a
+        <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
+      </p>
+    )}
+
+    <p class="outcome__back"><a href="/tienda">← Volver a la tienda</a></p>
+  </article>
+</PageLayout>
+
+<style>
+  .outcome {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .outcome__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .outcome__eyebrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-teal-deep);
+  }
+  .outcome__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1.25rem;
+  }
+  .outcome__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 1rem;
+  }
+  .outcome__lede a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 3px;
+  }
+  .outcome__note {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-mute-strong);
+    max-width: 58ch;
+    margin: 0 0 2rem;
+  }
+  .outcome__back {
+    margin: 0;
+  }
+  .outcome__back a {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    text-decoration: none;
+  }
+  .outcome__back a:hover {
+    color: var(--color-ink);
+  }
+</style>

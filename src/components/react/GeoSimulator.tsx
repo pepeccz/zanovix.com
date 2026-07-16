@@ -1,18 +1,18 @@
 /**
- * GeoSimulator.tsx — simulador de radiografia GEO (isla React)
+ * GeoSimulator.tsx — simulador de radiografía GEO (isla React)
  *
  * Pieza central de la pagina de servicio GEO. El visitante escribe el NOMBRE
  * REAL de su negocio (obligatorio) y, opcionalmente, sector y zona. Tras un
  * CONSENTIMIENTO explicito, le preguntamos en vivo a un modelo de IA (via
  * /api/geo-snapshot) que sabe de ESE negocio por su nombre y si lo
- * mencionaria al buscar su categoria en su zona.
+ * mencionaria al buscar su categoría en su zona.
  *
  * EL PRODUCTO ES LA HONESTIDAD: usamos la respuesta REAL del modelo. Si no
  * conoce un negocio con ese nombre (lo normal en una pyme local), known="no"
- * y se muestra tal cual: "una IA no te conoce todavia". Ese es el momento que
+ * y se muestra tal cual: "una IA no te conoce todavía". Ese es el momento que
  * vende GEO. Reglas de honestidad codificadas en geo.ts (no inventar
  * competidores, cifras ni rankings; aviso de que refleja el conocimiento del
- * modelo, no una auditoria en vivo). Degrada honesto sin OPENROUTER_API_KEY.
+ * modelo, no una auditoría en vivo). Degrada honesto sin OPENROUTER_API_KEY.
  *
  * A11y: campos etiquetados, nombre requerido con aria, aria-live en cada
  * transicion de estado, foco gestionado al resultado, teclado completo, foco
@@ -32,12 +32,12 @@ type Phase = 'form' | 'asking' | 'done'
 /** Etiqueta honesta del veredicto segun reconozca el negocio por su nombre. */
 const KNOWN_LABEL: Record<GeoSnapshot['known'], string> = {
   yes: 'Una IA te reconoce',
-  no: 'Una IA no te conoce todavia',
-  unclear: 'Una IA conoce tu categoria, no tu negocio',
+  no: 'Una IA no te conoce todavía',
+  unclear: 'Una IA conoce tu categoría, no tu negocio',
 }
 
 const FALLBACK_NOTICE =
-  'No he podido preguntarle en vivo a una IA ahora mismo. Si quieres, escribenos y lo miramos contigo.'
+  'No he podido preguntarle en vivo a una IA ahora mismo. Si quieres, escríbenos y lo miramos contigo.'
 
 export default function GeoSimulator() {
   const [phase, setPhase] = useState<Phase>('form')
@@ -157,7 +157,7 @@ export default function GeoSimulator() {
     <div className="geosim">
       <p className="geosim__head">
         <span className="geosim__dot" aria-hidden="true" />
-        Radiografia GEO en vivo
+        Radiografía GEO en vivo
       </p>
 
       {phase === 'form' && (
@@ -165,7 +165,7 @@ export default function GeoSimulator() {
           <p className="geosim__lede">
             Escribe el nombre real de tu negocio y le preguntamos en vivo a una
             IA que sabe de ti hoy. Lo normal, si eres una pyme, es que no te
-            conozca todavia. Justo eso es lo que venimos a cambiar.
+            conozca todavía. Justo eso es lo que venimos a cambiar.
           </p>
 
           <div className="geosim__field">
@@ -192,7 +192,7 @@ export default function GeoSimulator() {
             />
             {nameError && (
               <p id="geosim-name-error" className="geosim__error" role="alert">
-                Necesito el nombre real de tu negocio para preguntarle a la IA por el.
+                Necesito el nombre real de tu negocio para preguntarle a la IA por él.
               </p>
             )}
           </div>
@@ -208,7 +208,7 @@ export default function GeoSimulator() {
                 type="text"
                 autoComplete="off"
                 maxLength={GEO_FIELD_MAX}
-                placeholder="Ej: restaurante, clinica dental"
+                placeholder="Ej: restaurante, clínica dental"
                 value={sector}
                 onChange={(e) => setSector(e.target.value)}
               />
@@ -223,7 +223,7 @@ export default function GeoSimulator() {
                 type="text"
                 autoComplete="off"
                 maxLength={GEO_FIELD_MAX}
-                placeholder="Ej: Malaga centro"
+                placeholder="Ej: Málaga centro"
                 value={zone}
                 onChange={(e) => setZone(e.target.value)}
               />
@@ -238,22 +238,22 @@ export default function GeoSimulator() {
               onChange={(e) => setConsent(e.target.checked)}
             />
             <span>
-              Entiendo que esto envia lo que he escrito a un proveedor de IA
-              externo (OpenRouter) para generar la radiografia.{' '}
+              Entiendo que esto envía lo que he escrito a un proveedor de IA
+              externo (OpenRouter) para generar la radiografía.{' '}
               <a href="/privacidad" className="geosim__link">
-                Como funciona
+                Cómo funciona
               </a>
               .
             </span>
           </label>
 
           <button className="geosim__submit" type="submit" disabled={!consent}>
-            Ver mi radiografia
+            Ver mi radiografía
           </button>
 
           <p className="geosim__note">
-            Refleja lo que la IA aprendio en su entrenamiento, no una auditoria
-            en vivo de tu web. Es una aproximacion honesta, no un crawler.
+            Refleja lo que la IA aprendió en su entrenamiento, no una auditoría
+            en vivo de tu web. Es una aproximación honesta, no un crawler.
           </p>
         </form>
       )}
@@ -277,21 +277,21 @@ export default function GeoSimulator() {
               <p className="geosim__verdict">{KNOWN_LABEL[snapshot.known]}</p>
               <dl className="geosim__dl">
                 <div className="geosim__item">
-                  <dt>Que sabe de ti</dt>
+                  <dt>Qué sabe de ti</dt>
                   <dd>{snapshot.describes}</dd>
                 </div>
                 <div className="geosim__item">
-                  <dt>Si te recomendaria</dt>
+                  <dt>Si te recomendaría</dt>
                   <dd>{snapshot.recommend}</dd>
                 </div>
                 <div className="geosim__item">
-                  <dt>Que le falta</dt>
+                  <dt>Qué le falta</dt>
                   <dd>{snapshot.gap}</dd>
                 </div>
               </dl>
               <p className="geosim__note">
                 Esta es la respuesta real del modelo. Refleja su conocimiento,
-                no una auditoria de tu web. Aqui es donde entramos nosotros.
+                no una auditoría de tu web. Aquí es donde entramos nosotros.
               </p>
             </>
           ) : (

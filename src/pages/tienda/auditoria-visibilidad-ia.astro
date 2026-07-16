@@ -1,0 +1,273 @@
+---
+/**
+ * tienda/auditoria-visibilidad-ia.astro — pagina de detalle/compra de la
+ * Auditoria de Visibilidad IA (servicio ZNX-AUD-IA, tier unico 'unico').
+ *
+ * SSR por defecto (output: 'server'), sin export const prerender: sigue el
+ * mismo criterio que el resto de paginas del sitio (ver design ADR-5 /
+ * spec ssr-prerender-behavior). Aloja el unico formulario de compra de este
+ * servicio: consentimiento + token de idempotencia + POST nativo a
+ * /api/checkout (funciona sin JS, ver script de progressive enhancement al
+ * final del archivo).
+ *
+ * Contrato de campos (tasks #7555, addendum Fase 2a — fuente de verdad,
+ * NO el diagrama de Data Flow del design que omite el tier de Auditoria):
+ * service_code, tier (fijo 'unico', oculto pero SIEMPRE enviado: checkout.ts
+ * valida todo servicio via findTier), consent, idempotency_token.
+ *
+ * Copia (CAPA CLIENTE, rule zero): adaptada de
+ * os/03-services/auditoria-visibilidad-ia/servicio.md. Esa fuente ya esta en
+ * tono neutro/impersonal, sin marcas de voseo detectadas (verificado por
+ * grep) — no hizo falta convertir voseo -> peninsular en este archivo, solo
+ * pasar de tercera persona a tuteo directo ("tu"), sin inventar datos.
+ */
+import PageLayout from '../../layouts/PageLayout.astro'
+import { findService, findTier } from '../../data/tienda'
+import { randomUUID } from 'node:crypto'
+
+const service = findService('ZNX-AUD-IA')
+const tier = service && findTier(service, 'unico')
+if (!service || !tier) {
+  // Invariante de catalogo: si esto salta, tienda.ts se desincronizo del
+  // codigo real. Fallar alto y claro en vez de renderizar una pagina rota.
+  throw new Error('Catalogo inconsistente: falta el servicio ZNX-AUD-IA / tier unico.')
+}
+
+// Cache-Control: no-store en toda respuesta de /tienda* (design Interfaces/
+// Contracts) — evita que un back-button reutilice un token de idempotencia
+// ya consumido o una vista cacheada del banner de error de otro comprador.
+Astro.response.headers.set('Cache-Control', 'no-store')
+
+// Token de idempotencia fresco por cada render SSR (design ADR-4). Pasa como
+// idempotencyKey de Stripe: un doble-click reutiliza la misma sesion, un
+// nuevo render (back-button) genera un nuevo intento legitimo.
+const idempotencyToken = randomUUID()
+
+// Auditoria nunca lleva &tier= en la redireccion de error (tasks #7555): solo
+// tiene un tier, no hay seleccion que preservar.
+const errorCode = Astro.url.searchParams.get('error')
+
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_service: 'Hubo un problema al identificar el servicio. Vuelve a intentarlo o escríbenos si el fallo continúa.',
+  consent_required: 'Necesitamos que marques la casilla de consentimiento para poder continuar con la compra.',
+  stripe_unavailable: 'No hemos podido iniciar el pago ahora mismo. Vuelve a intentarlo en unos minutos o escríbenos directamente.',
+}
+// Catch-all defensivo por si llega un codigo no contemplado: nunca dejamos
+// al comprador sin explicacion, mismo espiritu que el catch-all de checkout.ts.
+const errorMessage = errorCode ? (ERROR_MESSAGES[errorCode] ?? ERROR_MESSAGES.stripe_unavailable) : null
+
+/** Formatea euros en es-ES; solo muestra decimales cuando el importe los tiene
+ * de verdad (390 -> "390 €", 471.9 -> "471,90 €"), igual que el ejemplo del
+ * design ("390 € + 21% IVA (471,90 €)"). Nunca hardcodea el importe. */
+function formatEur(amount: number): string {
+  const hasCents = Math.round(amount * 100) % 100 !== 0
+  return `${new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(amount)} €`
+}
+---
+
+<PageLayout
+  title="Auditoría de Visibilidad IA · Zanovix"
+  description="Medimos si ChatGPT, Perplexity y Gemini te mencionan cuando tus clientes preguntan, comparado con tu competencia, con un plan de acción priorizado. 390 € + IVA, pago único."
+  page="tienda"
+>
+  <article class="detail">
+    <p class="detail__back"><a href="/tienda">← Tienda</a></p>
+
+    {errorMessage && (
+      <div class="leadform__global" role="alert">
+        <p class="leadform__global-msg">{errorMessage}</p>
+      </div>
+    )}
+
+    <header class="detail__head" data-reveal>
+      <p class="detail__eyebrow">Auditoría de Visibilidad IA</p>
+      <h1 class="display detail__title">¿Apareces cuando tus clientes le preguntan a la IA?</h1>
+      <p class="detail__lede">
+        Un informe de 12 a 18 páginas que responde tres preguntas: ¿me menciona la IA?, ¿a quién
+        menciona en mi lugar y por qué?, y ¿qué hago este mes para mejorar? Te lo presentamos en
+        una llamada, no en un PDF suelto.
+      </p>
+    </header>
+
+    <section class="detail__block" aria-labelledby="incluye" data-reveal>
+      <h2 id="incluye" class="detail__h2">Qué incluye</h2>
+      <ul class="detail__list">
+        <li class="detail__item">Panel de 24 prompts (8 intenciones en español, inglés y alemán) por 10 repeticiones y 3 motores (ChatGPT, Perplexity, Gemini).</li>
+        <li class="detail__item">Frecuencia de mención por motor e idioma, comparada con tu competencia (share of voice).</li>
+        <li class="detail__item">Scorecard de higiene de entidad por motor, en semáforo, sin score compuesto inventado.</li>
+        <li class="detail__item">Gap de contenido citable: YouTube, menciones de marca y datos citables.</li>
+        <li class="detail__item">Plan de acción priorizado, máximo 10 a 15 puntos entre P0, P1 y P2.</li>
+        <li class="detail__item">Informe de 12 a 18 páginas, presentado en llamada.</li>
+      </ul>
+      <p class="detail__note">
+        No incluye un "ranking en ChatGPT" (no existe posición estable), ni un score compuesto
+        opaco, ni promesa de tráfico: hoy el tráfico de referencia desde IA es aproximadamente el
+        0,2 % del total. Tampoco incluye implementar el plan, eso es retainer o proyecto aparte.
+      </p>
+    </section>
+
+    <section class="detail__block" aria-labelledby="para-quien" data-reveal>
+      <h2 id="para-quien" class="detail__h2">Para quién es</h2>
+      <p class="detail__body">
+        Para negocios locales de la Costa del Sol (clínicas estéticas y dentales, alquiler
+        vacacional, inmobiliarias) con web y ficha de Google propias. No es para franquicias sin
+        control de su ficha, negocios sin web ni ficha de Google, ni operadores en solitario sin
+        capacidad de pago.
+      </p>
+    </section>
+
+    <section class="detail__buy" aria-labelledby="comprar" data-reveal>
+      <h2 id="comprar" class="detail__h2">Reservar la auditoría</h2>
+      <p class="detail__price">
+        {formatEur(tier.netEur)} + 21&nbsp;% IVA ({formatEur(tier.grossEur)})
+      </p>
+      <p class="detail__price-note">Importe bruto pendiente de verificación final con el gestor.</p>
+
+      <form class="leadform" method="post" action="/api/checkout" data-buy-form>
+        <input type="hidden" name="service_code" value={service.code} />
+        <input type="hidden" name="tier" value={tier.id} />
+        <input type="hidden" name="idempotency_token" value={idempotencyToken} />
+
+        <div class="leadform__consent">
+          <input class="leadform__check" type="checkbox" id="consent-auditoria" name="consent" required />
+          <label class="leadform__consent-label" for="consent-auditoria">
+            Acepto las <a class="leadform__inline-link" href="/condiciones-de-contratacion">condiciones de contratación</a> y
+            solicito expresamente que el servicio empiece antes de que acabe el plazo de
+            desistimiento de 14 días, renunciando a ese derecho una vez completado (art. 103.a
+            del TRLGDCU).
+          </label>
+        </div>
+
+        <button class="leadform__submit" type="submit" data-buy-submit>
+          Comprar la auditoría · {formatEur(tier.grossEur)}
+        </button>
+        <p class="leadform__fallback-note">
+          Pago seguro con Stripe. Funciona sin JavaScript: el formulario te lleva directo a la
+          pasarela.
+        </p>
+      </form>
+    </section>
+  </article>
+</PageLayout>
+
+<script is:inline>
+  // Progressive enhancement unicamente: el <form> ya funciona sin JS (POST
+  // nativo a /api/checkout, que responde con un 303). Con JS, solo
+  // deshabilitamos el boton y mostramos un spinner textual para evitar
+  // doble-envio accidental; no interceptamos el submit ni hacemos fetch.
+  ;(function setupBuyForms() {
+    document.querySelectorAll('[data-buy-form]').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        var btn = form.querySelector('[data-buy-submit]')
+        if (!btn || btn.disabled) return
+        // Deferido: dejamos que el navegador procese el submit real antes de
+        // deshabilitar el control (deshabilitar de forma sincrona puede
+        // cancelar el envio en algunos navegadores).
+        requestAnimationFrame(function () {
+          btn.disabled = true
+          btn.setAttribute('aria-busy', 'true')
+          btn.textContent = 'Procesando…'
+        })
+      })
+    })
+  })()
+</script>
+
+<style>
+  .detail {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
+    display: grid;
+    gap: var(--spacing-stack);
+  }
+  .detail__back a {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    text-decoration: none;
+  }
+  .detail__back a:hover {
+    color: var(--color-ink);
+  }
+  .detail__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .detail__eyebrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-teal-deep);
+  }
+  .detail__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+  }
+  .detail__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .detail__h2 {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h2);
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+  }
+  .detail__body,
+  .detail__note {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .detail__list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    padding: 0 0 0 1.1rem;
+  }
+  .detail__item {
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .detail__buy {
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-surface);
+  }
+  .detail__price {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    color: var(--color-ink);
+    margin: 0 0 0.35rem;
+  }
+  .detail__price-note {
+    font-size: var(--text-eyebrow);
+    color: var(--ink-mute-strong);
+    margin: 0 0 1.25rem;
+  }
+</style>

@@ -1,0 +1,85 @@
+---
+/**
+ * CaseBreakout.astro — sección a sangre para el cuerpo de un caso ancho
+ *
+ * Rompe la medida del cuerpo del caso (o de cualquier contenedor no recortado)
+ * hasta el ancho del viewport con la técnica estable `margin-inline: calc(50% -
+ * 50vw)` (no suma scrollbar como haría width:100vw). El contenido interior se
+ * vuelve a capar al container-wide con padding de sección, así el bloque respira
+ * a lo ancho sin que el texto se estire sin límite.
+ *
+ * Es la pieza que permite, en Opción A, que un MDX componga figuras y pruebas a
+ * todo lo ancho sin tocar la plantilla por cada caso. La plantilla solo tiene
+ * que no recortar (ningún overflow:hidden en la cadena de ancestros).
+ *
+ * Props:
+ *   - tone:   'paper' (default) | 'surface' | 'forest'. forest cambia de mundo
+ *             (drenched) y ajusta el color de texto por defecto.
+ *   - petals: firma de marca (BrandPetals) anclada a una esquina. Solo en tone
+ *             forest tiene sentido visual; usar con mesura (una por página).
+ *   - labelledby / label: accesibilidad de la <section>.
+ *   - class:  clases extra para el contenedor interior.
+ */
+import BrandPetals from './BrandPetals.astro'
+
+interface Props {
+  tone?: 'paper' | 'surface' | 'forest'
+  petals?: boolean
+  labelledby?: string
+  label?: string
+  class?: string
+}
+
+const {
+  tone = 'paper',
+  petals = false,
+  labelledby,
+  label,
+  class: className = '',
+} = Astro.props
+---
+
+<section
+  class:list={['cbo', `cbo--${tone}`]}
+  aria-labelledby={labelledby}
+  aria-label={label}
+>
+  <div class:list={['cbo__inner', className]}>
+    {petals && <BrandPetals tone={tone === 'forest' ? 'paper' : 'ink'} corner="top-right" size={280} />}
+    <div class="cbo__content">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cbo {
+    /* A sangre desde cualquier contenedor no recortado, sin scrollbar extra. */
+    margin-inline: calc(50% - 50vw);
+    margin-block: clamp(2.75rem, 6vw, 5rem);
+  }
+  .cbo--surface {
+    background: var(--color-surface);
+  }
+  .cbo--forest {
+    background: var(--color-forest);
+    color: var(--paper-on-dark);
+  }
+  .cbo__inner {
+    position: relative;
+    overflow: hidden;
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-x);
+  }
+  /* En mundos con fondo, damos aire vertical propio a la banda. */
+  .cbo--surface .cbo__inner,
+  .cbo--forest .cbo__inner {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  /* El contenido por encima de la firma de pétalos. */
+  .cbo__content {
+    position: relative;
+    z-index: 1;
+  }
+</style>

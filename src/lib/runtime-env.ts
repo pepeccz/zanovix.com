@@ -14,8 +14,9 @@
  *     rebuild. Cambiar la clave = reiniciar, no reconstruir.
  *   - Desarrollo (astro dev): si no esta en process.env, usa el .env de Vite.
  *
- * SERVER-ONLY: solo debe importarse desde rutas SSR (prerender = false) o
- * modulos de servidor (send.ts). Nunca desde codigo de cliente.
+ * SERVER-ONLY: solo debe importarse desde codigo de servidor: rutas SSR
+ * (todas por defecto bajo output: 'server', no una excepcion) o modulos de
+ * servidor (send.ts). Nunca desde codigo de cliente.
  */
 
 /**

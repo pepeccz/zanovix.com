@@ -7,7 +7,10 @@
  * modelo, parseada a AutomationSketch. EL PRODUCTO ES LA HONESTIDAD: el prompt
  * prohibe plazos, precios y cifras inventadas (ver sketch.ts).
  *
- * Ruta on-demand (prerender = false). El resto del sitio sigue estatico.
+ * Bajo output: 'server', SSR es el modo por defecto de todo el sitio; esta
+ * ruta no necesita ningun opt-in especial mas alla del `prerender = false`
+ * explicito de mas abajo (redundante con el default, se deja como
+ * documentacion).
  *
  * Integracion OpenRouter (API compatible con OpenAI):
  *   POST https://openrouter.ai/api/v1/chat/completions

@@ -22,7 +22,28 @@
  */
 import { getCollection, render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
 import PageLayout from '../../layouts/PageLayout.astro'
+
+/**
+ * Assets de casos resueltos por ruta (string en frontmatter -> asset optimizado).
+ * import.meta.glob eager mapea cada asset bajo src/assets/casos a su módulo, así
+ * la plantilla genérica puede resolver logo/cover desde un string del frontmatter
+ * sin que cada caso tenga que importar en su .astro. Cubre SVG e imágenes raster.
+ */
+const caseAssets = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/casos/**/*.{svg,png,jpg,jpeg,webp,avif}',
+  { eager: true },
+)
+function resolveAsset(rel?: string): ImageMetadata | undefined {
+  if (!rel) return undefined
+  const asset = caseAssets[`../../assets/casos/${rel}`]?.default
+  if (!asset && import.meta.env.DEV) {
+    console.warn(`[casos] No se ha podido resolver el asset "${rel}" en src/assets/casos/`)
+  }
+  return asset
+}
 
 // Prerender estático: la web es SSR (output:server), pero los casos son
 // contenido estático. Con prerender=true, getStaticPaths SÍ controla qué rutas
@@ -51,12 +72,23 @@ const { Content } = await render(caso)
 
 // Metadata de cabecera: sector · zona · año, solo lo que exista.
 const meta = [data.sector, data.zona, data.year].filter(Boolean).join(' · ')
+
+// Prueba real: logo del cliente (con filete) y enlace a la web en producción.
+const logo = resolveAsset(data.logo)
+const liveLabel = data.liveLabel ?? 'Ver la web en producción'
+
+// Imagen social (Open Graph): la portada del caso, ya optimizada a un ancho fijo.
+const coverAsset = resolveAsset(data.cover)
+const ogImage = coverAsset
+  ? (await getImage({ src: coverAsset, width: 1200, height: 630, fit: 'cover', format: 'webp' })).src
+  : undefined
 ---
 
 <PageLayout
   title={`${data.title} · Casos · Zanovix`}
   description={data.summary}
   page="casos"
+  image={ogImage}
 >
   {
     data.draft && (
@@ -69,6 +101,20 @@ const meta = [data.sector, data.zona, data.year].filter(Boolean).join(' · ')
 
   <!-- ── Cabecera ──────────────────────────────────────────────────── -->
   <header class="case-head" aria-labelledby="case-title">
+    {
+      logo && (
+        <div class="case-head__logo">
+          <img
+            src={logo.src}
+            alt={data.logoAlt ?? ''}
+            width={logo.width || 160}
+            height={logo.height || 48}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      )
+    }
     <p class="case-head__meta">{meta}</p>
     <h1 id="case-title" class="display case-head__title">{data.title}</h1>
     <p class="case-head__summary">{data.summary}</p>
@@ -81,6 +127,24 @@ const meta = [data.sector, data.zona, data.year].filter(Boolean).join(' · ')
         </ul>
       )
     }
+    {
+      data.liveUrl && (
+        <p class="case-head__live">
+          <a
+            class="cta-primary"
+            href={data.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {liveLabel}
+            <span class="case-head__live-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <span class="case-head__live-note">Abre el sitio real del cliente en una pestaña nueva.</span>
+        </p>
+      )
+    }
   </header>
 
   <!-- ── El problema (por qué) ─────────────────────────────────────── -->
@@ -91,14 +155,28 @@ const meta = [data.sector, data.zona, data.year].filter(Boolean).join(' · ')
     </div>
   </section>
 
-  <!-- ── El desarrollo (cómo / qué se hizo) ────────────────────────── -->
+  <!-- ── El desarrollo (cómo / qué se hizo) ─────────────────────────────
+   * data.wide = true: lienzo ancho art-dirigido. El cuerpo compone con sus
+   * propios componentes (pasos, figuras a sangre, pruebas) y controla su
+   * propia medida; no lo estrecha la columna de prosa.
+   * data.wide = false (genérico): columna de prosa legible centrada, como
+   * siempre, para casos de markdown plano.
+   -->
   <section class="case-body" aria-labelledby="work-title">
-    <div class="case-body__inner">
+    <div class:list={['case-body__inner', { 'case-body__inner--wide': data.wide }]}>
       <h2 id="work-title" class="case-body__label">Cómo lo hicimos</h2>
       {data.approach && <p class="case-body__intro">{data.approach}</p>}
-      <div class="prose">
-        <Content />
-      </div>
+      {
+        data.wide ? (
+          <div class="case-canvas">
+            <Content />
+          </div>
+        ) : (
+          <div class="prose">
+            <Content />
+          </div>
+        )
+      }
     </div>
   </section>
 
@@ -201,6 +279,40 @@ const meta = [data.sector, data.zona, data.year].filter(Boolean).join(' · ')
     border-radius: 999px;
   }
 
+  /* Logo del cliente: prueba real de marca. Filete sobrio, sin sombra. */
+  .case-head__logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1rem;
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 6px;
+    background: var(--color-surface);
+  }
+  .case-head__logo img {
+    display: block;
+    height: clamp(1.75rem, 2.5vw, 2.25rem);
+    width: auto;
+    max-width: min(60vw, 15rem);
+  }
+
+  /* CTA a la web real en producción. */
+  .case-head__live {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin: 2rem 0 0;
+  }
+  .case-head__live-arrow {
+    font-size: 0.9em;
+  }
+  .case-head__live-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    color: var(--ink-mute-strong);
+  }
+
   /* ── Bloques de texto (problema / resultados) ──────────────────── */
   .case-block {
     max-width: var(--container-wide);
@@ -264,9 +376,51 @@ const meta = [data.sector, data.zona, data.year].filter(Boolean).join(' · ')
     margin: 0 0 2rem;
   }
 
-  /* Prosa del markdown del caso */
+  /* Lienzo ancho (data.wide): el cuerpo del caso ocupa el ancho de sección y
+   * cada componente controla su propia medida. Los bloques de texto sueltos
+   * (markdown plano dentro de un caso ancho) se mantienen legibles con una
+   * medida propia; las figuras a sangre rompen a viewport con su propia técnica. */
+  .case-body__inner--wide {
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .case-canvas {
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--color-ink);
+  }
+  /* Ritmo vertical entre bloques del cuerpo ancho (componentes + texto). */
+  .case-canvas > :global(* + *) {
+    margin-top: clamp(2.75rem, 6vw, 5rem);
+  }
+  /* Texto suelto dentro del lienzo ancho: medida legible, no a todo el ancho. */
+  .case-canvas :global(> p) {
+    max-width: 62ch;
+    margin-block: 0;
+    text-wrap: pretty;
+  }
+  /* Pie honesto bajo una figura a sangre (p.ej. el comparador antes/después). */
+  .case-canvas :global(.case-fignote) {
+    font-family: var(--font-mono);
+    font-size: var(--text-eyebrow);
+    line-height: 1.6;
+    color: var(--ink-mute-strong);
+    max-width: 74ch;
+    margin: 1.25rem auto 0;
+  }
+  /* MDX puede envolver el contenido en un <p> anidado dentro del wrapper;
+   * la tipografía debe heredar igual y el margen interno se anula. */
+  .case-canvas :global(.case-fignote p) {
+    margin: 0;
+  }
+  .case-canvas :global(.case-fignote strong) {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  /* Prosa del markdown del caso (columna estrecha, casos genéricos) */
   .prose {
-    max-width: 65ch;
+    max-width: 68ch;
+    margin-inline: auto;
     font-size: var(--text-body);
     line-height: 1.7;
     color: var(--color-ink);

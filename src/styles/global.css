@@ -1222,6 +1222,17 @@ h1, h2, h3, blockquote {
   max-width: 54ch;
   margin: 0 0 1.75rem;
 }
+.svc__cta-lede a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-teal-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.svc__cta-lede a:hover {
+  text-decoration-color: var(--color-teal);
+}
 .svc__mail {
   font-family: var(--font-mono);
   font-size: clamp(1.375rem, 2.5vw + 0.5rem, 2.25rem);
@@ -1235,6 +1246,102 @@ h1, h2, h3, blockquote {
 }
 .svc__mail:hover {
   text-decoration-color: var(--color-teal);
+}
+
+/* ── Lista whole-card-anchor (extraida de servicios/index.astro, ADR-1a) ──
+ * Patron de lista con hairlines: cada item es un <a> de tarjeta completa
+ * (whole-card anchor), sin card-grid ni sombra. Nacio en servicios/index.astro
+ * como <style> con scope de pagina; se extrae aqui porque /tienda necesita el
+ * mismo patron para sus tarjetas comprables (ver design ADR-1a) y duplicarlo
+ * habria creado exactamente el tipo de drift que este sistema evita en otros
+ * sitios. servicios/index.astro consume estas mismas clases globales ahora
+ * (su <style> local ya no las redefine).
+ */
+.list {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 var(--spacing-section-x);
+}
+.list__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list__item {
+  border-top: 1px solid var(--color-rule);
+}
+.list__item:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.list__link {
+  display: grid;
+  gap: 0.5rem;
+  padding: clamp(1.5rem, 3vw, 2.75rem) 0;
+  text-decoration: none;
+  color: inherit;
+}
+@media (min-width: 760px) {
+  .list__link {
+    grid-template-columns: minmax(0, 24rem) 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+}
+.list__name {
+  font-family: var(--font-display);
+  font-weight: 540;
+  font-size: var(--text-h2);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-ink);
+  margin: 0;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.list__lede {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+  margin: 0;
+}
+.list__for {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: baseline;
+  font-family: var(--font-brand);
+  font-size: var(--text-eyebrow);
+  color: var(--ink-mute);
+  margin: 0.25rem 0 0;
+}
+.list__go {
+  color: var(--ink-mute-strong);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.list__link:hover .list__go,
+.list__link:focus-visible .list__go {
+  color: var(--color-teal-deep);
+}
+@media (min-width: 760px) {
+  .list__for {
+    justify-content: space-between;
+  }
+}
+/* Estado interactivo en todo el bloque enlazado */
+.list__link:hover .list__name,
+.list__link:focus-visible .list__name {
+  color: var(--color-teal-deep);
+}
+.list__link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .list__link:hover .list__go {
+    transform: translateX(3px);
+  }
 }
 
 /* ── CTA al formulario (cierres de pagina) ────────────────────────────
@@ -3129,4 +3236,124 @@ h1, h2, h3, blockquote {
 /* Suppress body paragraph on sketch-evidence turns (card replaces it) */
 .assistant-msg--sketch-evidence .assistant-msg__body {
   display: none;
+}
+
+/* ── BeforeAfterSlider (isla React, caso Smart Catering) ────────────
+ * Comparador antes/después con divisor arrastrable (pointer events) +
+ * <input type="range"> accesible. Plano: sin box-shadow, hairline +
+ * acento teal en el divisor (excepción deliberada de 2px, como el
+ * subrayado de mailto). Ver src/components/react/BeforeAfterSlider.tsx.
+ */
+.bas {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+}
+.bas__stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 6px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  background: var(--color-surface);
+}
+.bas__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.bas__clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bas__label {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.25rem);
+  z-index: 2;
+  font-family: var(--font-brand);
+  font-size: var(--text-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  background: var(--paper-overlay);
+  backdrop-filter: blur(4px);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.bas__label--before {
+  left: clamp(0.75rem, 2vw, 1.25rem);
+}
+.bas__label--after {
+  right: clamp(0.75rem, 2vw, 1.25rem);
+}
+.bas__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-teal-deep);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+.bas__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(2.5rem, 3vw, 3.25rem);
+  height: clamp(2.5rem, 3vw, 3.25rem);
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule-strong);
+  display: grid;
+  place-items: center;
+}
+.bas__handle-arrows {
+  color: var(--color-teal-deep);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.bas__control {
+  margin-top: 1rem;
+}
+.bas__range {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  height: 1px;
+  background: var(--color-rule-strong);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bas__range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--color-teal-deep);
+  border: 1px solid var(--color-paper);
+  cursor: pointer;
+}
+.bas__range::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--color-teal-deep);
+  border: 1px solid var(--color-paper);
+  cursor: pointer;
+}
+.bas__range:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
 }

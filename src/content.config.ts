@@ -84,8 +84,35 @@ const casos = defineCollection({
         role: z.string().optional(),
       })
       .optional(),
-    /** Imagen de portada opcional (ruta pública o import). */
+    /**
+     * Imagen de portada / social (Open Graph). Ruta relativa dentro de
+     * src/assets/casos (p.ej. "smartcatering/home-after.webp"). La plantilla la
+     * resuelve a un asset optimizado y la usa como imagen social de la página.
+     */
     cover: z.string().optional(),
+    /**
+     * Logo del cliente (prueba real de marca). Ruta relativa dentro de
+     * src/assets/casos (SVG o imagen). Se muestra pequeño y con filete en la
+     * cabecera. Solo con permiso del cliente.
+     */
+    logo: z.string().optional(),
+    /** Texto alternativo del logo del cliente (accesibilidad). */
+    logoAlt: z.string().optional(),
+    /**
+     * Enlace a la web real en producción (prueba real). Si existe, la cabecera
+     * muestra un CTA "Ver la web en producción" que abre el sitio del cliente.
+     */
+    liveUrl: z.url().optional(),
+    /** Etiqueta del CTA de la web en producción. Default: "Ver la web en producción". */
+    liveLabel: z.string().optional(),
+    /**
+     * Layout ancho y art-dirigido. Cuando es true, el cuerpo del caso NO se
+     * envuelve en la columna estrecha de prosa: se le da un lienzo ancho
+     * (container-wide) para que componga con componentes propios (pasos,
+     * figuras a sangre, pruebas). Los casos de markdown plano dejan este flag en
+     * false y siguen usando la columna de prosa legible de siempre.
+     */
+    wide: z.boolean().default(false),
     /** Orden en el índice (menor = antes). Default alto para que vaya al final. */
     order: z.number().default(100),
     /** draft:true => NO se publica en producción ni en el índice. */

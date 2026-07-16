@@ -6,7 +6,10 @@
  * y si lo recomendaria. Devuelve la RESPUESTA REAL del modelo, parseada a
  * GeoSnapshot. EL PRODUCTO ES LA HONESTIDAD: no se fabrica nada (ver geo.ts).
  *
- * Ruta on-demand (prerender = false). El resto del sitio sigue estatico.
+ * Bajo output: 'server', SSR es el modo por defecto de todo el sitio; esta
+ * ruta no necesita ningun opt-in especial mas alla del `prerender = false`
+ * explicito de mas abajo (redundante con el default, se deja como
+ * documentacion).
  *
  * Integracion OpenRouter (API compatible con OpenAI):
  *   POST https://openrouter.ai/api/v1/chat/completions

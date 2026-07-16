@@ -1,0 +1,261 @@
+---
+/**
+ * tienda/index.astro — listado de la tienda de servicios
+ *
+ * SSR por defecto (output: 'server'), sin export const prerender (design
+ * ADR-5 / spec ssr-prerender-behavior). Listado puro: ninguna tarjeta aloja
+ * un formulario de compra (design ADR-1b) — las tarjetas comprables son un
+ * <a> de tarjeta completa (whole-card anchor, reutiliza .list* extraido a
+ * global.css, ver ADR-1a) hacia su pagina de detalle/compra; las no
+ * comprables son un boton-CTA-dentro-de-tarjeta que abre el dialogo de
+ * contacto (data-open-contact, con /contacto como fallback sin JS). Los dos
+ * patrones son visualmente distintos a proposito (spec: "the two card types
+ * MUST be visibly distinct layouts").
+ *
+ * Unico error que esta pagina renderiza: `?error=invalid_service`, cuando el
+ * endpoint de checkout no pudo resolver el service_code en si (no hay pagina
+ * de detalle a la que volver). Cualquier otro error de checkout redirige a
+ * la pagina de detalle de origen (ver api/checkout.ts).
+ */
+import PageLayout from '../../layouts/PageLayout.astro'
+import { SERVICES } from '../../data/tienda'
+
+// Cache-Control: no-store en toda respuesta de /tienda* (design Interfaces/
+// Contracts).
+Astro.response.headers.set('Cache-Control', 'no-store')
+
+const errorCode = Astro.url.searchParams.get('error')
+// invalid_service es el UNICO codigo que /tienda renderiza (spec Rev 4,
+// Scenario "Listing renders fallback error banner"); cualquier otro valor se
+// trata igual, con el mismo mensaje generico, para no dejar al visitante sin
+// explicacion si llega un codigo inesperado.
+const errorMessage = errorCode
+  ? 'Hubo un problema al identificar el servicio que intentabas comprar. Elige de nuevo la tarjeta o escríbenos si el fallo continúa.'
+  : null
+
+const DETAIL_PATH: Record<string, string> = {
+  'ZNX-AUD-IA': '/tienda/auditoria-visibilidad-ia',
+  'ZNX-DIAG': '/tienda/diagnostico-ia',
+}
+
+const buyable = SERVICES.filter((s) => s.buyable)
+const consultar = SERVICES.filter((s) => !s.buyable)
+
+/** Formatea euros en es-ES; solo muestra decimales cuando el importe los
+ * tiene de verdad, igual que el ejemplo del design ("390 € + 21% IVA
+ * (471,90 €)"). Nunca hardcodea el importe: siempre viene del catalogo. */
+function formatEur(amount: number): string {
+  const hasCents = Math.round(amount * 100) % 100 !== 0
+  return `${new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(amount)} €`
+}
+
+/** Texto de precio para la tarjeta de listado. Auditoria tiene un unico
+ * tramo: precio cerrado. Diagnostico tiene 3 tramos: se muestra "desde" el
+ * mas barato, con nota de cuantos tramos hay (el desglose completo vive en
+ * su pagina de detalle). */
+function priceLine(service: (typeof buyable)[number]): string {
+  const cheapest = service.tiers[0]
+  if (service.tiers.length === 1) {
+    return `${formatEur(cheapest.netEur)} + 21 % IVA (${formatEur(cheapest.grossEur)})`
+  }
+  return `Desde ${formatEur(cheapest.netEur)} + 21 % IVA (desde ${formatEur(cheapest.grossEur)}, ${service.tiers.length} tramos)`
+}
+---
+
+<PageLayout
+  title="Tienda · Zanovix"
+  description="Servicios de IA con alcance y precio cerrados: Auditoría de Visibilidad IA y Diagnóstico IA + Roadmap. Compra directa, sin presupuesto previo."
+  page="tienda"
+>
+  <section class="intro" aria-labelledby="intro-title" data-reveal>
+    <h1 id="intro-title" class="display intro__title">La tienda de Zanovix</h1>
+    <p class="intro__lede">
+      Precio público porque el alcance está cerrado. Esto no es un catálogo completo de lo que
+      hacemos: son las intervenciones de alcance fijo que puedes comprar directamente, sin pasar
+      antes por una conversación. Todo lo demás sigue empezando por el
+      <a href="/diagnostico" data-open-contact data-contact-origin="tienda-intro-diagnostico">diagnóstico</a>.
+    </p>
+
+    {errorMessage && (
+      <div class="leadform__global" role="alert">
+        <p class="leadform__global-msg">{errorMessage}</p>
+      </div>
+    )}
+  </section>
+
+  <section class="list" aria-label="Servicios con compra directa">
+    <ul class="list__items">
+      {
+        buyable.map((service, i) => (
+          <li class="list__item" data-reveal data-reveal-i={i}>
+            <a class="list__link" href={DETAIL_PATH[service.code]}>
+              <h2 class="list__name">{service.name}</h2>
+              <p class="list__lede">{service.lede}</p>
+              <p class="list__for">
+                <span>{priceLine(service)}</span>
+                <span class="list__go" aria-hidden="true">Ver y comprar →</span>
+              </p>
+              <p class="list__price-note">
+                Importe bruto pendiente de verificación final con el gestor.
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="consult" aria-labelledby="consult-title" data-reveal>
+    <h2 id="consult-title" class="consult__title">Alcance a medida: se define contigo</h2>
+    <p class="consult__lede">
+      Estas tres líneas no tienen precio cerrado porque el alcance varía demasiado de un negocio a
+      otro. Escríbenos y lo miramos juntos.
+    </p>
+    <ul class="consult__items">
+      {
+        consultar.map((service) => (
+          <li class="consult__item">
+            <h3 class="consult__name">{service.name}</h3>
+            <p class="consult__desc">{service.lede}</p>
+            <a
+              class="consult__cta"
+              href="/contacto"
+              data-open-contact
+              data-contact-origin={service.consultarOrigin}
+            >
+              Consultar
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</PageLayout>
+
+<style>
+  /* Nota de precio bruto pendiente de verificacion (spec: Store Listing Page,
+   * "gross figures MUST be marked pending gestor/accountant verification").
+   * Mismo patron visual que `.detail__price-note` en las paginas de detalle
+   * (auditoria-visibilidad-ia.astro / diagnostico-ia.astro), adaptado al
+   * layout de tarjeta de listado: ocupa el ancho completo de la tarjeta.
+   */
+  .list__price-note {
+    grid-column: 1 / -1;
+    font-size: var(--text-eyebrow);
+    color: var(--ink-mute-strong);
+    margin: 0.35rem 0 0;
+  }
+  .intro {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
+  }
+  .intro__title {
+    font-size: var(--text-display);
+    color: var(--color-ink);
+    margin: 0 0 1.25rem;
+    max-width: 18ch;
+  }
+  .intro__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 1.5rem;
+  }
+  .intro__lede a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 3px;
+  }
+  .intro__lede a:hover {
+    text-decoration-color: var(--color-teal);
+  }
+
+  /* ── No comprable: boton-CTA-dentro-de-tarjeta ────────────────────────
+   * Deliberadamente distinto del patron .list__link (whole-card anchor): aqui
+   * la tarjeta NO es un enlace, es un contenedor con un boton propio. Deja
+   * claro de un vistazo cual navega directo a comprar y cual abre el
+   * dialogo de contacto (spec: "the two card types MUST be visibly distinct
+   * layouts").
+   */
+  .consult {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .consult__title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h2);
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    margin: 0 0 0.75rem;
+  }
+  .consult__lede {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 54ch;
+    margin: 0 0 2rem;
+  }
+  .consult__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+  }
+  @media (min-width: 760px) {
+    .consult__items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .consult__item {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 3vw, 1.5rem);
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-surface);
+  }
+  .consult__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .consult__desc {
+    font-size: var(--text-body);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 0.5rem;
+  }
+  .consult__cta {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-ink);
+    color: var(--paper-on-dark);
+    border-radius: 10px;
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--text-eyebrow);
+    text-decoration: none;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .consult__cta:hover {
+    background: var(--color-forest);
+  }
+  .consult__cta:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+</style>

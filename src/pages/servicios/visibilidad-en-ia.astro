@@ -1,6 +1,6 @@
 ---
 /**
- * servicios/visibilidad-en-ia.astro — producto de entrada "Tu negocio en la IA"
+ * servicios/visibilidad-en-ia.astro — producto de entrada "Visibilidad en IA"
  *
  * Auditoria medible de visibilidad en asistentes de IA (ChatGPT, Perplexity,
  * Gemini, Google AI). Es un producto upstream que alimenta el Diagnostico;
@@ -14,19 +14,57 @@ import PageLayout from '../../layouts/PageLayout.astro'
 import BrandPetals from '../../components/astro/ui/BrandPetals.astro'
 import GeoSimulator from '../../components/react/GeoSimulator.tsx'
 import RecommendMechanism from '../../components/astro/ui/RecommendMechanism.astro'
-import { service } from '../../lib/seo/schema'
+import { service, faqPage } from '../../lib/seo/schema'
+
+const FAQ_ITEMS = [
+  {
+    question: '¿Por qué ChatGPT le recomienda a mi competencia y a mí ni me menciona?',
+    answer: 'Porque la IA solo recomienda negocios de los que tiene señales claras, y hoy las tuyas no le llegan o llegan más débiles que las de tu competencia. No es un castigo ni un ranking secreto: falta presencia, contexto y fuentes que la IA pueda leer y citar. Lo primero que hacemos es medir esas señales para ver dónde se rompe la cadena en tu caso.',
+  },
+  {
+    question: '¿Esto no es lo mismo que el SEO de Google de siempre?',
+    answer: 'Comparten raíz, pero no son lo mismo. El SEO clásico pelea por un puesto en una lista de enlaces; aquí el cliente le pregunta a una IA y recibe una respuesta directa, sin lista, donde o te nombra o no existes para él. Un buen SEO ayuda, pero no garantiza que la IA te cite, así que medimos y trabajamos esa capa aparte.',
+  },
+  {
+    question: '¿Me garantizáis salir el primero en ChatGPT?',
+    answer: 'No, y quien te lo prometa miente. En una IA no hay posiciones fijas: los modelos son probabilísticos y la misma pregunta puede dar respuestas distintas. Lo que sí podemos hacer es medir tu visibilidad real, trabajar las palancas que mueven la aguja y enseñarte en los números si sube o no.',
+  },
+  {
+    question: '¿Cómo sabéis qué dice de mi negocio una IA como ChatGPT o Perplexity?',
+    answer: 'Les hacemos a varias IAs decenas de preguntas como las que haría un cliente real, en varios modelos y repetidas varias veces para que el resultado no sea casualidad. Con eso medimos en cuántas respuestas apareces, quién aparece en tu lugar y qué fuentes cita la IA. Es una foto medida, no una impresión.',
+  },
+  {
+    question: '¿En cuánto tiempo se nota y cómo sé que ha servido para algo?',
+    answer: 'Con honestidad: trabajar la visibilidad en IA es lento y depende de tu punto de partida y tu sector, así que no te damos una fecha inventada. Lo que sí hacemos es medir tu situación al principio y volver a medir después, para que el avance lo veas en datos y no en promesas. Si el número sube, lo verás; si no, también te lo diremos.',
+  },
+  {
+    question: 'Tengo un negocio pequeño y local. ¿Esto va conmigo o es solo para grandes?',
+    answer: 'Va contigo, y muchas veces es donde más se nota. Cuando alguien le pregunta a una IA por un servicio en tu zona, la respuesta nombra a unos pocos negocios, y entrar en esa lista corta pesa más que pelear con marcas nacionales. Lo primero es medir cómo te ve hoy una IA en tus búsquedas reales, antes de decidir si merece la pena trabajarlo.',
+  },
+  {
+    question: '¿Qué me llevo exactamente, y me vale aunque luego no siga con vosotros?',
+    answer: 'Te llevas un informe con tu foto actual de visibilidad, un scorecard, un plan priorizado de 90 días y una reunión para explicártelo en claro. Vale por sí solo: aunque no sigas con nosotros, te quedas sabiendo dónde estás y qué tendrías que hacer. No es una caja negra que solo funcione si nos pagas cada mes.',
+  },
+  {
+    question: '¿No basta con poner un llms.txt o algún truco técnico para que la IA me lea?',
+    answer: 'No. El llms.txt es un archivo que algunos venden como atajo, pero ni Google ni los asistentes de IA lo usan: Google lo ha dicho en público y en los registros del servidor se ve que las IAs ni lo consultan. La visibilidad en IA se trabaja con presencia real, contexto claro de tu negocio y fuentes que el modelo pueda leer y citar, no con trucos. Si alguien te cobra por un archivo mágico, desconfía.',
+  },
+]
 ---
 
 <PageLayout
-  title="Tu negocio en la IA · Zanovix"
+  title="Visibilidad en IA · Zanovix"
   description="Medimos tu visibilidad real en ChatGPT, Perplexity, Gemini y Google AI: dónde estás hoy, por qué, y un plan de 90 días. Sin promesas de humo."
   page="servicios"
-  jsonLd={service({
-    name: 'Analisis de visibilidad en IA',
-    serviceType: 'Auditoria de visibilidad en asistentes de IA (GEO)',
-    url: 'https://zanovix.com/servicios/visibilidad-en-ia',
-    description: 'Medicion real de tu visibilidad en ChatGPT, Perplexity, Gemini y Google AI. Informe con foto actual, scorecard y plan de 90 dias. Sin promesas de humo.',
-  })}
+  jsonLd={[
+    service({
+      name: 'Visibilidad en IA',
+      serviceType: 'Auditoría de visibilidad en asistentes de IA (GEO)',
+      url: 'https://zanovix.com/servicios/visibilidad-en-ia',
+      description: 'Medicion real de tu visibilidad en ChatGPT, Perplexity, Gemini y Google AI. Informe con foto actual, scorecard y plan de 90 dias. Sin promesas de humo.',
+    }),
+    faqPage(FAQ_ITEMS),
+  ]}
 >
   <article class="svc">
     <p class="svc__back">
@@ -34,7 +72,7 @@ import { service } from '../../lib/seo/schema'
     </p>
 
     <header class="svc__head" data-reveal>
-      <p class="svc__eyebrow">Tu negocio en la IA</p>
+      <p class="svc__eyebrow">Visibilidad en IA</p>
       <h1 class="display svc__title">
         Cuando alguien le pregunta a una IA por tu sector, ¿apareces tú o tu competencia?
       </h1>
@@ -145,6 +183,20 @@ import { service } from '../../lib/seo/schema'
       </p>
     </section>
 
+    <!-- ── FAQ: pasajes citables GEO (FAQPage JSON-LD via FAQ_ITEMS) ────────
+     * Resuelve objeciones del comprador antes del CTA. Una sola fuente de
+     * verdad: FAQ_ITEMS alimenta tanto el render visible como el schema.
+     -->
+    <section class="svc__block svc__faq" aria-labelledby="faq" data-reveal>
+      <h2 id="faq" class="svc__h2">Preguntas frecuentes</h2>
+      {FAQ_ITEMS.map((item) => (
+        <details class="faq__item">
+          <summary class="faq__q">{item.question}</summary>
+          <p class="faq__a">{item.answer}</p>
+        </details>
+      ))}
+    </section>
+
     <!-- ── Pausa de marca (forest): dónde encaja en el portfolio ──────────
      * Rompe el tramo ink-sobre-paper antes del cierre. Mismo ritmo visual que
      * el hub de servicios y el detalle de la web GEO: paper↔forest↔paper.
@@ -171,17 +223,18 @@ import { service } from '../../lib/seo/schema'
     <section class="svc__cta" aria-labelledby="cta">
       <h2 id="cta" class="display svc__cta-title">¿Sabes ya cómo te ve la IA?</h2>
       <p class="svc__cta-lede">
-        A partir de 750 €, como orientación: no cerramos precio a ciegas en la
-        web, el final lo vemos con tu caso. Estoy cerrando los primeros clientes
-        a precio de lanzamiento mientras construyo casos reales, así que cuando
-        los tenga, sube.
+        Esta auditoría que acabas de ver también puedes reservarla ya, con
+        alcance cerrado y precio público, en <a href="/tienda">la tienda</a>.
+        El diagnóstico es distinto: ahí miramos tu negocio entero frente a la
+        IA, y el coste se define contigo según lo que veamos en tu caso, no
+        antes.
       </p>
       <a
         class="cta-primary"
-        href="/contacto"
+        href="/diagnostico"
         data-open-contact
-        data-contact-origin="visibilidad-en-ia-cta"
-      >Solicita tu análisis de visibilidad en IA</a>
+        data-contact-origin="visibilidad-en-ia"
+      >Reservar diagnóstico</a>
       <p class="cta-fallback">
         Si lo prefieres, escríbenos directo a
         <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
@@ -244,5 +297,93 @@ import { service } from '../../lib/seo/schema'
     letter-spacing: 0.08em;
     color: var(--ink-mute-strong);
     margin: 0.75rem 0 0;
+  }
+
+  /* ── FAQ: flat disclosure rows with hairline separators ────────────────
+   * Movimiento 4 (canon §4): indice con hairlines. Cero box-shadow.
+   * Patron de marca coherente con .svc__item ya presente en la pagina.
+   * Surface: paper (antes de la pausa forest). Un solo teal: marcador.
+   */
+  .svc__faq {
+    max-width: 62ch;
+  }
+
+  .faq__item {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .faq__item:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  /* Remove browser default triangle on summary */
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(0.875rem, 2vw, 1.25rem) 0;
+    font-family: var(--font-brand);
+    font-weight: 540;
+    font-size: var(--text-body);
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  /* Brand marker: thin chevron in teal (1.5px stroke, coherent with the line
+   * diagrams in the design family). Rotates on open (45deg closed to -135deg
+   * open) so the state does not rely on color alone. */
+  .faq__q::after {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.5px solid var(--color-teal-deep);
+    border-bottom: 1.5px solid var(--color-teal-deep);
+    transform: rotate(45deg);
+  }
+
+  details[open] > .faq__q::after {
+    transform: rotate(-135deg);
+  }
+
+  /* Focus ring: teal, consistent with .svc__eyebrow::before accent */
+  .faq__q:focus-visible {
+    outline: 2px solid var(--color-teal-deep);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Answer: Hanken (--font-sans default), ink-mute-strong — NEVER teal
+   * (contrast 2.55:1 fails WCAG AA). Matches .svc__note tone. */
+  .faq__a {
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-mute-strong);
+    margin: 0;
+    padding-bottom: clamp(0.875rem, 2vw, 1.25rem);
+  }
+
+  /* Motion: reveal within canon budget (200-300ms ease-out for panel open).
+   * prefers-reduced-motion: skip animation, jump to final state. */
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__q::after {
+      transition: transform 250ms ease-out;
+    }
+
+    details[open] > .faq__a {
+      animation: faq-reveal 250ms ease-out;
+    }
+  }
+
+  @keyframes faq-reveal {
+    from { opacity: 0; }
+    to   { opacity: 1; }
   }
 </style>

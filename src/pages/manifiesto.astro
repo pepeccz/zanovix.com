@@ -33,6 +33,7 @@ const { Content } = await render(entry)
   >
     <!-- Contenedor narrow para lectura (~64ch) -->
     <div class="manifesto-body">
+      <h1 class="display">Manifiesto Zanovix</h1>
       <Content />
     </div>
   </article>
@@ -50,6 +51,18 @@ const { Content } = await render(entry)
     font-weight: 400;
     font-size: clamp(1rem, 0.3vw + 0.92rem, 1.1875rem);
     line-height: 1.75;
+    color: var(--color-ink);
+  }
+
+  /* Título de página (h1): display de marca, mayor que los h2 del cuerpo para
+   * que la jerarquía no quede invertida. */
+  .manifesto-body h1 {
+    font-family: var(--font-display);
+    font-weight: 560;
+    font-size: var(--text-h1);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0 0 2.5rem;
     color: var(--color-ink);
   }
 
