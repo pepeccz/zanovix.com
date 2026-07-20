@@ -136,6 +136,34 @@ export const SERVICES: Service[] = [
     ],
   },
   {
+    code: 'ZNX-AUD-N8N',
+    name: 'Auditoría de adopción N8N',
+    lede: 'Inventario y puntuación de tus flujos N8N, con la cuota de mantenimiento ya calculada.',
+    buyable: true,
+    // Precio por tramos segun numero de flujos: brackets y cifras aun sin
+    // definir por el gestor (BD-N1). Los tiers solo declaran id + priceEnvKey,
+    // sin ningun importe (el invariante de catalogo lo exige mientras
+    // pricingPending es true).
+    pricingPending: true,
+    detailPath: '/tienda/auditoria-adopcion-n8n',
+    nextStepsCopy:
+      'Te escribiremos para coordinar el acceso a tu instancia de N8N y arrancar la auditoría: inventario y puntuación de cada flujo, copias de seguridad y monitorización montadas, y la cuota de mantenimiento ya calculada con datos reales.',
+    tiers: [
+      {
+        id: 'basico',
+        priceEnvKey: 'STRIPE_PRICE_AUDN8N_BASICO',
+      },
+      {
+        id: 'estandar',
+        priceEnvKey: 'STRIPE_PRICE_AUDN8N_ESTANDAR',
+      },
+      {
+        id: 'profundo',
+        priceEnvKey: 'STRIPE_PRICE_AUDN8N_PROFUNDO',
+      },
+    ],
+  },
+  {
     code: 'ZNX-DEV',
     name: 'Desarrollo IA',
     lede: 'Automatizaciones y desarrollo a medida. El alcance se define contigo, no en la web.',
@@ -154,10 +182,10 @@ export const SERVICES: Service[] = [
   {
     code: 'ZNX-MANT-M',
     name: 'Mantenimiento IA mensual',
-    lede: 'Cuidado continuo de tus automatizaciones e integraciones de IA.',
+    lede: 'Monitorización, copias de seguridad y resolución de incidencias de tus flujos N8N, con la cuota calculada tras la auditoría de adopción.',
     buyable: false,
     tiers: [],
-    consultarOrigin: 'tienda-mantenimiento-ia',
+    consultarOrigin: 'tienda-mantenimiento-n8n',
   },
 ]
 

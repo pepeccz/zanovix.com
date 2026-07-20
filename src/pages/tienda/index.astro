@@ -33,11 +33,6 @@ const errorMessage = errorCode
   ? 'Hubo un problema al identificar el servicio que intentabas comprar. Elige de nuevo la tarjeta o escríbenos si el fallo continúa.'
   : null
 
-const DETAIL_PATH: Record<string, string> = {
-  'ZNX-AUD-IA': '/tienda/auditoria-visibilidad-ia',
-  'ZNX-DIAG': '/tienda/diagnostico-ia',
-}
-
 const buyable = SERVICES.filter((s) => s.buyable)
 const consultar = SERVICES.filter((s) => !s.buyable)
 
@@ -63,15 +58,17 @@ function priceLine(service: (typeof buyable)[number]): string {
 
 <PageLayout
   title="Tienda · Zanovix"
-  description="Servicios de IA con alcance y precio cerrados: Auditoría de Visibilidad IA y Diagnóstico IA + Roadmap. Compra directa, sin presupuesto previo."
+  description="Servicios con alcance cerrado: Auditoría de Visibilidad IA, Diagnóstico IA + Roadmap y Auditoría de adopción N8N. Compra directa, sin presupuesto previo."
   page="tienda"
 >
   <section class="intro" aria-labelledby="intro-title" data-reveal>
     <h1 id="intro-title" class="display intro__title">La tienda de Zanovix</h1>
     <p class="intro__lede">
-      Precio público porque el alcance está cerrado. Esto no es un catálogo completo de lo que
-      hacemos: son las intervenciones de alcance fijo que puedes comprar directamente, sin pasar
-      antes por una conversación. Todo lo demás sigue empezando por el
+      Precio público porque el alcance está cerrado: la Auditoría de Visibilidad IA, el
+      Diagnóstico IA + Roadmap y la Auditoría de adopción N8N (con precio por número de flujos
+      aún pendiente de confirmación). Esto no es un catálogo completo de lo que hacemos: son las
+      intervenciones de alcance fijo que puedes comprar directamente, sin pasar antes por una
+      conversación. Todo lo demás sigue empezando por el
       <a href="/diagnostico" data-open-contact data-contact-origin="tienda-intro-diagnostico">diagnóstico</a>.
     </p>
 
@@ -87,16 +84,25 @@ function priceLine(service: (typeof buyable)[number]): string {
       {
         buyable.map((service, i) => (
           <li class="list__item" data-reveal data-reveal-i={i}>
-            <a class="list__link" href={DETAIL_PATH[service.code]}>
+            <a class="list__link" href={service.detailPath ?? '/tienda'}>
               <h2 class="list__name">{service.name}</h2>
               <p class="list__lede">{service.lede}</p>
               <p class="list__for">
                 <span>{priceLine(service)}</span>
-                <span class="list__go" aria-hidden="true">Ver y comprar →</span>
+                {/* Mientras el precio esta pendiente (gestor, BD-N1) nunca se
+                    muestra la afordancia de compra: la tarjeta sigue siendo
+                    un enlace completo (spec ADR-N3 "Ver detalle →" en vez de
+                    "Ver y comprar →"), pero deja claro que aun no se compra
+                    directamente desde aqui. */}
+                <span class="list__go" aria-hidden="true">
+                  {service.pricingPending ? 'Ver detalle →' : 'Ver y comprar →'}
+                </span>
               </p>
-              <p class="list__price-note">
-                Importe bruto pendiente de verificación final con el gestor.
-              </p>
+              {!service.pricingPending && (
+                <p class="list__price-note">
+                  Importe bruto pendiente de verificación final con el gestor.
+                </p>
+              )}
             </a>
           </li>
         ))
