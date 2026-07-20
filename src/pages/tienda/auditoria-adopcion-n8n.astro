@@ -1,0 +1,431 @@
+---
+/**
+ * tienda/auditoria-adopcion-n8n.astro — pagina de detalle/compra de la
+ * Auditoria de adopcion N8N (servicio ZNX-AUD-N8N, tiers basico/estandar/
+ * profundo).
+ *
+ * Clonada de diagnostico-ia.astro (design ADR-N3): misma estructura SSR
+ * (output: 'server', sin export const prerender), mismo guard de invariante
+ * de catalogo, mismo script de progressive enhancement y el mismo bloque
+ * <style> con scopedStyleStrategy 'attribute' — las clases `.detail__*` estan
+ * DUPLICADAS a proposito en este archivo, no compartidas.
+ *
+ * Contrato DOM en estado pendiente (design Rev 3, spec Rev 3, vinculante):
+ * mientras `service.pricingPending` es true, NINGUN tier renderiza
+ * `<form action="/api/checkout">` — ni siquiera un boton deshabilitado. En su
+ * lugar cada tier muestra una nota `role="status"` no interactiva con el
+ * texto canonico `DETAIL_PENDING_STATUS_LABEL` (fuente unica en tienda.ts).
+ * No se monta ningun campo oculto ni se genera ningun `idempotency_token`
+ * mientras el precio esta pendiente. El `id="tier-<id>"` se conserva en la
+ * cabecera de cada tier para que el enlace de vuelta de cancelado.astro siga
+ * resolviendo cuando la compra se active.
+ *
+ * Cuando el gestor confirme tramos/importes (BD-N1) y `pricingPending` se
+ * retire del catalogo, este mismo componente activa la rama "post-BD-N1": un
+ * `<form>` independiente por tier, con su propio token de idempotencia (ver
+ * nota equivalente en diagnostico-ia.astro sobre por que NO se comparte un
+ * unico token entre los 3 formularios), checkbox de consentimiento (art.
+ * 103.a TRLGDCU) enlazando a /condiciones-de-contratacion, y el desglose de
+ * precio via el `formatEur` compartido. No hace falta tocar este archivo
+ * para ese cambio: basta con que el catalogo deje de declarar
+ * `pricingPending: true` y que los tres tiers tengan sus importes.
+ *
+ * Decision del propietario (engram #7758, 2026-07-20): mientras el precio
+ * este pendiente, cada tier incluye ademas una llamada a contacto que
+ * reutiliza el patron de dialogo de contacto del resto del sitio
+ * (data-open-contact), para no dejar la pagina sin ninguna via de
+ * conversion mientras BD-N1 sigue abierto.
+ */
+import PageLayout from '../../layouts/PageLayout.astro'
+import { findService, formatEur, DETAIL_PENDING_STATUS_LABEL } from '../../data/tienda'
+import type { TierId } from '../../data/tienda'
+import { randomUUID } from 'node:crypto'
+
+const service = findService('ZNX-AUD-N8N')
+if (!service) {
+  // Invariante de catalogo: si esto salta, tienda.ts se desincronizo del
+  // codigo real. Fallar alto y claro en vez de renderizar una pagina rota.
+  throw new Error('Catálogo inconsistente: falta el servicio ZNX-AUD-N8N.')
+}
+
+Astro.response.headers.set('Cache-Control', 'no-store')
+
+// Un token de idempotencia fresco POR TIER, igual que diagnostico-ia.astro —
+// pero SOLO se genera cuando el precio ya esta cerrado. Mientras
+// pricingPending es true no se monta ningun formulario, asi que no hace
+// falta (ni conviene) acuñar tokens que nunca se van a usar.
+const idempotencyTokens = service.pricingPending
+  ? null
+  : new Map(service.tiers.map((tier) => [tier.id, randomUUID()]))
+
+const errorCode = Astro.url.searchParams.get('error')
+const tierParam = Astro.url.searchParams.get('tier')
+// El tier viene crudo (puede no existir si fue manipulado/typo — spec: se
+// preserva igual el valor enviado en la redireccion de invalid_service). Esta
+// rama solo es alcanzable en la practica una vez el precio deja de estar
+// pendiente (no hay formulario que redirija aqui con error mientras tanto).
+const erroredTier = tierParam ? service.tiers.find((t) => t.id === tierParam) : undefined
+
+const ERROR_MESSAGES: Record<string, string> = {
+  invalid_service: 'Hubo un problema al identificar el tramo seleccionado. Vuelve a elegir uno o escríbenos si el fallo continúa.',
+  consent_required: 'Necesitamos que marques la casilla de consentimiento para poder continuar con la compra.',
+  stripe_unavailable: 'No hemos podido iniciar el pago ahora mismo. Vuelve a intentarlo en unos minutos o escríbenos directamente.',
+}
+const errorMessage = errorCode ? (ERROR_MESSAGES[errorCode] ?? ERROR_MESSAGES.stripe_unavailable) : null
+// Si el error se pudo asociar a un tier valido, el banner va junto a SU
+// formulario. Si no (tier manipulado/desconocido), no hay formulario al que
+// asociarlo: banner a nivel de pagina para no perderlo.
+const pageLevelError = errorMessage && !erroredTier ? errorMessage : null
+
+const TIER_LABELS: Record<TierId, string> = {
+  unico: 'Único',
+  basico: 'Básico',
+  estandar: 'Estándar',
+  profundo: 'Profundo',
+}
+// Sin cifras de numero de flujos por tramo: los tramos son un compromiso de
+// producto (3 tramos), pero los limites concretos siguen sin definir por el
+// gestor (BD-N1) — describir el publico objetivo en cualitativo evita
+// inventar un numero no atribuible (CLAUDE.md, regla de honestidad).
+const TIER_TARGET: Record<TierId, string> = {
+  unico: '',
+  basico: 'Pensado para instancias con pocos flujos activos y una superficie de integración acotada.',
+  estandar: 'Pensado para instancias con un volumen medio de flujos y varias integraciones críticas para el negocio.',
+  profundo: 'Pensado para instancias con muchos flujos activos, código propio y dependencias críticas para operar.',
+}
+
+/** Linea de precio por tier, guardada contra importes ausentes (regression
+ * guard, spec Rev 3): esta funcion solo se invoca en la rama post-BD-N1
+ * (pricingPending ya retirado), pero el tipo Tier sigue declarando los
+ * importes como opcionales (design ADR-N1), asi que el guard aqui solo
+ * satisface el compilador. */
+function tierPriceLine(tier: { netEur?: number; grossEur?: number }): string {
+  return tier.netEur != null && tier.grossEur != null
+    ? `${formatEur(tier.netEur)} + 21 % IVA (${formatEur(tier.grossEur)})`
+    : DETAIL_PENDING_STATUS_LABEL
+}
+
+function tierBuyLabel(tier: { id: TierId; grossEur?: number }): string {
+  return tier.grossEur != null
+    ? `Comprar ${TIER_LABELS[tier.id]} · ${formatEur(tier.grossEur)}`
+    : `Comprar ${TIER_LABELS[tier.id]}`
+}
+---
+
+<PageLayout
+  title="Auditoría de adopción N8N · Zanovix"
+  description="Inventario y puntuación de tus flujos N8N, con la cuota de mantenimiento calculada después con datos reales. Tres tramos según número de flujos, precio aún pendiente de confirmación."
+  page="tienda"
+>
+  <article class="detail">
+    <p class="detail__back"><a href="/tienda">← Tienda</a></p>
+
+    {pageLevelError && (
+      <div class="leadform__global" role="alert">
+        <p class="leadform__global-msg">{pageLevelError}</p>
+      </div>
+    )}
+
+    <header class="detail__head" data-reveal>
+      <p class="detail__eyebrow">Auditoría de adopción N8N</p>
+      <h1 class="display detail__title">Sabe en qué estado están tus flujos antes de mantenerlos</h1>
+      <p class="detail__lede">
+        Inventariamos y puntuamos cada flujo de tu instancia N8N, montamos copias de
+        seguridad y monitorización, y arreglamos lo que esté roto en el momento de la
+        adopción. Al terminar, tienes la cuota de mantenimiento calculada con datos
+        reales, no con una estimación a ciegas.
+      </p>
+    </header>
+
+    <section class="detail__block" aria-labelledby="incluye" data-reveal>
+      <h2 id="incluye" class="detail__h2">Qué incluye</h2>
+      <ul class="detail__list">
+        <li class="detail__item">Inventario completo de tus flujos N8N.</li>
+        <li class="detail__item">Puntuación de cada flujo según su superficie de fallo: credenciales y servicios externos, nodos de código, manejo de errores existente, criticidad de negocio y volumen de ejecuciones.</li>
+        <li class="detail__item">Copias de seguridad y monitorización montadas desde el primer día.</li>
+        <li class="detail__item">Arreglo de lo que esté roto en el momento de la adopción.</li>
+        <li class="detail__item">La cuota mensual de mantenimiento calculada con datos reales de tu instancia, no con una tarifa plana.</li>
+      </ul>
+      <p class="detail__note">
+        No incluye desarrollo de flujos nuevos ni evoluciones que excedan lo que la
+        auditoría encuentra: eso es un proyecto de desarrollo aparte.
+      </p>
+    </section>
+
+    <section class="detail__block detail__model" aria-labelledby="modelo" data-reveal>
+      <h2 id="modelo" class="detail__h2">Por qué el mantenimiento no se compra aquí directamente</h2>
+      <p class="detail__body">
+        La cuota del <a class="leadform__inline-link" href="/tienda">Mantenimiento IA mensual</a> se
+        calcula sobre una base fija por instancia (cubre lo que cuesta igual con pocos
+        flujos que con muchos) más puntos por flujo, según su superficie de fallo. Un
+        flujo con varias credenciales, código propio y crítico para operar pesa mucho
+        más que uno sencillo: concentrar todo en un único flujo enorme no abarata la
+        cuota. Por eso la cifra exacta solo se conoce después de la auditoría, no antes.
+      </p>
+      <p class="detail__note">
+        ¿Cuándo hace falta esta auditoría? Solo si tu instancia de N8N es heredada:
+        montada por otro proveedor o por tu propio equipo. Si Zanovix construyó tus
+        flujos, te la saltas: la puntuación ya se hace al entregar el proyecto, no hace
+        falta repetirla aquí.
+      </p>
+      <p class="detail__note">
+        El mantenimiento incluye vigilancia continua e intervención en horario laborable,
+        con los tiempos de respuesta detallados en la ficha del servicio. No prometemos
+        cobertura 24/7 ni delegamos la atención a la IA: el triaje interno se apoya en
+        IA propia, pero quien resuelve la incidencia es el equipo.
+      </p>
+    </section>
+
+    <section class="detail__tiers" aria-label="Tramos de la auditoría" data-reveal>
+      {service.tiers.map((tier) => {
+        if (service.pricingPending) {
+          return (
+            <div class="detail__tier" id={`tier-${tier.id}`}>
+              <h2 class="detail__h2">Auditoría {TIER_LABELS[tier.id]}</h2>
+              <p class="detail__body">{TIER_TARGET[tier.id]}</p>
+              <p role="status" class="detail__status">{DETAIL_PENDING_STATUS_LABEL}</p>
+              <a
+                class="detail__contact-cta"
+                href="/contacto"
+                data-open-contact
+                data-contact-origin={`tienda-n8n-audit-${tier.id}`}
+              >
+                Escríbenos y te avisamos cuando esté disponible
+              </a>
+            </div>
+          )
+        }
+
+        const showBanner = Boolean(errorMessage && erroredTier?.id === tier.id)
+        return (
+          <form
+            class="leadform detail__tier"
+            method="post"
+            action="/api/checkout"
+            data-buy-form
+            aria-labelledby={`tier-${tier.id}`}
+          >
+            <h2 id={`tier-${tier.id}`} class="detail__h2">Auditoría {TIER_LABELS[tier.id]}</h2>
+            <p class="detail__body">{TIER_TARGET[tier.id]}</p>
+            <p class="detail__price">
+              {tierPriceLine(tier)}
+            </p>
+            <p class="detail__price-note">Importe bruto pendiente de verificación final con el gestor.</p>
+
+            {showBanner && (
+              <div class="leadform__global" role="alert">
+                <p class="leadform__global-msg">{errorMessage}</p>
+              </div>
+            )}
+
+            <input type="hidden" name="service_code" value={service.code} />
+            <input type="hidden" name="tier" value={tier.id} />
+            <input type="hidden" name="idempotency_token" value={idempotencyTokens?.get(tier.id)} />
+
+            <div class="leadform__consent">
+              <input
+                class="leadform__check"
+                type="checkbox"
+                id={`consent-${tier.id}`}
+                name="consent"
+                required
+              />
+              <label class="leadform__consent-label" for={`consent-${tier.id}`}>
+                Acepto las <a class="leadform__inline-link" href="/condiciones-de-contratacion">condiciones de contratación</a> y
+                solicito expresamente que el servicio empiece antes de que acabe el plazo de
+                desistimiento de 14 días, renunciando a ese derecho una vez completado (art.
+                103.a del TRLGDCU).
+              </label>
+            </div>
+
+            <button class="leadform__submit" type="submit" data-buy-submit>
+              {tierBuyLabel(tier)}
+            </button>
+          </form>
+        )
+      })}
+    </section>
+
+    <p class="leadform__fallback-note">
+      Pago seguro con Stripe. Funciona sin JavaScript: cada formulario te lleva directo a la
+      pasarela.
+    </p>
+  </article>
+</PageLayout>
+
+<script is:inline>
+  // Progressive enhancement unicamente: cada <form> ya funciona sin JS (POST
+  // nativo a /api/checkout, que responde con un 303). Con JS, solo
+  // deshabilitamos el boton del formulario enviado y mostramos un spinner
+  // textual para evitar doble-envio accidental; no interceptamos el submit
+  // ni hacemos fetch. Mientras el precio esta pendiente no hay ningun
+  // [data-buy-form] en el DOM, asi que este listener no encuentra nada que
+  // enganchar (no-op inofensivo).
+  ;(function setupBuyForms() {
+    document.querySelectorAll('[data-buy-form]').forEach(function (form) {
+      form.addEventListener('submit', function () {
+        var btn = form.querySelector('[data-buy-submit]')
+        if (!btn || btn.disabled) return
+        requestAnimationFrame(function () {
+          btn.disabled = true
+          btn.setAttribute('aria-busy', 'true')
+          btn.textContent = 'Procesando…'
+        })
+      })
+    })
+  })()
+</script>
+
+<style>
+  .detail {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
+    display: grid;
+    gap: var(--spacing-stack);
+  }
+  .detail__back a {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    text-decoration: none;
+  }
+  .detail__back a:hover {
+    color: var(--color-ink);
+  }
+  .detail__eyebrow {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.75rem;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .detail__eyebrow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-teal-deep);
+  }
+  .detail__title {
+    font-size: var(--text-h1);
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+    max-width: 22ch;
+  }
+  .detail__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .detail__h2 {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h2);
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+  }
+  .detail__body,
+  .detail__note {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .detail__model .detail__body {
+    margin: 0 0 1rem;
+  }
+  .detail__model .detail__note + .detail__note {
+    margin-top: 1rem;
+  }
+  .detail__list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    padding: 0 0 0 1.1rem;
+    max-width: 62ch;
+  }
+  .detail__item {
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .detail__tiers {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+  @media (min-width: 900px) {
+    .detail__tiers {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+  .detail__tier {
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-surface);
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+  .detail__price {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    color: var(--color-ink);
+    margin: 0 0 0.35rem;
+  }
+  .detail__price-note {
+    font-size: var(--text-eyebrow);
+    color: var(--ink-mute-strong);
+    margin: 0 0 1.25rem;
+  }
+  /* Nota de estado no interactiva que sustituye al formulario de compra
+   * mientras el precio esta pendiente (spec: contrato DOM pendiente). Mismo
+   * peso visual que .detail__price para que el tramo no se vea "vacio" sin
+   * boton de compra. */
+  .detail__status {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.35;
+    color: var(--color-ink);
+    margin: 0 0 1rem;
+  }
+  /* CTA de contacto interino (decision #7758): mismo patron visual que
+   * .consult__cta en tienda/index.astro, reutilizado aqui para la unica via
+   * de conversion disponible mientras el precio esta pendiente. */
+  .detail__contact-cta {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    background: var(--color-ink);
+    color: var(--paper-on-dark);
+    border-radius: 10px;
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--text-eyebrow);
+    text-decoration: none;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .detail__contact-cta:hover {
+    background: var(--color-forest);
+  }
+  .detail__contact-cta:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+</style>
