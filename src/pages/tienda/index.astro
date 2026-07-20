@@ -18,7 +18,7 @@
  * la pagina de detalle de origen (ver api/checkout.ts).
  */
 import PageLayout from '../../layouts/PageLayout.astro'
-import { SERVICES } from '../../data/tienda'
+import { SERVICES, formatEur, PRICE_PENDING_LABEL } from '../../data/tienda'
 
 // Cache-Control: no-store en toda respuesta de /tienda* (design Interfaces/
 // Contracts).
@@ -41,23 +41,19 @@ const DETAIL_PATH: Record<string, string> = {
 const buyable = SERVICES.filter((s) => s.buyable)
 const consultar = SERVICES.filter((s) => !s.buyable)
 
-/** Formatea euros en es-ES; solo muestra decimales cuando el importe los
- * tiene de verdad, igual que el ejemplo del design ("390 € + 21% IVA
- * (471,90 €)"). Nunca hardcodea el importe: siempre viene del catalogo. */
-function formatEur(amount: number): string {
-  const hasCents = Math.round(amount * 100) % 100 !== 0
-  return `${new Intl.NumberFormat('es-ES', {
-    minimumFractionDigits: hasCents ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(amount)} €`
-}
-
 /** Texto de precio para la tarjeta de listado. Auditoria tiene un unico
  * tramo: precio cerrado. Diagnostico tiene 3 tramos: se muestra "desde" el
  * mas barato, con nota de cuantos tramos hay (el desglose completo vive en
- * su pagina de detalle). */
+ * su pagina de detalle). Guardado contra importes ausentes (regression
+ * guard, spec Rev 3): `pricingPending` o un tier sin importes cae al texto
+ * canonico de "pendiente" en vez de romper el render — este guard es
+ * defensivo aqui (ningun servicio de F1 tiene pricingPending todavia), pero
+ * ya deja el listado listo para el servicio pendiente que llega en F2. */
 function priceLine(service: (typeof buyable)[number]): string {
   const cheapest = service.tiers[0]
+  if (service.pricingPending || !cheapest || cheapest.netEur == null || cheapest.grossEur == null) {
+    return PRICE_PENDING_LABEL
+  }
   if (service.tiers.length === 1) {
     return `${formatEur(cheapest.netEur)} + 21 % IVA (${formatEur(cheapest.grossEur)})`
   }

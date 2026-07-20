@@ -10,11 +10,13 @@
  * api/checkout.ts al crear la sesion.
  *
  * No se ha cobrado nada. Si `service`/`tier` validan contra el catalogo, se
- * enlaza de vuelta a la pagina de detalle exacta (con ancla al tramo si es
- * Diagnostico, que ya tiene un id `tier-<id>` en su encabezado de
- * formulario — el equivalente mas cercano a "preseleccionar" que soporta hoy
- * esa pagina, sin necesitar un mecanismo nuevo). Si no validan, fallback
- * generico a /tienda.
+ * enlaza de vuelta a la pagina de detalle exacta (`service.detailPath`,
+ * data-driven — design ADR-N2), con ancla al tramo cuando el servicio tiene
+ * mas de un tier (`service.tiers.length > 1`, generalizado — antes hardcodeado
+ * a `service.code === 'ZNX-DIAG'`): esas paginas ya tienen un id `tier-<id>`
+ * en el encabezado de cada formulario, el equivalente mas cercano a
+ * "preseleccionar" que soportan hoy, sin necesitar un mecanismo nuevo. Si no
+ * validan, fallback generico a /tienda.
  *
  * noindex + exclusion de sitemap (ver PageLayout `robots` prop y
  * astro.config.mjs): pagina por-transaccion sin contenido canonico.
@@ -30,19 +32,15 @@ const tierParam = Astro.url.searchParams.get('tier')
 const service = serviceCode ? findService(serviceCode) : undefined
 const tier = service && tierParam ? findTier(service, tierParam) : undefined
 
-const DETAIL_PATH: Record<string, string> = {
-  'ZNX-AUD-IA': '/tienda/auditoria-visibilidad-ia',
-  'ZNX-DIAG': '/tienda/diagnostico-ia',
-}
-
-// Diagnostico tiene 3 formularios en una pagina, cada uno con
-// id={`tier-${tier.id}`} en su h2 (ver diagnostico-ia.astro): el ancla
-// desplaza la vista hasta el tramo exacto que se intento comprar.
+// Cualquier servicio con mas de un tier tiene un formulario por tramo, cada
+// uno con id={`tier-${tier.id}`} en su encabezado (ver diagnostico-ia.astro):
+// el ancla desplaza la vista hasta el tramo exacto que se intento comprar.
+// Un servicio de un solo tier (ej. ZNX-AUD-IA) no necesita ancla.
 const backLink: string | null =
   service && tier
-    ? service.code === 'ZNX-DIAG'
-      ? `${DETAIL_PATH[service.code]}#tier-${tier.id}`
-      : DETAIL_PATH[service.code]
+    ? service.tiers.length > 1
+      ? `${service.detailPath ?? '/tienda'}#tier-${tier.id}`
+      : (service.detailPath ?? '/tienda')
     : null
 const backLabel = service && tier ? `Volver a ${service.name}` : 'Volver a la tienda'
 ---

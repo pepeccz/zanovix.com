@@ -2,19 +2,21 @@
  * api/checkout.ts — endpoint SSR de checkout (POST)
  *
  * Recibe el formulario de compra de las paginas de detalle de /tienda
- * (auditoria-visibilidad-ia, diagnostico-ia), valida servicio/tier/consentimiento
- * y crea una Stripe Checkout Session. Redirige siempre con 303: a Stripe en
- * exito, o a la pagina de origen con ?error=<code> en cualquier fallo (ver
- * design ADR-2/ADR-4, spec stripe-checkout).
+ * (cualquier servicio comprable del catalogo), valida
+ * servicio/tier/consentimiento y crea una Stripe Checkout Session. Redirige
+ * siempre con 303: a Stripe en exito, o a la pagina de origen con
+ * ?error=<code> en cualquier fallo (ver design ADR-2/ADR-4/ADR-N2, spec
+ * stripe-checkout).
  *
  * Ruta on-demand (prerender = false), igual que api/lead.ts. No hay clave
  * publicable: el formulario es un POST nativo, sin Stripe.js en el cliente.
  *
  * Contrato de error unico (spec Rev 4): NUNCA se devuelve un cuerpo 422/500.
- * Todo fallo redirige (303) a la pagina de detalle de origen con
- * ?error=<code> (y &tier=<tier> para Diagnostico), derivada del service_code
- * ya validado. Solo cuando el service_code en si no se puede resolver cae a
- * /tienda?error=invalid_service (no hay pagina de detalle a la que volver).
+ * Todo fallo redirige (303) a la pagina de detalle de origen
+ * (`service.detailPath`, data-driven — design ADR-N2) con ?error=<code>
+ * (y &tier=<tier> cuando el servicio tiene mas de un tramo). Solo cuando el
+ * service_code en si no se puede resolver cae a /tienda?error=invalid_service
+ * (no hay pagina de detalle a la que volver).
  */
 
 import type { APIRoute } from 'astro'
@@ -61,21 +63,22 @@ async function readBody(request: Request): Promise<RawCheckout> {
 // ─── Construccion de la URL de retorno (pagina de origen) ──────────────────
 
 /**
- * URL de error hacia la pagina de detalle de la que vino la compra, segun el
- * servicio validado. Orden de query params fijo: error primero, tier despues
- * (?error=<code>&tier=<tier>), tal cual la cita literal del spec/design —
- * antes el helper anterior anteponia tier por como componia las dos partes
- * (detailPageUrl + withError), aunque el orden no afecta a la lectura via
- * URLSearchParams en las paginas de detalle, se normaliza para que la URL
- * generada coincida con el contrato documentado. Diagnostico preserva el
- * tier (crudo si vino invalido, validado en el resto de casos); Auditoria
- * nunca lleva tier.
+ * URL de error hacia la pagina de detalle de la que vino la compra,
+ * data-driven a partir de `service.detailPath` (design ADR-N2) en vez de un
+ * hardcode por codigo de servicio: un 3er+ servicio comprable resuelve su
+ * propia pagina de origen sin tocar este archivo. `detailPath` siempre esta
+ * definido para un servicio comprable (invariante de catalogo en tienda.ts);
+ * `/tienda` es un fallback defensivo, no deberia alcanzarse en la practica.
+ * Orden de query params fijo: error primero, tier despues
+ * (?error=<code>&tier=<tier>), tal cual la cita literal del spec/design. El
+ * tier solo se anexa para servicios con mas de un tramo (antes: solo
+ * ZNX-DIAG); Auditoria (tier unico) nunca lleva tier, igual que antes.
  */
 function errorRedirectUrl(service: Service, code: string, tierId?: string): string {
-  const base = service.code === 'ZNX-DIAG' ? '/tienda/diagnostico-ia' : '/tienda/auditoria-visibilidad-ia'
+  const base = service.detailPath ?? '/tienda'
   const params = new URLSearchParams()
   params.set('error', code)
-  if (service.code === 'ZNX-DIAG' && tierId) {
+  if (service.tiers.length > 1 && tierId) {
     params.set('tier', tierId)
   }
   return `${base}?${params.toString()}`
@@ -141,9 +144,13 @@ export const POST: APIRoute = async ({ request, site, redirect }) => {
         metadata: {
           service_code: service.code,
           tier: tier.id,
-          net_eur: String(tier.netEur),
-          iva_eur: String(tier.ivaEur),
-          gross_eur: String(tier.grossEur),
+          // Guardado defensivo: en la practica un checkout solo llega hasta
+          // aqui para un servicio con precio cerrado (pricingPending nunca
+          // renderiza formulario de compra), pero el tipo optional exige el
+          // guard igualmente (design ADR-N1/checkout.ts guard).
+          net_eur: String(tier.netEur ?? ''),
+          iva_eur: String(tier.ivaEur ?? ''),
+          gross_eur: String(tier.grossEur ?? ''),
           service_name: service.name,
           consent_withdrawal_waiver: 'true',
           consent_ts: consentTs,

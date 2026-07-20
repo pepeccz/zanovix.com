@@ -32,22 +32,15 @@ const tierParam = Astro.url.searchParams.get('tier')
 const service = serviceCode ? findService(serviceCode) : undefined
 const tier = service && tierParam ? findTier(service, tierParam) : undefined
 
-// Copia especifica por servicio (spec checkout-outcome: Auditoria -> flujo
-// onboarding-auditoria-pagada; Diagnostico -> cuestionario previo + reunion
-// de descubrimiento). Si no valida, fallback generico no especifico.
+// Copia especifica por servicio, resuelta data-driven via `service.nextStepsCopy`
+// (design ADR-N2 — antes: ternario binario `service.code === 'ZNX-AUD-IA'`
+// que aplicaba en silencio la copia de Diagnostico a cualquier otro
+// servicio). Sin fallthrough silencioso: si el servicio/tier validan pero no
+// tienen nextStepsCopy (no deberia pasar para un servicio comprable), cae al
+// mensaje generico igual que un service/tier que no validan.
 const nextSteps: { title: string; body: string } | null =
-  service && tier
-    ? service.code === 'ZNX-AUD-IA'
-      ? {
-          title: '¿Qué pasa ahora?',
-          body:
-            'En breve recibirás un correo para arrancar el onboarding de la auditoría: te pediremos acceso a lo mínimo necesario (analítica, ficha de Google) y coordinaremos la llamada donde te presentamos el informe.',
-        }
-      : {
-          title: '¿Qué pasa ahora?',
-          body:
-            'Te escribiremos para enviarte el cuestionario previo (15 minutos) y coordinar la reunión de descubrimiento donde miramos tus procesos a fondo.',
-        }
+  service && tier && service.nextStepsCopy
+    ? { title: '¿Qué pasa ahora?', body: service.nextStepsCopy }
     : null
 ---
 

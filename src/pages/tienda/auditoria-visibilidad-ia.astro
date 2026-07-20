@@ -22,7 +22,7 @@
  * pasar de tercera persona a tuteo directo ("tu"), sin inventar datos.
  */
 import PageLayout from '../../layouts/PageLayout.astro'
-import { findService, findTier } from '../../data/tienda'
+import { findService, findTier, formatEur, PRICE_PENDING_LABEL } from '../../data/tienda'
 import { randomUUID } from 'node:crypto'
 
 const service = findService('ZNX-AUD-IA')
@@ -56,16 +56,16 @@ const ERROR_MESSAGES: Record<string, string> = {
 // al comprador sin explicacion, mismo espiritu que el catch-all de checkout.ts.
 const errorMessage = errorCode ? (ERROR_MESSAGES[errorCode] ?? ERROR_MESSAGES.stripe_unavailable) : null
 
-/** Formatea euros en es-ES; solo muestra decimales cuando el importe los tiene
- * de verdad (390 -> "390 €", 471.9 -> "471,90 €"), igual que el ejemplo del
- * design ("390 € + 21% IVA (471,90 €)"). Nunca hardcodea el importe. */
-function formatEur(amount: number): string {
-  const hasCents = Math.round(amount * 100) % 100 !== 0
-  return `${new Intl.NumberFormat('es-ES', {
-    minimumFractionDigits: hasCents ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(amount)} €`
-}
+// Guardado: netEur/grossEur son opcionales en el tipo Tier (soportan
+// servicios con pricingPending, ver design ADR-N1), aunque este servicio
+// nunca tiene pricingPending — el invariante de catalogo en tienda.ts lo
+// garantiza en runtime. El guard aqui solo satisface el compilador, no
+// cambia el comportamiento real (regression guard, spec Rev 3).
+const priceLine =
+  tier.netEur != null && tier.grossEur != null
+    ? `${formatEur(tier.netEur)} + 21 % IVA (${formatEur(tier.grossEur)})`
+    : PRICE_PENDING_LABEL
+const buyLabel = tier.grossEur != null ? `Comprar la auditoría · ${formatEur(tier.grossEur)}` : 'Comprar la auditoría'
 ---
 
 <PageLayout
@@ -122,7 +122,7 @@ function formatEur(amount: number): string {
     <section class="detail__buy" aria-labelledby="comprar" data-reveal>
       <h2 id="comprar" class="detail__h2">Reservar la auditoría</h2>
       <p class="detail__price">
-        {formatEur(tier.netEur)} + 21&nbsp;% IVA ({formatEur(tier.grossEur)})
+        {priceLine}
       </p>
       <p class="detail__price-note">Importe bruto pendiente de verificación final con el gestor.</p>
 
@@ -142,7 +142,7 @@ function formatEur(amount: number): string {
         </div>
 
         <button class="leadform__submit" type="submit" data-buy-submit>
-          Comprar la auditoría · {formatEur(tier.grossEur)}
+          {buyLabel}
         </button>
         <p class="leadform__fallback-note">
           Pago seguro con Stripe. Funciona sin JavaScript: el formulario te lleva directo a la

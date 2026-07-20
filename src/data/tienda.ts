@@ -22,21 +22,36 @@
  * de contacto (mismo patron que el resto del sitio).
  */
 
-/** Codigos reales de servicio, verificados contra el catalogo de Odoo. */
-export type ServiceCode = 'ZNX-AUD-IA' | 'ZNX-DIAG' | 'ZNX-DEV' | 'ZNX-GEO-M' | 'ZNX-MANT-M'
+/**
+ * Codigos reales de servicio, verificados contra el catalogo de Odoo.
+ *
+ * `ZNX-AUD-N8N` es un codigo PLACEHOLDER (BD-N2): pendiente de verificacion
+ * del `default_code` real en Odoo antes de ir a produccion. No bloquea el
+ * codigo de F1-F4, solo la correccion del catalogo antes de go-live.
+ */
+export type ServiceCode = 'ZNX-AUD-IA' | 'ZNX-DIAG' | 'ZNX-DEV' | 'ZNX-GEO-M' | 'ZNX-MANT-M' | 'ZNX-AUD-N8N'
 
 /** Identificador de tier dentro de un servicio con precios escalonados. */
 export type TierId = 'unico' | 'basico' | 'estandar' | 'profundo'
 
-/** Un tramo de precio: importe neto, IVA (21%) y bruto (lo que cobra Stripe). */
+/**
+ * Un tramo de precio: importe neto, IVA (21%) y bruto (lo que cobra Stripe).
+ *
+ * Los tres importes son opcionales para soportar servicios con
+ * `pricingPending: true` (precio aun no definido por el gestor, ver
+ * `Service.pricingPending`): ese servicio declara tiers sin ningun importe.
+ * El invariante de catalogo (ver mas abajo) garantiza en runtime que un
+ * servicio sin `pricingPending` SIEMPRE tiene los tres importes definidos en
+ * todos sus tiers — la relajacion del tipo aqui no relaja esa garantia real.
+ */
 export interface Tier {
   id: TierId
-  /** Precio neto (sin IVA), en euros. */
-  netEur: number
-  /** Importe de IVA (21% del neto), en euros. */
-  ivaEur: number
-  /** Precio bruto (neto + IVA) — es el importe que carga el Stripe Price. */
-  grossEur: number
+  /** Precio neto (sin IVA), en euros. Ausente si el servicio tiene pricingPending. */
+  netEur?: number
+  /** Importe de IVA (21% del neto), en euros. Ausente si el servicio tiene pricingPending. */
+  ivaEur?: number
+  /** Precio bruto (neto + IVA) — es el importe que carga el Stripe Price. Ausente si pricingPending. */
+  grossEur?: number
   /** Nombre de la env var que contiene el Stripe Price ID (gross) de este tier. */
   priceEnvKey: string
 }
@@ -53,6 +68,19 @@ export interface Service {
   tiers: Tier[]
   /** Origen de consulta para servicios no comprables (data-contact-origin). */
   consultarOrigin?: string
+  /**
+   * Si es true, este servicio es comprable pero su precio aun no esta
+   * definido (gestor pendiente): sus tiers no declaran importes y las
+   * paginas que lo leen muestran la copia canonica de "pendiente" en vez de
+   * un precio. Ausente/false = precio cerrado normal.
+   */
+  pricingPending?: boolean
+  /** Ruta de la pagina de detalle/compra de este servicio. Requerido cuando
+   * `buyable` es true (el invariante de catalogo lo exige). */
+  detailPath?: string
+  /** Copia de "¿Que pasa ahora?" para la pagina de gracias, especifica de
+   * este servicio. Requerido para todo servicio comprable. */
+  nextStepsCopy?: string
 }
 
 /** Catalogo completo de servicios de /tienda. */
@@ -62,6 +90,9 @@ export const SERVICES: Service[] = [
     name: 'Auditoría de Visibilidad IA',
     lede: 'Un diagnóstico cerrado de cómo te ve (o no te ve) la IA cuando alguien te busca.',
     buyable: true,
+    detailPath: '/tienda/auditoria-visibilidad-ia',
+    nextStepsCopy:
+      'En breve recibirás un correo para arrancar el onboarding de la auditoría: te pediremos acceso a lo mínimo necesario (analítica, ficha de Google) y coordinaremos la llamada donde te presentamos el informe.',
     tiers: [
       {
         id: 'unico',
@@ -77,6 +108,9 @@ export const SERVICES: Service[] = [
     name: 'Diagnóstico IA + Roadmap',
     lede: 'Alcance cerrado en tres tramos: de la foto inicial al roadmap con prioridades.',
     buyable: true,
+    detailPath: '/tienda/diagnostico-ia',
+    nextStepsCopy:
+      'Te escribiremos para enviarte el cuestionario previo (15 minutos) y coordinar la reunión de descubrimiento donde miramos tus procesos a fondo.',
     tiers: [
       {
         id: 'basico',
@@ -127,6 +161,51 @@ export const SERVICES: Service[] = [
   },
 ]
 
+/**
+ * Invariante de catalogo (design ADR-N1), verificado a la carga del modulo:
+ *
+ * 1. `pricingPending !== true` => todos los tiers del servicio tienen los
+ *    tres importes definidos (netEur, ivaEur, grossEur).
+ * 2. `pricingPending === true` => ningun tier del servicio declara importes.
+ * 3. `buyable === true` => `detailPath` esta definido (garantiza que el
+ *    checkout y el listado siempre tienen una pagina de origen a la que
+ *    volver en caso de error).
+ *
+ * IMPORTANTE (residuo documentado, spec Rev 3): esta asercion corre al
+ * primer import del modulo en runtime, NO en build time. Bajo
+ * `output: 'server'` con el adaptador Node, `astro build` no ejecuta codigo
+ * de nivel superior de modulos SSR y `astro check` es solo estatico —
+ * ninguno de los dos dispara esta comprobacion. Se dispara en el primer
+ * arranque del proceso servidor / primer ejercicio de la tienda en runtime,
+ * no literalmente en la primera peticion HTTP. Radio de impacto: todo
+ * importador del catalogo (paginas de /tienda* y api/checkout.ts). Ver
+ * runbook para el paso de verificacion manual pre-lanzamiento.
+ */
+for (const service of SERVICES) {
+  if (service.pricingPending === true) {
+    const hasAnyAmount = service.tiers.some(
+      (tier) => tier.netEur !== undefined || tier.ivaEur !== undefined || tier.grossEur !== undefined,
+    )
+    if (hasAnyAmount) {
+      throw new Error(
+        `Catálogo inconsistente: ${service.code} tiene pricingPending=true pero declara algún importe en un tier.`,
+      )
+    }
+  } else {
+    const missingAmount = service.tiers.some(
+      (tier) => tier.netEur === undefined || tier.ivaEur === undefined || tier.grossEur === undefined,
+    )
+    if (missingAmount) {
+      throw new Error(
+        `Catálogo inconsistente: ${service.code} no tiene pricingPending pero le falta algún importe en un tier.`,
+      )
+    }
+  }
+  if (service.buyable && !service.detailPath) {
+    throw new Error(`Catálogo inconsistente: ${service.code} es comprable pero no tiene detailPath.`)
+  }
+}
+
 /** Busca un servicio del catalogo por su codigo. Devuelve undefined si no existe. */
 export function findService(code: string): Service | undefined {
   return SERVICES.find((service) => service.code === code)
@@ -136,3 +215,35 @@ export function findService(code: string): Service | undefined {
 export function findTier(service: Service, tierId: string): Tier | undefined {
   return service.tiers.find((tier) => tier.id === tierId)
 }
+
+/**
+ * Formatea euros en es-ES; solo muestra decimales cuando el importe los
+ * tiene de verdad (390 -> "390 €", 471.9 -> "471,90 €"), igual que el
+ * ejemplo del design ("390 € + 21% IVA (471,90 €)"). Fuente unica: cada
+ * pagina que lee importes de tier importa esta funcion en vez de duplicarla.
+ */
+export function formatEur(amount: number): string {
+  const hasCents = Math.round(amount * 100) % 100 !== 0
+  return `${new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(amount)} €`
+}
+
+/**
+ * Copia canonica de "precio pendiente" para contextos de LISTADO (card de
+ * `/tienda`), verbatim del design (contrato de copia pendiente, fuente unica
+ * citada por el spec). No usar en la pagina de detalle: ver
+ * `DETAIL_PENDING_STATUS_LABEL`.
+ */
+export const PRICE_PENDING_LABEL = 'Precio por número de flujos · pendiente de definición'
+
+/**
+ * Copia canonica de "precio pendiente" para la nota de estado no interactiva
+ * (`role="status"`) que sustituye al boton de compra en la pagina de
+ * DETALLE mientras `pricingPending` es true, verbatim del design. Distinta
+ * de `PRICE_PENDING_LABEL` (listado): fuente unica citada tanto por F2
+ * (listado) como por F3 (detalle del audit N8N).
+ */
+export const DETAIL_PENDING_STATUS_LABEL =
+  'Precio por número de flujos, pendiente de confirmación; disponible próximamente'

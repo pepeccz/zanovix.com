@@ -24,7 +24,7 @@
  * ambas fichas de servicio fuente.
  */
 import PageLayout from '../../layouts/PageLayout.astro'
-import { findService } from '../../data/tienda'
+import { findService, formatEur, PRICE_PENDING_LABEL } from '../../data/tienda'
 import type { TierId } from '../../data/tienda'
 import { randomUUID } from 'node:crypto'
 
@@ -72,15 +72,21 @@ const TIER_TARGET: Record<TierId, string> = {
   profundo: 'Pensado para pymes medianas de 20 a 50 personas, con varias áreas o ubicaciones.',
 }
 
-/** Formatea euros en es-ES; solo muestra decimales cuando el importe los tiene
- * de verdad, igual que el ejemplo del design ("390 € + 21% IVA (471,90 €)").
- * Nunca hardcodea el importe: siempre viene del catalogo. */
-function formatEur(amount: number): string {
-  const hasCents = Math.round(amount * 100) % 100 !== 0
-  return `${new Intl.NumberFormat('es-ES', {
-    minimumFractionDigits: hasCents ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(amount)} €`
+/** Linea de precio por tier, guardada contra importes ausentes (regression
+ * guard, spec Rev 3): este servicio nunca tiene pricingPending — el
+ * invariante de catalogo en tienda.ts lo garantiza en runtime — pero el
+ * tipo Tier ahora declara los importes como opcionales (design ADR-N1), asi
+ * que el guard aqui solo satisface el compilador. */
+function tierPriceLine(tier: { netEur?: number; grossEur?: number }): string {
+  return tier.netEur != null && tier.grossEur != null
+    ? `${formatEur(tier.netEur)} + 21 % IVA (${formatEur(tier.grossEur)})`
+    : PRICE_PENDING_LABEL
+}
+
+function tierBuyLabel(tier: { id: TierId; grossEur?: number }): string {
+  return tier.grossEur != null
+    ? `Comprar ${TIER_LABELS[tier.id]} · ${formatEur(tier.grossEur)}`
+    : `Comprar ${TIER_LABELS[tier.id]}`
 }
 ---
 
@@ -139,7 +145,7 @@ function formatEur(amount: number): string {
             <h2 id={`tier-${tier.id}`} class="detail__h2">Diagnóstico {TIER_LABELS[tier.id]}</h2>
             <p class="detail__body">{TIER_TARGET[tier.id]}</p>
             <p class="detail__price">
-              {formatEur(tier.netEur)} + 21&nbsp;% IVA ({formatEur(tier.grossEur)})
+              {tierPriceLine(tier)}
             </p>
             <p class="detail__price-note">Importe bruto pendiente de verificación final con el gestor.</p>
 
@@ -170,7 +176,7 @@ function formatEur(amount: number): string {
             </div>
 
             <button class="leadform__submit" type="submit" data-buy-submit>
-              Comprar {TIER_LABELS[tier.id]} · {formatEur(tier.grossEur)}
+              {tierBuyLabel(tier)}
             </button>
           </form>
         )
