@@ -1,6 +1,6 @@
 ---
 name: Zanovix
-description: IA aplicada con ingenieria pausada — herramienta honesta calida
+description: IA, automatizacion y software a medida con ingenieria pausada
 version: 2
 colors:
   paper: "oklch(0.976 0.005 165)"
@@ -75,13 +75,24 @@ components:
 > queda derogada. El historial git la conserva. Fuentes de verdad de diseno:
 > PRODUCT.md, docs/estrategia/01-estrategia-mensaje.md, y la decision de direccion
 > en engram (topic web/rediseno-direccion). Implementacion viva: src/styles/global.css.
+>
+> **Estado (2026-09-06):** la estrategia de mensaje se reescribio (posicionamiento
+> Constructor, tres patas, tienda y caso con datos). Este documento se ha alineado
+> SOLO en su capa narrativa (descriptor, nomenclatura, Do's and Don'ts). **La capa
+> visual sigue siendo la v2 y tiene una decision abierta:** la referencia aspiracional
+> del rework usa rejilla de tarjetas con sombra suave y radios generosos, mientras
+> este sistema declara plano absoluto, sin box-shadow, y el listado con hairline como
+> patron preferido frente al card-grid (§5, §7). Cambiar eso es un cambio de canon
+> deliberado, no una excepcion puntual: se decide y se documenta antes de tocar
+> `global.css`. Nota de nomenclatura: el componente es `Assistant.tsx`, pero
+> `src/lib/companion/*` conserva el nombre antiguo en codigo.
 
 ## 1. Overview
 
 **Mundo visual: "Herramienta honesta calida"**
 
 Zanovix se siente como abrir un asistente competente y tranquilo, no como un
-folleto. El asistente que piensa en voz alta (Companion) es el heroe de la home y
+folleto. El asistente que piensa en voz alta (Assistant) es el heroe de la home y
 una capa transversal del sitio: el medio es el mensaje (principio nº1). Precision
 de Linear pero calida, en la familia de Raycast y un Vercel humano. El monospace
 se usa FUNCIONALMENTE, porque es una herramienta real, no como eyebrow decorativo.
@@ -109,7 +120,7 @@ sin reveals palabra a palabra. `prefers-reduced-motion` salta siempre al estado 
 
 Paleta "restrained/committed" en OKLCH. El tinte de los neutros apunta al hue de
 marca (~165), no a warmth-por-defecto. Se anade un verde profundo "drenched"
-(forest / forest-deep) para el Companion y las superficies de prueba.
+(forest / forest-deep) para el Assistant y las superficies de prueba.
 
 ### Neutros (sobre claro)
 - **paper** `oklch(0.976 0.005 165)`: superficie base. Off-white calmo tintado al verde, NO crema. Sustituye al antiguo `#F4F1EA`.
@@ -117,14 +128,14 @@ marca (~165), no a warmth-por-defecto. Se anade un verde profundo "drenched"
 - **ink** `#1F2A26`: texto principal. Verde muy oscuro, no negro.
 
 ### Drenched (superficies oscuras)
-- **forest** `oklch(0.245 0.030 165)`: panel drenched (el Companion vive aqui).
+- **forest** `oklch(0.245 0.030 165)`: panel drenched (el Assistant vive aqui).
 - **forest-deep** `oklch(0.205 0.026 165)`: drenched mas profundo (inputs, contraste interno).
 - **night** `#14201B`: reservado para dark mode futuro. No usar en produccion.
 
 ### Acento
 - **teal** `#3BAA8C`: acento decorativo / texto grande. **NO sirve para texto de cuerpo** (2.55:1 sobre paper). Usar con disciplina; su rareza es su fuerza.
 - **teal-deep** `#2A8A70`: variante para texto de acento que necesita AA sobre claro.
-- **teal-bright** `oklch(0.80 0.130 170)`: acento sobre superficies oscuras (forest), focos, CTA del Companion.
+- **teal-bright** `oklch(0.80 0.130 170)`: acento sobre superficies oscuras (forest), focos, CTA del Assistant.
 
 ### Tintas con jerarquia (medidas sobre el nuevo paper)
 Sobre `paper` (oklch 0.976) el minimo teorico para AA 4.5:1 es ~84% alpha. Por eso
@@ -225,8 +236,8 @@ prohibido. (Excepcion deliberada: el subrayado teal del mailto, 2px, como acento
 
 ## 5. Components
 
-### Companion (asistente transparente) — eje del sistema
-Isla React (`src/components/react/Companion.tsx`). Panel drenched (forest) donde el
+### Assistant (asistente transparente): eje del sistema
+Isla React (`src/components/react/Assistant.tsx`). Panel drenched (forest) donde el
 visitante cuenta que hace su empresa y el asistente MUESTRA lo que infiere (sector,
 dolor, urgencia) de forma editable. La transparencia es la demo de "IA aplicada con
 honestidad". v1 = inferencia determinista por reglas, sin red ni LLM. v2 (fuera de
@@ -260,7 +271,7 @@ hero entran directamente en estado scrolled. Menu movil: overlay full-screen acc
 
 ### Botones / CTA
 No hay un Button formal de sistema sobre claro: los CTA son enlaces con tipografia de
-cuerpo o el mailto con subrayado teal. El Companion SI tiene CTA solidos (teal-bright
+cuerpo o el mailto con subrayado teal. El Assistant SI tiene CTA solidos (teal-bright
 sobre forest) por ser una herramienta. No inventar botones con sombra sobre paper.
 
 ## 6. Motion
@@ -287,7 +298,7 @@ sobre forest) por ser una herramienta. No inventar botones con sombra sobre pape
 - **Do** usar `paper` (oklch 0.976 0.005 165) como fondo base. Nunca `#FFFFFF` ni el viejo crema `#F4F1EA` como fondo de pagina.
 - **Do** llevar los titulares, el nav y las etiquetas en League Spartan (la tipo del logo); el cuerpo en Hanken Grotesk; el mono solo para dato tecnico real.
 - **Do** medir contraste: teal NO en texto de cuerpo; tintas ink-* en 85-88% sobre el nuevo paper.
-- **Do** usar forest/forest-deep para el Companion y superficies de prueba drenched.
+- **Do** usar forest/forest-deep para el Assistant y superficies de prueba drenched.
 - **Do** preferir listados con hairline a card-grids repetidos.
 - **Do** mantener el motion calmado (Lenis + Reveal) y reduced-motion siempre.
 - **Do** preservar la distincion logo SVG real (identidad) vs cualquier mark de animacion.
@@ -295,7 +306,8 @@ sobre forest) por ser una herramienta. No inventar botones con sombra sobre pape
 ### Don't
 - **Don't** volver al lane editorial: sin Cormorant/Newsreader/Inter, sin monocromo crema.
 - **Don't** usar scroll secuestrado, pins de 200vh, reveals palabra a palabra ni mascaras de scroll-jacking.
-- **Don't** usar numeros no atribuibles (caso 80.000€, +31,8% impresiones). Honestidad de marca.
+- **Don't** usar numeros no atribuibles (caso 80.000€, +31,8% impresiones) ni cifras sin ventana temporal declarada. Honestidad de marca.
+- **Don't** fabricar prueba social: contadores de clientes sin fuente, avatares o testimonios de banco de imagenes, estrellas sin origen, ni capturas de paneles o productos que Zanovix no vende. Ese hueco lo ocupa el caso real con datos de Search Console.
 - **Don't** usar box-shadow como elevacion ni `border-width` >1px decorativo (salvo el subrayado teal de acento).
 - **Don't** anadir una cuarta familia tipografica, usar League Spartan en el cuerpo, ni usar mono como disfraz "tecnico".
 - **Don't** usar `night` en produccion hasta que el dark mode este disenado.
