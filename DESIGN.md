@@ -1,6 +1,6 @@
 ---
 name: Zanovix
-description: IA, automatizacion y software a medida con ingenieria pausada
+description: Claridad en IA para las empresas de Malaga, con ingenieria pausada
 version: 2
 colors:
   paper: "oklch(0.976 0.005 165)"
@@ -76,16 +76,18 @@ components:
 > PRODUCT.md, docs/estrategia/01-estrategia-mensaje.md, y la decision de direccion
 > en engram (topic web/rediseno-direccion). Implementacion viva: src/styles/global.css.
 >
-> **Estado (2026-09-06):** la estrategia de mensaje se reescribio (posicionamiento
-> Constructor, tres patas, tienda y caso con datos). Este documento se ha alineado
-> SOLO en su capa narrativa (descriptor, nomenclatura, Do's and Don'ts). **La capa
-> visual sigue siendo la v2 y tiene una decision abierta:** la referencia aspiracional
-> del rework usa rejilla de tarjetas con sombra suave y radios generosos, mientras
-> este sistema declara plano absoluto, sin box-shadow, y el listado con hairline como
-> patron preferido frente al card-grid (§5, §7). Cambiar eso es un cambio de canon
-> deliberado, no una excepcion puntual: se decide y se documenta antes de tocar
-> `global.css`. Nota de nomenclatura: el componente es `Assistant.tsx`, pero
-> `src/lib/companion/*` conserva el nombre antiguo en codigo.
+> **Estado (2026-10-07):** la estrategia de mensaje se reescribio a la v3
+> (posicionamiento Claridad: claridad en IA para las empresas de Malaga, con
+> "Constructor" como principio de entrega, camino de cuatro pasos Aprender, Entender,
+> Construir y Acompanar, formaciones gratuitas y Zanovix como marca paraguas). Este
+> documento se ha alineado SOLO en su capa narrativa (descripcion, estado, Do's and
+> Don'ts). **La capa visual sigue siendo la v2 y tiene una decision abierta:** la
+> referencia aspiracional del rework usa rejilla de tarjetas con sombra suave y radios
+> generosos, mientras este sistema declara plano absoluto, sin box-shadow, y el
+> listado con hairline como patron preferido frente al card-grid (§5, §7). Cambiar eso
+> es un cambio de canon deliberado, no una excepcion puntual: se decide y se documenta
+> antes de tocar `global.css`. Nota de nomenclatura: el componente es `Assistant.tsx`,
+> pero `src/lib/companion/*` conserva el nombre antiguo en codigo.
 
 ## 1. Overview
 
@@ -302,13 +304,18 @@ sobre forest) por ser una herramienta. No inventar botones con sombra sobre pape
 - **Do** preferir listados con hairline a card-grids repetidos.
 - **Do** mantener el motion calmado (Lenis + Reveal) y reduced-motion siempre.
 - **Do** preservar la distincion logo SVG real (identidad) vs cualquier mark de animacion.
+- **Do** demostrar la autoridad con prueba visible: formaciones impartidas (fecha, lugar, tema), el caso SmartCatering con capturas de IA fechadas (2026-07-16) y contenido publicado.
+- **Do** dar a cada pagina un paso claro del camino (Aprender, Entender, Construir, Acompanar) y hacerlo legible en su jerarquia.
 
 ### Don't
 - **Don't** volver al lane editorial: sin Cormorant/Newsreader/Inter, sin monocromo crema.
 - **Don't** usar scroll secuestrado, pins de 200vh, reveals palabra a palabra ni mascaras de scroll-jacking.
 - **Don't** usar numeros no atribuibles (caso 80.000€, +31,8% impresiones) ni cifras sin ventana temporal declarada. Honestidad de marca.
-- **Don't** fabricar prueba social: contadores de clientes sin fuente, avatares o testimonios de banco de imagenes, estrellas sin origen, ni capturas de paneles o productos que Zanovix no vende. Ese hueco lo ocupa el caso real con datos de Search Console.
+- **Don't** fabricar prueba social: contadores de clientes sin fuente, avatares o testimonios de banco de imagenes, estrellas sin origen, ni capturas de paneles o productos que Zanovix no vende. Ese hueco lo ocupa el caso real (capturas fechadas y, cuando exista el export, datos de Search Console).
 - **Don't** usar box-shadow como elevacion ni `border-width` >1px decorativo (salvo el subrayado teal de acento).
 - **Don't** anadir una cuarta familia tipografica, usar League Spartan en el cuerpo, ni usar mono como disfraz "tecnico".
 - **Don't** usar `night` en produccion hasta que el dark mode este disenado.
 - **Don't** reintroducir la flor flotante ni los capitulos editoriales.
+- **Don't** declarar autoridad en ningun titular, sello o badge: nada de "experto", "lider", "referente" ni "los mejores de Malaga". Si no apunta a una formacion impartida, al caso o a contenido publicado, no se publica.
+- **Don't** abrir la home con la cara del fundador ni con marca personal: la protagonista es la empresa.
+- **Don't** usar "socio digital" como titular; solo nombra el paso Acompanar.
