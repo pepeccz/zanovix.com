@@ -8,6 +8,8 @@
  *   faqPage()    — FAQPage entity factory (per page with real visible Q&A)
  *   PROFESSIONAL_SERVICE — local ProfessionalService entity (home), reusing
  *                  the Organization contact data; no extra address facts
+ *   LOCAL_AREA_SERVED — Málaga + Costa del Sol, the local served area
+ *   breadcrumbList() — BreadcrumbList entity factory (per inner page)
  */
 
 export const ORGANIZATION = {
@@ -46,28 +48,60 @@ export const WEBSITE = {
   },
 } as const
 
+/**
+ * Local served area of the "Claridad" positioning: Málaga and the Costa del
+ * Sol. Shared by the home ProfessionalService and local Service pages.
+ */
+export const LOCAL_AREA_SERVED = [
+  { '@type': 'City', name: 'Málaga' },
+  { '@type': 'AdministrativeArea', name: 'Costa del Sol' },
+] as const
+
 interface ServiceOptions {
   name: string
   description: string
   serviceType: string
   url: string
+  /** Optional stable @id, e.g. 'https://zanovix.com/diagnostico#service'. */
+  id?: string
+  /** Optional served area; defaults to Spain (the original behaviour). */
+  areaServed?: object | readonly object[]
 }
 
 export function service(opts: ServiceOptions): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    ...(opts.id ? { '@id': opts.id } : {}),
     name: opts.name,
     description: opts.description,
     serviceType: opts.serviceType,
     provider: {
       '@id': 'https://zanovix.com/#organization',
     },
-    areaServed: {
+    areaServed: opts.areaServed ?? {
       '@type': 'Country',
       name: 'Espana',
     },
     url: opts.url,
+  }
+}
+
+interface BreadcrumbItem {
+  name: string
+  url: string
+}
+
+export function breadcrumbList(items: BreadcrumbItem[]): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
   }
 }
 
@@ -108,10 +142,7 @@ export const PROFESSIONAL_SERVICE = {
   email: ORGANIZATION.email,
   telephone: ORGANIZATION.telephone,
   address: ORGANIZATION.address,
-  areaServed: [
-    { '@type': 'City', name: 'Málaga' },
-    { '@type': 'AdministrativeArea', name: 'Costa del Sol' },
-  ],
+  areaServed: LOCAL_AREA_SERVED,
   parentOrganization: {
     '@id': 'https://zanovix.com/#organization',
   },

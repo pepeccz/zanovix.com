@@ -1352,6 +1352,59 @@ h1, h2, h3, blockquote {
   border-radius: 2px;
 }
 
+/* ── Diagnostico: seccion a dos columnas y listado con hairline ─────────
+ * Mismo ritmo que la home (cabecera .home-head a un lado, contenido al otro).
+ * Lo comparten las secciones de components/astro/diagnostico. Plano: filetes
+ * de 1px, sin tarjetas ni sombras; el punto teal-deep es solo acento.
+ */
+.diag-section {
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: var(--spacing-section-y) var(--spacing-section-x);
+}
+.diag-cols {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 880px) {
+  .diag-cols {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+}
+.diag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.diag-item {
+  position: relative;
+  padding: clamp(1rem, 2.5vw, 1.35rem) 0 clamp(1rem, 2.5vw, 1.35rem) 1.4rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+.diag-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(clamp(1rem, 2.5vw, 1.35rem) + 0.6em);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-teal-deep);
+}
+.diag-note {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-mute-strong);
+  margin: 1.5rem 0 0;
+  max-width: 56ch;
+}
+
 /* ── Formulario de captacion (LeadForm) ───────────────────────────────
  * Mundo claro, coherente con el sistema v2: plano, hairline 1px, foco AA
  * con outline ink, sin card-grid. Inputs estilo herramienta (eco del

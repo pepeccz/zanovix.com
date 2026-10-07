@@ -1,0 +1,38 @@
+---
+/**
+ * DiagFit.astro: "Para quien es". Situaciones, no perfiles (principio 4 de
+ * PRODUCT.md). Salen de las senales de la ficha del servicio y de los dolores
+ * de la estrategia (§3). Cierra con un "para quien no" honesto, tomado del
+ * anti-perfil de la ficha.
+ */
+const situations = [
+  'Oyes hablar de IA cada día y no sabes qué parte le sirve a tu negocio.',
+  'Tu equipo pasa horas copiando datos, respondiendo lo mismo o persiguiendo confirmaciones.',
+  'Se te escapan contactos o pedidos porque nadie los sigue a tiempo.',
+  'El negocio se sostiene sobre hojas de cálculo sueltas que ya no dan más de sí.',
+  'Manejas datos de clientes y no sabes qué puedes meter en una herramienta de IA.',
+  'Te han ofrecido un proyecto de IA y quieres una mirada independiente antes de gastar.',
+]
+---
+
+<section class="diag-section" aria-labelledby="fit-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="fit-title" class="display home-title">Para quién es</h2>
+      <p class="home-lede">
+        Para empresas que quieren usar la IA con criterio y no saben por dónde
+        empezar. Si te reconoces en alguna de estas situaciones, es para ti.
+      </p>
+    </div>
+    <div>
+      <ul class="diag-list">
+        {situations.map((s) => <li class="diag-item">{s}</li>)}
+      </ul>
+      <p class="diag-note">
+        Probablemente no te haga falta si sois una empresa grande con equipo de
+        sistemas propio o una empresa tecnológica que ya trabaja con IA a
+        diario.
+      </p>
+    </div>
+  </div>
+</section>

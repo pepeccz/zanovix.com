@@ -1,0 +1,74 @@
+---
+/**
+ * DiagCompliance.astro: RGPD y AI Act dentro del diagnostico.
+ *
+ * Lo que se revisa (estrategia §1 y §2: el paso Entender incluye RGPD y AI
+ * Act para empresas con datos sensibles) y como tratamos tus datos durante el
+ * propio diagnostico (ficha del servicio: grabacion solo con consentimiento,
+ * APIs sin retencion para entrenamiento, revision humana obligatoria). Sin
+ * pretension de asesoramiento juridico.
+ */
+const checks = [
+  'Qué herramientas de IA puedes usar y con qué configuración.',
+  'Qué datos no deben salir hacia una IA de terceros, y por qué.',
+  'Qué obligaciones de transparencia te pide el Reglamento europeo de IA (AI Act) según el uso que le des.',
+  'Cuando nosotros accedemos a datos personales, trabajamos con un contrato de encargo de tratamiento (art. 28 del RGPD).',
+]
+
+const handling = [
+  'La reunión de descubrimiento solo se graba si nos das tu consentimiento.',
+  'Las herramientas de IA que usamos para el análisis están configuradas para no retener tus datos para entrenamiento.',
+  'Una persona revisa todo el análisis antes de entregarte nada.',
+]
+---
+
+<section class="diag-section" aria-labelledby="comp-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <p class="comp__tag">Despachos, asesorías y cualquier empresa con datos sensibles</p>
+      <h2 id="comp-title" class="display home-title">RGPD y AI Act, con claridad</h2>
+      <p class="home-lede">
+        Si trabajas con datos de clientes, antes de usar IA necesitas saber qué
+        permite el RGPD y qué exige el AI Act. El diagnóstico lo revisa para tu
+        caso concreto.
+      </p>
+    </div>
+    <div>
+      <h3 class="comp__sub">Qué revisamos</h3>
+      <ul class="diag-list">
+        {checks.map((c) => <li class="diag-item">{c}</li>)}
+      </ul>
+      <h3 class="comp__sub comp__sub--spaced">Cómo tratamos tus datos durante el diagnóstico</h3>
+      <ul class="diag-list">
+        {handling.map((h) => <li class="diag-item">{h}</li>)}
+      </ul>
+      <p class="diag-note">
+        Es claridad técnica y de uso, no asesoramiento jurídico. Si tu caso
+        necesita la revisión de un abogado, te lo diremos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .comp__tag {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.85rem;
+  }
+  .comp__sub {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.85rem;
+  }
+  .comp__sub--spaced {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+</style>

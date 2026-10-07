@@ -1,445 +1,77 @@
 ---
 /**
- * diagnostico/index.astro — la puerta del embudo
+ * diagnostico/index.astro: paso 2 del camino del cliente (Entender), en el
+ * posicionamiento "Claridad en IA para las empresas de Malaga" (estrategia
+ * v3, docs/estrategia/01-estrategia-mensaje.md).
  *
- * El Diagnóstico de pago es la puerta única a todo lo que hacemos. Sustituye
- * y eleva a la antigua "Auditoría AI Readiness" (que ahora redirige aquí con
- * un 301). Mirada humana y a fondo al negocio frente a la IA. Honesta: puede
- * concluir "no necesitas intervención" y aun así vale por sí misma. Se acredita
- * contra la intervención si se procede, y abre la puerta a un acompañamiento
- * mensual sin candado.
+ * Es donde aterriza el CTA principal de la home ("Pide tu diagnostico").
+ * Orden: hero (unico H1) → para quien es → que te llevas → RGPD y AI Act →
+ * como funciona → y despues → preguntas frecuentes → cierre. Canon plano:
+ * hairlines, sin tarjetas ni sombras. Secciones en components/astro/diagnostico/.
  *
- * Distinción tajante (anti-canibalización): el ReadinessCheck que vive en esta
- * página es una ORIENTACIÓN gratis e instantánea hecha por una IA. NO es el
- * diagnóstico. El diagnóstico de verdad es humano y a fondo.
+ * Contenido: solo la ficha del servicio (diagnostico-ia/servicio.md) y la
+ * estrategia. SIN PRECIO en ningun sitio, ni en el copy ni en el JSON-LD
+ * (decision del 2026-10-07: evitar el anclaje de precio). El importe se cierra
+ * en la conversacion, antes de empezar.
  *
- * Sin precios: el coste se define en el propio diagnóstico, según el caso.
- * Estilos compartidos en global.css (.svc*, .cta-*).
+ * La antigua orientacion automatica (ReadinessCheck) se retira de esta pagina:
+ * sus resultados enlazan a la "Auditoria AI Readiness", que redirige aqui
+ * mismo, y usan nombres de servicio del posicionamiento anterior.
+ *
+ * SEO local: JSON-LD Service (area servida Malaga y Costa del Sol, proveedor
+ * = Organization), FAQPage con el mismo texto que el bloque visible (fuente
+ * unica: diagnostico/faq.ts) y BreadcrumbList. Organization y WebSite los
+ * emite Base.astro para todo el sitio.
  */
 import PageLayout from '../../layouts/PageLayout.astro'
-import ReadinessCheck from '../../components/react/ReadinessCheck.tsx'
-import BrandPetals from '../../components/astro/ui/BrandPetals.astro'
-import DimensionGrid from '../../components/astro/ui/DimensionGrid.astro'
-import FlowSteps from '../../components/astro/ui/FlowSteps.astro'
-import { service } from '../../lib/seo/schema'
+import DiagHero from '../../components/astro/diagnostico/DiagHero.astro'
+import DiagFit from '../../components/astro/diagnostico/DiagFit.astro'
+import DiagDeliverables from '../../components/astro/diagnostico/DiagDeliverables.astro'
+import DiagCompliance from '../../components/astro/diagnostico/DiagCompliance.astro'
+import DiagProcess from '../../components/astro/diagnostico/DiagProcess.astro'
+import DiagNext from '../../components/astro/diagnostico/DiagNext.astro'
+import DiagFinalCta from '../../components/astro/diagnostico/DiagFinalCta.astro'
+import HomeFaq from '../../components/astro/home/HomeFaq.astro'
+import { DIAGNOSTICO_FAQ } from '../../components/astro/diagnostico/faq'
+import {
+  LOCAL_AREA_SERVED,
+  breadcrumbList,
+  faqPage,
+  service,
+} from '../../lib/seo/schema'
 
-// Las cuatro etapas del embudo, con el diagnóstico marcado como la puerta.
-// FlowSteps lo dibuja como flujo dirigido: deja claro que todo pasa por aquí.
-const embudo = [
-  {
-    tag: 'Gratis',
-    titulo: 'Te haces una idea',
-    texto:
-      'Pruebas en un minuto cómo te ve una IA hoy. Orientación automática, sin compromiso, para llegar con las ideas más claras.',
-  },
-  {
-    tag: 'Diagnóstico',
-    titulo: 'Entendemos tu negocio',
-    texto:
-      'Una mirada humana y a fondo. Vale por sí solo, puede concluir que no necesitas nada y se acredita contra el trabajo si decides seguir.',
-    door: true,
-  },
-  {
-    tag: 'Intervención',
-    titulo: 'Hacemos solo lo que toca',
-    texto:
-      'Web que aparece ante la IA, una herramienta a medida o criterio para decidir. Solo lo que el diagnóstico recomienda, en orden.',
-  },
-  {
-    tag: 'Acompañamiento',
-    titulo: 'Seguimos a tu lado cada mes',
-    texto:
-      'Si encaja, una cuota mensual sin candado: ajustes, mediciones y criterio cuando hace falta. Te puedes ir cuando quieras.',
-  },
+const url = 'https://zanovix.com/diagnostico'
+
+const jsonLd = [
+  service({
+    id: `${url}#service`,
+    name: 'Diagnóstico de inteligencia artificial',
+    serviceType: 'Diagnóstico de IA para empresas',
+    url,
+    description:
+      'Análisis de los procesos de una empresa para decidir qué puede hacer la IA por ella, qué no y qué puede usar sin problemas con el RGPD y el AI Act. Incluye mapa de oportunidades priorizado, plan a 30, 60 y 90 días y una primera lectura del Reglamento europeo de IA.',
+    areaServed: LOCAL_AREA_SERVED,
+  }),
+  faqPage(DIAGNOSTICO_FAQ),
+  breadcrumbList([
+    { name: 'Inicio', url: 'https://zanovix.com/' },
+    { name: 'Diagnóstico', url },
+  ]),
 ]
 ---
 
 <PageLayout
-  title="Diagnóstico · Zanovix"
-  description="Una mirada humana y a fondo a tu negocio frente a la IA. La puerta de entrada a todo lo que hacemos. Honesta: puede concluir que no necesitas intervención. Se acredita contra el trabajo si decides seguir."
+  title="Diagnóstico de IA para empresas en Málaga | Zanovix"
+  description="Diagnóstico de IA para empresas de Málaga: qué te sirve, qué no y qué puedes usar sin problemas con el RGPD y el AI Act. Sales con un plan priorizado."
   page="diagnostico"
-  jsonLd={service({
-    name: 'Diagnostico de IA',
-    serviceType: 'Diagnostico y auditoria de IA para pymes',
-    url: 'https://zanovix.com/diagnostico',
-    description: 'Mirada humana y a fondo al negocio frente a la IA: que aporta de verdad, que seria tirar el dinero y por donde tiene sentido empezar. Puede concluir que no se necesita ninguna intervencion. Se acredita contra el trabajo si se decide seguir.',
-  })}
+  jsonLd={jsonLd}
 >
-  <article class="svc dgn">
-    <header class="svc__head dgn__head" data-reveal>
-      <h1 class="display svc__title dgn__head-title">
-        Antes de tocar nada, entendemos tu negocio.
-      </h1>
-      <p class="svc__lede dgn__head-lede">
-        El diagnóstico es por donde empieza todo lo que hacemos. Una mirada
-        humana y a fondo a tu empresa frente a la IA: qué te aporta de verdad,
-        qué sería tirar el dinero y por dónde tiene sentido empezar. No es un
-        informe de relleno: es la conversación donde decidimos juntos, con la
-        cabeza, qué merece la pena hacer.
-      </p>
-    </header>
-
-    <!-- ── La puerta: cómo encaja en todo ───────────────────────────────
-     * El flujo a medida (FlowSteps) dibuja el embudo con el diagnóstico
-     * marcado como LA PUERTA. No es decorativo: explica que todo el trabajo
-     * pasa por aquí, algo que la lista de texto no transmite de un vistazo.
-     -->
-    <section class="svc__block dgn__puerta" aria-labelledby="puerta">
-      <BrandPetals tone="ink" corner="top-right" size={200} />
-      <div class="dgn__puerta-inner dgn__cols">
-        <div class="dgn__cols-aside" data-reveal>
-          <h2 id="puerta" class="svc__h2">La puerta de entrada a todo</h2>
-          <p class="svc__body">
-            Cualquier trabajo que hagamos contigo, una web que aparezca ante la
-            IA, una herramienta a medida o criterio técnico para decidir, empieza
-            aquí. Primero entendemos, luego proponemos. Nunca al revés.
-          </p>
-          <p class="svc__body dgn__puerta-body">
-            El diagnóstico vale por sí solo. Te llevas un orden de prioridades
-            claro que puedes enseñar a tu equipo o a quien aprueba el gasto, lo
-            contrates con nosotros o no.
-          </p>
-        </div>
-        <div class="dgn__cols-main" data-reveal data-reveal-i="1">
-          <FlowSteps steps={embudo} tone="paper" class="dgn__flow" />
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Las tres promesas honestas ────────────────────────────────── -->
-    <section class="svc__block dgn__cols" aria-labelledby="honesto">
-      <div class="dgn__cols-aside" data-reveal>
-        <p class="dgn__cols-eyebrow">Tres compromisos</p>
-        <h2 id="honesto" class="svc__h2">Qué te garantizamos</h2>
-      </div>
-      <ul class="dgn__pillars dgn__cols-main">
-        <li class="dgn__pillar" data-reveal data-reveal-i="0">
-          <span class="dgn__pillar-num" aria-hidden="true">01</span>
-          <div class="dgn__pillar-body">
-            <h3 class="dgn__pillar-title">Puede decir que no</h3>
-            <p class="dgn__pillar-text">
-              Si lo honesto es no hacer nada todavía, te lo diremos. Preferimos
-              eso a venderte un proyecto que no necesitas. El diagnóstico vale
-              igual: ya sabes a qué atenerte.
-            </p>
-          </div>
-        </li>
-        <li class="dgn__pillar" data-reveal data-reveal-i="1">
-          <span class="dgn__pillar-num" aria-hidden="true">02</span>
-          <div class="dgn__pillar-body">
-            <h3 class="dgn__pillar-title">Se acredita contra el trabajo</h3>
-            <p class="dgn__pillar-text">
-              Si decides seguir con nosotros, lo que pagas por el diagnóstico se
-              descuenta de la intervención. Lo que inviertes en entender no se
-              pierde: cuenta.
-            </p>
-          </div>
-        </li>
-        <li class="dgn__pillar" data-reveal data-reveal-i="2">
-          <span class="dgn__pillar-num" aria-hidden="true">03</span>
-          <div class="dgn__pillar-body">
-            <h3 class="dgn__pillar-title">Abre una relación, no un candado</h3>
-            <p class="dgn__pillar-text">
-              Si encaja, el diagnóstico lleva a un acompañamiento mensual sin
-              ataduras: estamos cuando hace falta y te puedes ir cuando quieras.
-              Sin suscripción trampa.
-            </p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ── Qué miramos: las cuatro dimensiones ──────────────────────────
-     * DimensionGrid dibuja las cuatro dimensiones con un glifo a medida cada
-     * una. No es un card-grid de iconos: comunica "mirada de 360°" de un
-     * vistazo, justo lo que necesita la página clave para sentirse sólida.
-     -->
-    <section class="svc__block dgn__cols" aria-labelledby="que-miramos">
-      <div class="dgn__cols-aside" data-reveal>
-        <p class="dgn__cols-eyebrow">Mirada de 360°</p>
-        <h2 id="que-miramos" class="svc__h2">Qué miramos, sin letra pequeña</h2>
-      </div>
-      <div class="dgn__cols-main" data-reveal data-reveal-i="1">
-        <DimensionGrid tone="paper" />
-      </div>
-    </section>
-
-    <!-- ── CTA primario: reservar el diagnóstico (humano, de pago) ───── -->
-    <section class="dgn__reserve" aria-labelledby="reserve" data-reveal>
-      <h2 id="reserve" class="display dgn__reserve-title">
-        ¿Empezamos por entenderte?
-      </h2>
-      <p class="dgn__reserve-lede">
-        Cuéntanos cómo trabajáis hoy y qué os gustaría quitaros de encima.
-        Acordamos el diagnóstico y, según tu caso, definimos ahí el coste.
-        Sin sorpresas y sin presupuestos a ciegas.
-      </p>
-      <a
-        class="cta-primary"
-        href="/contacto"
-        data-open-contact
-        data-contact-origin="reservar-diagnostico"
-      >
-        Reservar diagnóstico
-      </a>
-      <p class="cta-fallback">
-        Si lo prefieres, escríbenos directo a
-        <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
-      </p>
-    </section>
-
-    <!-- ── Orientación gratis: el ReadinessCheck, CLARAMENTE distinto ──
-     * Separador honesto: esto NO es el diagnóstico. Es una orientación
-     * automática que hace una IA en un minuto. El de pago es humano y a fondo.
-     -->
-    <section class="dgn__free" aria-labelledby="free-title" data-reveal>
-      <p class="dgn__free-tag">Gratis · automático · 1 minuto</p>
-      <h2 id="free-title" class="display dgn__free-title">
-        Mientras tanto, hazte una idea tú mismo.
-      </h2>
-      <p class="dgn__free-lede">
-        Esto es una orientación instantánea: seis preguntas y una lectura
-        rápida de dónde la IA te encaja hoy. Lo hace una IA en un minuto, no
-        nosotros. No es el diagnóstico: ese es humano, va mucho más a fondo y
-        lo hacemos contigo. Tómatelo como un primer vistazo para llegar con
-        ideas más claras.
-      </p>
-      <ReadinessCheck client:visible />
-      <noscript>
-        <p class="svc__sim-noscript">
-          La orientación necesita JavaScript activado. Si lo prefieres,
-          cuéntanos cómo trabajáis hoy en <a href="/contacto">contacto</a> y lo
-          vemos contigo.
-        </p>
-      </noscript>
-    </section>
-  </article>
+  <DiagHero />
+  <DiagFit />
+  <DiagDeliverables />
+  <DiagCompliance />
+  <DiagProcess />
+  <DiagNext />
+  <HomeFaq items={DIAGNOSTICO_FAQ} />
+  <DiagFinalCta />
 </PageLayout>
-
-<style>
-  /* ── Ancho editorial ──────────────────────────────────────────────
-   * La página entra por .svc (columna estrecha de 720px, pensada para
-   * detalles de servicio). Aquí, la página clave del embudo, la abrimos al
-   * contenedor ancho para poder romper la columna única en bloques de dos
-   * columnas (cabecera a un lado, contenido al otro), igual que la home.
-   */
-  .dgn {
-    max-width: var(--container-wide);
-  }
-
-  /* ── Cabecera editorial (título + lede a dos columnas) ────────────── */
-  .dgn__head {
-    display: grid;
-    gap: clamp(1rem, 3vw, 2.5rem);
-  }
-  @media (min-width: 880px) {
-    .dgn__head {
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: end;
-      column-gap: clamp(2.5rem, 5vw, 5rem);
-    }
-  }
-  .dgn__head-title {
-    max-width: 18ch;
-    margin-bottom: 0;
-  }
-  .dgn__head-lede {
-    max-width: 52ch;
-  }
-
-  /* ── Patrón de dos columnas editoriales (cabecera | contenido) ─────
-   * Mismo lenguaje que .steps/.accomp de la home: cabecera a un lado,
-   * contenido ocupando su columna al otro. En móvil apila. La cabecera es
-   * sticky en escritorio para acompañar listas largas sin atrapar foco.
-   */
-  .dgn__cols {
-    display: grid;
-    gap: clamp(2rem, 4vw, 3rem);
-  }
-  @media (min-width: 880px) {
-    .dgn__cols {
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-    }
-    .dgn__cols-aside {
-      position: sticky;
-      top: 6rem;
-      align-self: start;
-    }
-  }
-  .dgn__cols-eyebrow {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute-strong);
-    margin: 0 0 0.75rem;
-    padding-left: 1.1rem;
-    position: relative;
-  }
-  .dgn__cols-eyebrow::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.45em;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-teal-deep);
-  }
-
-  /* ── La puerta: bloque con el flujo del embudo + motivo de marca ──────
-   * El bloque es el contexto de recorte del BrandPetals (relative + overflow);
-   * el contenido va por encima de la marca de agua (z-index). */
-  .dgn__puerta {
-    position: relative;
-    overflow: hidden;
-  }
-  .dgn__puerta-inner {
-    position: relative;
-    z-index: 1;
-  }
-  /* En "La puerta" la cabecera no es sticky: el flujo es corto y la sticky
-     dejaría hueco muerto. Se sobreescribe el sticky del patrón general. */
-  @media (min-width: 880px) {
-    .dgn__puerta .dgn__cols-aside {
-      position: static;
-    }
-  }
-  .dgn__puerta-body {
-    margin-bottom: 0;
-  }
-  .dgn__flow {
-    max-width: 60ch;
-  }
-
-  /* ── Las tres promesas (pilares del diagnóstico) ──────────────────
-   * No es un card-grid decorativo: son tres compromisos con jerarquía real.
-   * Lista plana con hairlines en móvil, columnas en escritorio. Sin iconos
-   * de relleno; el peso lo lleva el título.
-   */
-  .dgn__pillars {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0;
-  }
-  /* Lista numerada con hairlines, mismo lenguaje que .steps de la home:
-     número grande display, filete de 1px entre ítems. */
-  .dgn__pillar {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem clamp(1.25rem, 3vw, 2.25rem);
-    align-items: baseline;
-    padding: clamp(1.5rem, 3vw, 2.25rem) 0;
-    border-top: 1px solid var(--color-rule);
-  }
-  .dgn__pillar:first-child {
-    padding-top: 0;
-    border-top: none;
-  }
-  @media (min-width: 880px) {
-    .dgn__pillar:first-child {
-      padding-top: clamp(1.5rem, 3vw, 2.25rem);
-      border-top: 1px solid var(--color-rule);
-    }
-  }
-  .dgn__pillar:last-child {
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .dgn__pillar-num {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 1.2vw + 1.4rem, 2.5rem);
-    line-height: 0.9;
-    color: var(--color-teal-deep);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .dgn__pillar-body {
-    display: grid;
-    gap: 0.5rem;
-  }
-  .dgn__pillar-title {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h3);
-    letter-spacing: -0.025em;
-    color: var(--color-ink);
-    margin: 0 0 0.6rem;
-  }
-  .dgn__pillar-text {
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-
-  /* ── Reserva del diagnóstico (CTA primario, de pago) ─────────────── */
-  .dgn__reserve {
-    margin-top: var(--spacing-section-y);
-    padding-top: var(--spacing-section-y);
-    border-top: 1px solid var(--color-rule-strong);
-  }
-  .dgn__reserve-title {
-    font-size: var(--text-h1);
-    color: var(--color-ink);
-    margin: 0 0 1rem;
-    max-width: 18ch;
-  }
-  .dgn__reserve-lede {
-    font-size: var(--text-lede);
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 54ch;
-    margin: 0 0 1.75rem;
-  }
-
-  /* ── Orientación gratis (separada del de pago a propósito) ─────────
-   * Bloque visualmente distinto del de pago: fondo forest sutil y etiqueta
-   * "gratis" para que nadie confunda la orientación instantánea con el
-   * diagnóstico humano. El teal solo como acento de la etiqueta.
-   */
-  .dgn__free {
-    margin-top: var(--spacing-section-y);
-    padding: var(--spacing-section-x);
-    border: 1px solid var(--color-rule);
-    border-radius: 16px;
-    background: var(--color-surface, var(--color-paper));
-  }
-  .dgn__free-tag {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute-strong);
-    margin: 0 0 0.75rem;
-    padding-left: 1.1rem;
-    position: relative;
-  }
-  .dgn__free-tag::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.45em;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-teal-deep);
-  }
-  .dgn__free-title {
-    font-size: var(--text-h2);
-    color: var(--color-ink);
-    margin: 0 0 0.75rem;
-    max-width: 22ch;
-  }
-  .dgn__free-lede {
-    font-size: var(--text-body);
-    line-height: 1.65;
-    color: var(--ink-soft);
-    max-width: 60ch;
-    margin: 0 0 1.75rem;
-  }
-</style>

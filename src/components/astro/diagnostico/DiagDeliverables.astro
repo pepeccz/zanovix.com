@@ -1,0 +1,116 @@
+---
+/**
+ * DiagDeliverables.astro: "Que te llevas". Solo los entregables de la ficha
+ * del servicio (campo `incluye` y "Que resuelve"), y lo que queda fuera
+ * (`no_incluye`): el "que no" tambien es parte del producto (estrategia §6).
+ */
+const deliverables = [
+  {
+    title: 'Un mapa de oportunidades',
+    text: 'Un documento escrito con los procesos de tu negocio donde la IA puede ayudar, ordenados por impacto y por esfuerzo.',
+  },
+  {
+    title: 'Un plan a 30, 60 y 90 días',
+    text: 'Qué hacer, en qué orden y con qué inversión orientativa, para no gastar en lo primero que suene bien.',
+  },
+  {
+    title: 'Una primera lectura del AI Act',
+    text: 'Qué te toca por el Reglamento europeo de IA según el uso que quieres darle.',
+  },
+  {
+    title: 'Una reunión de presentación',
+    text: 'Te presentamos el plan en una reunión de una hora y resolvemos tus dudas. No te lo mandamos solo por email.',
+  },
+  {
+    title: 'Una conclusión honesta',
+    text: 'Si la IA todavía no te compensa, el diagnóstico lo dice. Esa respuesta también es útil.',
+  },
+]
+
+const excluded = [
+  'La implantación de soluciones: eso es el paso siguiente, si lo quieres.',
+  'Una auditoría técnica a fondo de tus sistemas.',
+  'Un estudio de mercado o un análisis financiero detallado.',
+]
+---
+
+<section class="diag-section" id="que-te-llevas" aria-labelledby="deliv-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="deliv-title" class="display home-title">Qué te llevas</h2>
+      <p class="home-lede">
+        Criterio para decidir, por escrito. Es tuyo: puedes enseñárselo a tu
+        equipo o a quien aprueba el gasto, lo hagas con nosotros o no.
+      </p>
+    </div>
+    <div>
+      <ol class="deliv__list">
+        {
+          deliverables.map((d, i) => (
+            <li class="deliv__item">
+              <span class="deliv__num" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3 class="deliv__title">{d.title}</h3>
+                <p class="deliv__text">{d.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <h3 class="deliv__out-title">Qué no incluye</h3>
+      <ul class="diag-list">
+        {excluded.map((e) => <li class="diag-item">{e}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deliv__list {
+    list-style: none;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .deliv__item {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0 clamp(0.75rem, 2vw, 1.5rem);
+    align-items: baseline;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .deliv__num {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .deliv__title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.4rem;
+  }
+  .deliv__text {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 56ch;
+  }
+  .deliv__out-title {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.85rem;
+  }
+</style>

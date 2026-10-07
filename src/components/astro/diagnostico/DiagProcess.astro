@@ -1,0 +1,91 @@
+---
+/**
+ * DiagProcess.astro: "Como funciona". Los pasos del pipeline de la ficha del
+ * servicio (cuestionario, descubrimiento, analisis, presentacion), con los
+ * tiempos que la ficha declara. Lista ordenada: es una secuencia real.
+ */
+const steps = [
+  {
+    name: 'Cuestionario previo',
+    desc: 'Unos 15 minutos de tu tiempo para contarnos cómo trabajáis. Con eso estudiamos tu negocio antes de vernos.',
+  },
+  {
+    name: 'Reunión de descubrimiento',
+    desc: 'Entre hora y media y dos horas, en persona o online, con quien decide en el negocio. Si puedes, suma a una o dos personas del equipo que vivan el día a día.',
+  },
+  {
+    name: 'Análisis',
+    desc: 'Revisamos lo hablado con ayuda de IA y con revisión humana obligatoria. Identificamos qué procesos se pueden mejorar y los ordenamos por impacto y esfuerzo.',
+  },
+  {
+    name: 'Presentación',
+    desc: 'Te entregamos el documento en una reunión de una hora y resolvemos tus dudas. En total, hasta dos semanas; hasta tres en un negocio con varias áreas o sedes.',
+  },
+]
+---
+
+<section class="diag-section" id="como-funciona" aria-labelledby="proc-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="proc-title" class="display home-title">Cómo funciona</h2>
+      <p class="home-lede">
+        Cuatro pasos y dos reuniones. Tú pones el conocimiento de tu negocio;
+        nosotros, el método.
+      </p>
+    </div>
+    <ol class="proc__list">
+      {
+        steps.map((s, i) => (
+          <li class="proc__item">
+            <span class="proc__num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="proc__name">{s.name}</h3>
+              <p class="proc__desc">{s.desc}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .proc__item {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0 clamp(0.75rem, 2vw, 1.5rem);
+    align-items: baseline;
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .proc__num {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .proc__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.4rem;
+  }
+  .proc__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 56ch;
+  }
+</style>

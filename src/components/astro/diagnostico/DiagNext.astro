@@ -1,0 +1,42 @@
+---
+/**
+ * DiagNext.astro: "Y despues". El diagnostico no obliga a nada; si quieres,
+ * los pasos siguientes del camino son Construir (/servicios) y Acompanar
+ * (/contacto, aun no tiene pagina propia).
+ */
+---
+
+<section class="diag-section" aria-labelledby="next-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="next-title" class="display home-title">Y después</h2>
+    </div>
+    <div class="next__body">
+      <p class="next__text">
+        El diagnóstico no te obliga a nada. Si decides seguir con nosotros, el
+        paso siguiente es construir lo que el plan recomienda, en su orden:
+        implantación de IA, automatizaciones, software a medida, webs o
+        migraciones de datos. Y cuando haya algo funcionando, podemos
+        acompañarte con una cuota mensual para que siga funcionando y mejore.
+      </p>
+      <div class="cta-row">
+        <a class="home-link" href="/servicios">Ver qué construimos</a>
+        <a class="home-link" href="/contacto">Pregúntanos por el acompañamiento</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .next__body {
+    padding-top: clamp(1.1rem, 2.5vw, 1.5rem);
+    border-top: 1px solid var(--color-rule);
+  }
+  .next__text {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+    max-width: 56ch;
+  }
+</style>
