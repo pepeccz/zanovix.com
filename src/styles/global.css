@@ -151,13 +151,6 @@ html {
   outline-offset: 2px;
 }
 
-/* ── Flor focus ─────────────────────────────────────────────────────── */
-.flor-persistente button:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
 /* ── Headline wrap ──────────────────────────────────────────────────── */
 h1, h2, h3, blockquote {
   text-wrap: balance;

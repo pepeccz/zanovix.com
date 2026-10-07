@@ -253,9 +253,10 @@ de "tarjetas iguales con icono + titulo + texto repetidas".
 JetBrains Mono, uppercase, `--text-eyebrow`. Solo donde es etiqueta FUNCIONAL real (p.
 ej. estado de un formulario). Prohibido como scaffolding encima de cada seccion.
 
-### Navegacion (header sticky)
-Z-index 50. Estado scroll (`nav--scrolled`) via IntersectionObserver inline. Paginas sin
-hero entran directamente en estado scrolled. Menu movil: overlay full-screen accesible
+### Navegacion (header fijo)
+Z-index 50. En escritorio, los enlaces permanecen visibles a ambos lados del isotipo;
+no hay estado de scroll ni animacion de propiedades de layout. Las transiciones se
+limitan a color, transform y opacidad. Menu movil: overlay full-screen accesible
 (focus trap, Esc, bloqueo de scroll).
 
 ### Botones / CTA
