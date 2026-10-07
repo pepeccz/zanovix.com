@@ -6,6 +6,8 @@
  *   WEBSITE      — WebSite entity (site-wide, injected in Base.astro)
  *   service()    — Service entity factory (per service page)
  *   faqPage()    — FAQPage entity factory (per page with real visible Q&A)
+ *   PROFESSIONAL_SERVICE — local ProfessionalService entity (home), reusing
+ *                  the Organization contact data; no extra address facts
  */
 
 export const ORGANIZATION = {
@@ -88,3 +90,29 @@ export function faqPage(items: FaqItem[]): object {
     })),
   }
 }
+
+/**
+ * Local business entity for the home page. It reuses the address, email and
+ * phone already declared in ORGANIZATION (no new facts) and narrows the served
+ * area to Málaga and the Costa del Sol, which is the local positioning.
+ */
+export const PROFESSIONAL_SERVICE = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://zanovix.com/#professionalservice',
+  name: 'Zanovix',
+  url: 'https://zanovix.com',
+  image: ORGANIZATION.logo,
+  description:
+    'Claridad en inteligencia artificial para las empresas de Málaga: formación, diagnóstico de IA (RGPD y AI Act), implantación, automatización, software a medida y acompañamiento mensual.',
+  email: ORGANIZATION.email,
+  telephone: ORGANIZATION.telephone,
+  address: ORGANIZATION.address,
+  areaServed: [
+    { '@type': 'City', name: 'Málaga' },
+    { '@type': 'AdministrativeArea', name: 'Costa del Sol' },
+  ],
+  parentOrganization: {
+    '@id': 'https://zanovix.com/#organization',
+  },
+} as const

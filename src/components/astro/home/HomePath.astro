@@ -1,0 +1,128 @@
+---
+/**
+ * HomePath.astro: el camino del cliente en cuatro pasos (estrategia §2).
+ *
+ * Aprender, Entender, Construir, Acompanar. Lista ordenada (es una secuencia
+ * real) con hairline. Cada paso enlaza SOLO a rutas que existen hoy:
+ * Aprender aun no tiene pagina (las formaciones se estan preparando), asi
+ * que ofrece aviso via /contacto, sin fechas ni temas inventados.
+ */
+const steps = [
+  {
+    name: 'Aprender',
+    desc: 'Formaciones gratuitas en Málaga para entender qué puede hacer la IA en un negocio de verdad. Las estamos preparando y todavía no tienen fecha.',
+    href: '/contacto',
+    cta: 'Avísame cuando haya fechas',
+  },
+  {
+    name: 'Entender',
+    desc: 'Un diagnóstico de pago que mira tu negocio y te dice qué te sirve, qué no y qué puedes usar sin meterte en problemas, con el RGPD y el AI Act incluidos.',
+    href: '/diagnostico',
+    cta: 'Ver cómo es el diagnóstico',
+  },
+  {
+    name: 'Construir',
+    desc: 'Implantación de IA, automatizaciones, software a medida, webs y migraciones de datos entre sistemas. Cosas que funcionan en producción, no un informe.',
+    href: '/servicios',
+    cta: 'Ver los servicios',
+  },
+  {
+    name: 'Acompañar',
+    desc: 'Una cuota mensual para mantener y mejorar lo construido, y para tener criterio cuando aparezca algo nuevo.',
+    href: '/contacto',
+    cta: 'Pregúntanos por el acompañamiento',
+  },
+]
+---
+
+<section class="path" aria-labelledby="path-title">
+  <div class="path__inner">
+    <div class="home-head path__head" data-reveal>
+      <h2 id="path-title" class="display home-title">Cuatro pasos, en este orden.</h2>
+      <p class="home-lede">
+        Primero entender, después construir y luego quedarnos para que siga
+        funcionando. Puedes entrar por el paso que necesites.
+      </p>
+    </div>
+    <ol class="path__list">
+      {
+        steps.map((s, i) => (
+          <li class="path__item" data-reveal data-reveal-i={i}>
+            <span class="path__num" aria-hidden="true">{i + 1}</span>
+            <div class="path__body">
+              <h3 class="path__name">{s.name}</h3>
+              <p class="path__desc">{s.desc}</p>
+              <a class="home-link" href={s.href}>{s.cta}</a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .path__inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 880px) {
+    .path__inner {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .path__head {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+  .path__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .path__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem clamp(1.25rem, 3vw, 2.25rem);
+    align-items: baseline;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .path__num {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5vw + 1.5rem, 2.75rem);
+    line-height: 0.9;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .path__body {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+  .path__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    letter-spacing: -0.025em;
+    color: var(--color-ink);
+    margin: 0;
+  }
+  .path__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 0.25rem;
+    max-width: 52ch;
+  }
+</style>

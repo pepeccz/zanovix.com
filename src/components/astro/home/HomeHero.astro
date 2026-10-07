@@ -1,0 +1,72 @@
+---
+/**
+ * HomeHero.astro: portada: el titular de "Claridad" y las dos puertas.
+ *
+ * Unico H1 de la pagina. Sin escena ni demo: el impacto lo pone la tipografia
+ * y el aire. CTA primario al diagnostico (paso Entender), secundario a
+ * contacto. Enlaces normales: funcionan sin JS.
+ */
+import Eyebrow from '../ui/Eyebrow.astro'
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <Eyebrow class="hero__eyebrow">Inteligencia artificial en Málaga</Eyebrow>
+    <h1 id="hero-title" class="display hero__title">
+      Claridad en inteligencia artificial para las empresas de Málaga.
+    </h1>
+    <p class="hero__lede">
+      Te explicamos qué puede hacer la IA por tu negocio, lo construimos contigo
+      y nos quedamos para que siga funcionando.
+    </p>
+    <div class="cta-row hero__cta">
+      <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
+      <a class="cta-ghost" href="/contacto">
+        Cuéntanos tu caso
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="hero__sign">IA, automatización y software a medida en Málaga.</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x)
+      calc(var(--spacing-section-y) * 0.75);
+  }
+  .hero__inner {
+    max-width: 62rem;
+  }
+  .hero__inner :global(.hero__eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .hero__title {
+    font-size: var(--text-display);
+    color: var(--color-ink);
+    margin: 0 0 1.5rem;
+    max-width: 18ch;
+  }
+  .hero__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    margin: 0 0 2rem;
+  }
+  .hero__cta {
+    margin: 0 0 2rem;
+  }
+  .hero__sign {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    color: var(--ink-mute-strong);
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+    max-width: 50ch;
+  }
+</style>

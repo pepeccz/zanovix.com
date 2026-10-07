@@ -1,0 +1,101 @@
+---
+/**
+ * HomeWhy.astro: por que Zanovix, en la unica banda forest drenched de la home.
+ *
+ * Tres puntos cortos: estamos en Malaga, construimos (no solo aconsejamos) y la
+ * firma "Ingenieria pausada con IA". Sin sellos de autoridad ni cifras: la
+ * prueba vive en el caso y en las formaciones cuando existan.
+ * Texto paper sobre forest (tintas AA); sin teal en el texto.
+ */
+import BrandPetals from '../ui/BrandPetals.astro'
+
+const reasons = [
+  {
+    title: 'Estamos en Málaga.',
+    desc: 'Somos un equipo pequeño de aquí. Podemos sentarnos contigo en persona y hablar de tu negocio sin intermediarios.',
+  },
+  {
+    title: 'Construimos, no solo aconsejamos.',
+    desc: 'Lo que proponemos lo hacemos nosotros: la automatización que corre sola, el software que tu equipo usa el lunes, la web que te encuentran.',
+  },
+  {
+    title: 'Ingeniería pausada con IA.',
+    desc: 'Sin ruido ni promesas grandes. Te decimos lo que sirve y también lo que no, y preferimos una cosa que funcione a diez a medias.',
+  },
+]
+---
+
+<section class="why" aria-labelledby="why-title">
+  <div class="why__inner">
+    <BrandPetals tone="paper" corner="top-right" size={280} />
+    <h2 id="why-title" class="display why__title" data-reveal>Por qué Zanovix</h2>
+    <ul class="why__list">
+      {
+        reasons.map((r, i) => (
+          <li class="why__item" data-reveal data-reveal-i={i}>
+            <h3 class="why__name">{r.title}</h3>
+            <p class="why__desc">{r.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why {
+    background: var(--color-forest);
+    color: var(--paper-on-dark);
+    margin-block: calc(var(--spacing-section-y) * 0.5);
+  }
+  .why__inner {
+    position: relative;
+    overflow: hidden;
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .why__inner > :not(.brandpetals) {
+    position: relative;
+    z-index: 1;
+  }
+  .why__title {
+    font-size: var(--text-h1);
+    color: var(--paper-on-dark);
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    max-width: 18ch;
+  }
+  .why__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  @media (min-width: 880px) {
+    .why__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+  .why__item {
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    border-top: 1px solid var(--color-rule-invert);
+  }
+  .why__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--paper-on-dark);
+    margin: 0 0 0.6rem;
+  }
+  .why__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--paper-on-dark-soft);
+    margin: 0;
+    max-width: 44ch;
+  }
+</style>

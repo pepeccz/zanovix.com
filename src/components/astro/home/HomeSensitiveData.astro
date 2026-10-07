@@ -1,0 +1,104 @@
+---
+/**
+ * HomeSensitiveData.astro, despachos y asesorias: RGPD y AI Act con claridad.
+ *
+ * Primer vertical destacado, NO exclusivo (estrategia §1): se presenta como
+ * ejemplo. Solo hechos conocidos: el encargo de tratamiento (art. 28 RGPD)
+ * cuando Zanovix toca datos personales. Sin pretension de asesoramiento
+ * juridico.
+ */
+const points = [
+  'Qué herramientas de IA puedes usar y con qué configuración.',
+  'Qué datos no conviene meter en una IA, y por qué.',
+  'Qué te pide el Reglamento europeo de IA (AI Act) según el uso que le des.',
+  'Cuando nosotros accedemos a datos personales, trabajamos con un contrato de encargo de tratamiento (art. 28 del RGPD).',
+]
+---
+
+<section class="sens" aria-labelledby="sens-title">
+  <div class="sens__inner">
+    <div class="home-head" data-reveal>
+      <p class="sens__tag">Un ejemplo: despachos y asesorías</p>
+      <h2 id="sens-title" class="display home-title">
+        Datos sensibles e IA: qué se puede usar y qué no.
+      </h2>
+      <p class="home-lede">
+        Un despacho o una asesoría trabaja con datos de clientes que no pueden
+        acabar en cualquier herramienta. Antes de usar IA hay que saber qué
+        permite el RGPD y qué exige el AI Act.
+      </p>
+    </div>
+    <div class="sens__body">
+      <ul class="sens__list">
+        {points.map((p) => <li class="sens__item">{p}</li>)}
+      </ul>
+      <p class="sens__note">
+        Es un ejemplo, no el único sector: cualquier empresa que maneje datos de
+        sus clientes se hace estas preguntas. Te damos claridad técnica y de uso;
+        no sustituye el asesoramiento jurídico.
+      </p>
+      <a class="cta-ghost" href="/diagnostico">
+        Pide un diagnóstico con RGPD y AI Act
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sens {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .sens__inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 880px) {
+    .sens__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+  .sens__tag {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.85rem;
+  }
+  .sens__list {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .sens__item {
+    position: relative;
+    padding: clamp(1rem, 2.5vw, 1.35rem) 0 clamp(1rem, 2.5vw, 1.35rem) 1.4rem;
+    border-top: 1px solid var(--color-rule);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .sens__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(clamp(1rem, 2.5vw, 1.35rem) + 0.6em);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-teal-deep);
+  }
+  .sens__note {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-mute-strong);
+    margin: 0 0 1.75rem;
+    max-width: 52ch;
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+/**
+ * HomePains.astro, "¿Te suena?": los cuatro dolores en palabras del cliente.
+ *
+ * Orden de la estrategia (§3): primero la confusion (dolor 0, abre la puerta),
+ * despues los tres que resuelve Construir. Listado con hairline en dos
+ * columnas asimetricas, sin tarjetas.
+ */
+const pains = [
+  {
+    quote: 'Todo el mundo habla de IA y no sé por dónde empezar.',
+    detail:
+      'Ni qué puedo usar sin meterme en problemas con los datos de mis clientes.',
+  },
+  {
+    quote: 'No me encuentran donde ahora se busca.',
+    detail:
+      'Mis clientes preguntan a ChatGPT o a Google y mi empresa no sale. Y ni me entero.',
+  },
+  {
+    quote: 'Mi equipo hace a mano lo que ya no hace falta hacer a mano.',
+    detail:
+      'Responder siempre lo mismo, copiar datos de un programa a otro, perseguir confirmaciones.',
+  },
+  {
+    quote: 'Mis herramientas se han quedado cortas.',
+    detail:
+      'El negocio ha crecido y sigue sostenido por hojas de cálculo o por un programa que no encaja con cómo trabajamos.',
+  },
+]
+---
+
+<section class="pains" aria-labelledby="pains-title">
+  <div class="pains__inner">
+    <div class="home-head" data-reveal>
+      <h2 id="pains-title" class="display home-title">¿Te suena?</h2>
+      <p class="home-lede">
+        Son las situaciones más habituales cuando una empresa empieza a mirar la
+        IA. Si todavía no sabes cuál es la tuya, es normal: por ahí se empieza.
+      </p>
+    </div>
+    <ul class="pains__list">
+      {
+        pains.map((p, i) => (
+          <li class="pains__item" data-reveal data-reveal-i={i}>
+            <h3 class="pains__quote">«{p.quote}»</h3>
+            <p class="pains__detail">{p.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pains {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .pains__inner {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 880px) {
+    .pains__inner {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+  .pains__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .pains__item {
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .pains__quote {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.5rem;
+  }
+  .pains__detail {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 52ch;
+  }
+</style>
