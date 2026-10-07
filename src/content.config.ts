@@ -5,11 +5,7 @@
  * Requiere loader (glob o file) en lugar de type + schema.
  *
  * Colecciones definidas:
- *   - manifiesto: documento de visión (sincronizado manualmente desde ~/zanovix-os/)
  *   - casos: portfolio, una página por caso (cada .md/.mdx es un caso)
- *
- * Sincronización manifiesto: cp ~/zanovix-os/01-vision/manifiesto.md src/content/manifiesto/manifiesto.md
- * Tras sync: preservar frontmatter local si difiere, validar con `npx astro check`.
  *
  * ── Cómo añadir un caso real ───────────────────────────────────────────────
  * 1. Crea un archivo en src/content/casos/<slug>.md (o .mdx). El nombre del
@@ -28,14 +24,6 @@
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'zod'
-
-const manifiesto = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/manifiesto' }),
-  schema: z.object({
-    title: z.string(),
-    updated: z.string().optional(),
-  }),
-})
 
 /**
  * Colección `casos` — portfolio, una página por caso.
@@ -94,6 +82,5 @@ const casos = defineCollection({
 })
 
 export const collections = {
-  manifiesto,
   casos,
 }

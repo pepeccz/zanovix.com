@@ -13,9 +13,8 @@ export default defineConfig({
   site: 'https://zanovix.com',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  // sitemap: genera sitemap-index.xml para las rutas prerenderizadas. Excluye
-  // las paginas de desarrollo (/dev/*), que no deben indexarse.
-  integrations: [react(), sitemap({ filter: (page) => !page.includes('/dev/') })],
+  // sitemap: genera sitemap-index.xml para las rutas prerenderizadas.
+  integrations: [react(), sitemap()],
   // La antigua "Auditoría AI Readiness" se promueve a /diagnostico (la puerta
   // del embudo). 301 permanente para preservar SEO y enlaces existentes.
   redirects: {
@@ -29,6 +28,17 @@ export default defineConfig({
     '/servicios/diseno-desarrollo-web-geo': {
       status: 301,
       destination: '/servicios/diseno-desarrollo-web',
+    },
+    // /metodologia se funde en /sobre ("Como trabajamos un proyecto") y el
+    // manifiesto se retira; sus valores viven ahora en /sobre. 301 para
+    // preservar SEO y enlaces existentes.
+    '/metodologia': {
+      status: 301,
+      destination: '/sobre',
+    },
+    '/manifiesto': {
+      status: 301,
+      destination: '/sobre',
     },
   },
   vite: {

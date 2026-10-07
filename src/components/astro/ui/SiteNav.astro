@@ -1,12 +1,12 @@
 ---
 /**
- * SiteNav.astro — nav de PRODUCCIÓN (isla flotante con floración desde la flor)
+ * SiteNav.astro: nav de PRODUCCIÓN (isla flotante con floración desde la flor)
  *
  * Nav de la web: isla flotante con floración desde la flor. Mecánica:
  *   - Desktop (lg+): PÍLDORA flotante fixed, centrada (no full-width), que abraza
  *     su contenido. El isotipo REAL de Zanovix va en el CENTRO y es el pivote
- *     (capullo al recoger / corola abierta al florecer). Los 6 enlaces se reparten
- *     3/3 a ambos lados de la flor y se trasladan hacia/desde el centro.
+ *     (capullo al recoger / corola abierta al florecer). Los 4 enlaces se reparten
+ *     2/2 a ambos lados de la flor y se trasladan hacia/desde el centro.
  *   - Al BAJAR (pasado el umbral): recoge (la píldora encoge a la flor, los enlaces
  *     convergen y se desvanecen). Al SUBIR: florece (la píldora crece, los enlaces
  *     salen con stagger por distancia al centro).
@@ -27,10 +27,11 @@
  * (excluyendo la home '/' del startsWith). El enlace activo recibe la clase --active
  * (subrayado teal-deep) + aria-current="page". También en el overlay móvil.
  *
- * Reparto 3/3 alrededor de la flor central (para simetría):
- *   izquierda (fuera -> dentro): Diagnóstico · Servicios · Casos
+ * Reparto 2/2 alrededor de la flor central (para simetría):
+ *   izquierda (fuera -> dentro): Diagnóstico · Servicios
  *   FLOR (centro / pivote)
- *   derecha (dentro -> fuera): Metodología · Sobre · Contacto
+ *   derecha (dentro -> fuera): Sobre · Contacto
+ * Casos vive en el pie de página (PageLayout) mientras no haya un caso publicado.
  */
 
 const pathname = Astro.url.pathname
@@ -54,10 +55,8 @@ function isActive(href: string): boolean {
 const leftLinks = [
   { href: '/diagnostico', label: 'Diagnóstico' },
   { href: '/servicios', label: 'Servicios' },
-  { href: '/casos', label: 'Casos' },
 ]
 const rightLinks = [
-  { href: '/metodologia', label: 'Metodología' },
   { href: '/sobre', label: 'Sobre' },
   { href: '/contacto', label: 'Contacto' },
 ]
@@ -66,7 +65,7 @@ const allLinks = [...leftLinks, ...rightLinks]
 
 <header class="snav">
   <!-- Píldora flotante centrada (desktop lg+). La flor va en el centro (pivote).
-       Los enlaces se reparten 3/3 a ambos lados y entran/salen desde el centro. -->
+       Los enlaces se reparten 2/2 a ambos lados y entran/salen desde el centro. -->
   <div class="snav__pill" id="snav-pill">
     <!-- Grupo izquierdo: enlaces que convergen hacia el centro (+X) al recoger. -->
     <nav class="snav__side snav__side--left" aria-label="Navegación principal (izquierda)">
@@ -184,7 +183,6 @@ const allLinks = [...leftLinks, ...rightLinks]
       }
     </ul>
     <ul class="snav-mobile__sublist">
-      <li><a href="/manifiesto" class="snav-mobile__sublink">Manifiesto</a></li>
       <li><a href="/privacidad" class="snav-mobile__sublink">Privacidad</a></li>
       <li>
         <a

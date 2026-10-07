@@ -5,7 +5,8 @@
  * Que es: una representacion visual de los cuatro pasos del metodo
  * (discovery -> propuesta -> ejecucion medida -> entrega documentada) como
  * SECUENCIA dirigida. No es decoracion: EXPLICA el orden (que el orden importa)
- * y DIRIGE a /metodologia. La numeracion 01-04 es legitima aqui porque ES una
+ * y DIRIGE a /sobre#como-trabajamos (antes /metodologia, fundida en /sobre).
+ * La numeracion 01-04 es legitima aqui porque ES una
  * secuencia real y ordenada, no scaffolding por reflejo.
  *
  * Por que un diagrama y no solo texto: el feedback es que la web es "muy
@@ -18,8 +19,8 @@
  *
  * Variantes:
  *   - 'strip' (home): compacto, cada nodo lleva fase + una frase de que te
- *     llevas. Enlaza a /metodologia.
- *   - 'full' (metodologia): cada nodo lleva fase + el "por que" + "te llevas".
+ *     llevas. Enlaza a /sobre#como-trabajamos.
+ *   - 'full' (/casos): cada nodo lleva fase + el "por que" + "te llevas".
  *
  * Mundo: 'paper' (claro, default) o 'forest' (drenched). El acento teal marca
  * el avance de la linea; el texto va en tintas AA (nunca teal en cuerpo).
@@ -31,7 +32,7 @@
 interface Props {
   variant?: 'strip' | 'full'
   tone?: 'paper' | 'forest'
-  /** Muestra el enlace de cierre a /metodologia (util en la home). */
+  /** Muestra el enlace de cierre a /sobre#como-trabajamos. */
   withLink?: boolean
   class?: string
 }
@@ -43,8 +44,8 @@ const {
   class: className = '',
 } = Astro.props
 
-// La copia 'strip' (home) es condensada; la 'full' (metodologia) es la version
-// larga, identica en fondo a la que la pagina de metodologia ya firmaba.
+// La copia 'strip' es condensada; la 'full' es la version larga, la que firmaba
+// la antigua pagina de metodologia (hoy fundida en /sobre).
 const isFull = variant === 'full'
 const steps = [
   {
@@ -120,8 +121,8 @@ const steps = [
 
   {
     withLink && (
-      <a class="mdiagram__link" href="/metodologia">
-        Ver el metodo completo
+      <a class="mdiagram__link" href="/sobre#como-trabajamos">
+        Ver cómo trabajamos
         <span class="mdiagram__link-arrow" aria-hidden="true">
           →
         </span>

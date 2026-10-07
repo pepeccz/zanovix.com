@@ -1,6 +1,6 @@
 ---
 /**
- * PageLayout.astro — nav + footer con BrandMark
+ * PageLayout.astro: nav + footer con BrandMark
  *
  * Envuelve Base.astro (HTML shell + motion) añadiendo la estructura
  * semántica de página: skip-link > header > main > footer.
@@ -25,7 +25,7 @@ interface Props {
   title?: string
   description?: string
   /** Identificador de pagina. Propaga data-page al <body> via Base.astro.
-   *  Valores canonicos: 'home' | 'manifiesto' | 'contacto'. Default: ''.
+   *  Valores canonicos: 'home' | 'sobre' | 'contacto'. Default: ''.
    */
   page?: string
   /** Compat: prop historica del dock del Companion (ya retirado). Se acepta
@@ -75,10 +75,10 @@ const { title, description, page = '', jsonLd } = Astro.props
           <ul class="flex list-none gap-6 m-0 p-0 flex-wrap">
             <li>
               <a
-                href="/manifiesto"
+                href="/casos"
                 class="font-[var(--font-brand)] text-[var(--text-eyebrow)] text-[var(--ink-mute-strong)] no-underline uppercase tracking-widest hover:text-[var(--color-ink)] transition-colors duration-200"
               >
-                Manifiesto
+                Casos
               </a>
             </li>
             <li>
@@ -143,9 +143,9 @@ const { title, description, page = '', jsonLd } = Astro.props
     // CTA, prevents navigation, and fires the global event that opens the
     // Assistant panel. WITHOUT JS, the CTA stays as <a href="/contacto"> and
     // navigates normally (graceful degradation).
-    // NOTE: Demo CTAs (GeoSimulator / ReadinessCheck / AutomationSketch) call
+    // NOTE: Demo CTAs (GeoSimulator / AutomationSketch) call
     // e.preventDefault() in their own React onClick handlers, so defaultPrevented
-    // is true when the event reaches this listener — they are skipped and continue
+    // is true when the event reaches this listener, so they are skipped and continue
     // dispatching zx:open-contact with their rich context as before.
     (function setupAssistantTriggers() {
       document.addEventListener('click', function (e) {
