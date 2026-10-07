@@ -1,90 +1,163 @@
 # Feature: web-claridad-ia-malaga
 
+> **Handoff document (2026-10-08).** This file is the single source of truth to continue the work in any agent (Codex included). Read it top to bottom before touching code. Earlier work was done in Claude Code; from here the owner continues with Codex.
+
+## Start here
+
+1. Read, in this order: `CLAUDE.md` (project rules), `docs/estrategia/01-estrategia-mensaje.md` (message strategy v3, source of truth), `PRODUCT.md`, `DESIGN.md`, then this file.
+2. Check the repo state section below. **Two things are uncommitted and are not ours** (see "Unexplained working-tree changes"): decide with the owner before committing them.
+3. Continue with the next task in "Next tasks, in order". Each task closes with at least one work-unit commit on its own branch (see "Delivery").
+
 ## Objective
 
-Rebuild zanovix.com around the positioning "claridad en IA para las empresas de Málaga", with Zanovix (the company) as the protagonist, so that anyone in Málaga who wants clarity about AI knows to contact Zanovix.
-
-## Problem
-
-The site on `master` is built around the retired "Puente" positioning (applied AI with GEO as the spearhead). On 2026-09-06 the strategy was rewritten to "Constructor" (three pillars: AI, automation, software). On 2026-10-07 Pepe moved the direction again: local authority on AI clarity, an umbrella for everything Zanovix launches (including free trainings at the end of 2026), and Zanovix as a long-term "socio digital".
+Rebuild zanovix.com around the positioning **"Claridad en tecnología e inteligencia artificial para las empresas de Málaga"**, with Zanovix (the company, not the founder) as the protagonist, so that anyone in Málaga who wants clarity about technology and AI knows to contact Zanovix. Simple, short pages, strong local SEO, honest.
 
 ## Why
 
-- Revenue today is one-off projects (about 5.600 € incl. VAT collected in 2026), with 0 € recurring. The site must feed a path that ends in monthly retainers.
-- Free trainings are the planned authority play for the end of 2026. The site needs somewhere to capture sign-ups.
-- Law and advisory firms with GDPR and AI Act concerns (Palaso Herrera, a new law-firm lead) are the strongest emerging vertical.
+- Revenue today is one-off projects (about 5.600 € incl. VAT collected in 2026) and 0 € recurring. The site must feed a path that ends in monthly retainers.
+- Free trainings (end of 2026) are the planned authority play.
+- Law and advisory firms with GDPR and AI Act concerns are the strongest emerging vertical.
 
-## Scope
+## Decisions (owner-confirmed, do not reopen)
 
-In scope: strategy and brand docs, information architecture, home, trainings section with sign-up, SmartCatering case page, services organised by the customer path, and store (entry-level paid services).
-Out of scope: Pepe's personal site (pepecabeza.es/.com, later), Revvo, the holding.
+| Date | Decision |
+|---|---|
+| 2026-09-06 | SmartCatering gave permission to be published as a case. |
+| 2026-10-07 | Positioning "Claridad". "Constructor" (we build, not only advise) is the delivery principle, not the headline. |
+| 2026-10-07 | Four-step customer path: **Aprender** (free trainings) → **Entender** (paid diagnosis incl. GDPR/AI Act) → **Construir** (implementation, automation, custom software, web, data migrations) → **Acompañar** (monthly retainer; this is what "socio digital" means, never a headline). |
+| 2026-10-07 | Zanovix the company is the protagonist; the founder will have a separate personal site later. |
+| 2026-10-07 | Home H1: "Claridad en tecnología e inteligencia artificial para las empresas de Málaga." `<title>` stays on the main search intent: "Inteligencia artificial para empresas en Málaga \| Zanovix". |
+| 2026-10-07 | Visual canon is **hybrid**: cards only for choosable items (store services, trainings, cases); flat hairline layout for narrative. Not yet encoded in tokens (T2). |
+| 2026-10-07 | Hero image: AI-generated scene (Codex, option A, Málaga view), declared in the alt text and with a visible "Imagen generada con IA" caption. No people, no fake screens. |
+| 2026-10-07 | **The diagnosis price is never shown** (avoid price anchoring). It is sold through conversation, not the store. Rule: anything without a published price does not go in the store. |
+| 2026-10-07 | Delivery: `feature-branch-chain` (chained branches, merged together at the end). One page at a time. |
+| 2026-10-07 | Audit map approved: services hub + 3 short service pages; /metodologia merged into /sobre; /manifiesto and /dev/primitives removed; 301s for every removed URL. |
+| 2026-10-07 | Less text, more visual storytelling. Rules: cut text first (one visual + one headline + max two lines per section); own SVG diagrams with real HTML text over generated images; at most one interactive element per page; storyscroll only as "sticky visual + native scroll" (DESIGN.md forbids scroll hijacking and 200vh pins; an explicit exception must be written in DESIGN.md before building). |
+| 2026-10-08 | **Remove the site-wide assistant entirely** (instead of adding a consent checkbox to its forms) and rewrite the legal text to describe only the real data flows. |
 
-## Decisions (user-confirmed)
+## Project rules (summary of CLAUDE.md, always apply)
 
-- 2026-10-07: Positioning "claridad en IA, en Málaga". The four-step path is learn (free trainings) → understand (paid diagnosis, including GDPR/AI Act) → build (implementation, automation, software, migrations) → accompany (monthly retainer = "socio digital").
-- 2026-10-07: Zanovix as a company is the protagonist. Pepe gets his own personal site later.
-- 2026-09-06: SmartCatering permission to publish as a case: granted.
+- UI copy and docs: peninsular Spanish, "tú", no voseo, **no em dashes (—) and no double hyphens as dashes**.
+- Forbidden in copy: "experto(s)", "líder", "referente", "los mejores", "agencia", "consultora", "transformación digital", "disruptivo", "10x", "IA aplicada" as descriptor, "Puente", "punta de lanza", the retired formula "No vendemos X. Devolvemos Y.".
+- No invented numbers, client counts, ratings, testimonials, stock people, or screens with fake data. No prices for the diagnosis or the retainer.
+- WCAG 2.2 AA. Teal `#3BAA8C` is never body text.
+- Code identifiers in English; new component comments in Spanish without accents (match existing ones). `DESIGN.md` is written without accents.
+- Commits: Conventional Commits in Spanish matching history (e.g. `feat(home): ...`). **No Co-Authored-By or AI attribution lines.** Never stage `.atl/skill-registry.md`.
+- Do not push, open PRs or merge without the owner's explicit approval.
 
-## Constraints
+## Repo state (2026-10-08)
 
-- Project copy rules (CLAUDE.md): peninsular Spanish, "tú", no voseo, no em dashes, anti-hype vocabulary, no unattributable numbers, no fabricated social proof.
-- Do not claim "experto" or "líder": authority is shown through trainings, the case and content.
-- Visual canon is hybrid (decided 2026-10-07): cards only for choosable items, flat hairline layout for narrative. Encode it in DESIGN.md before changing `global.css`.
+Current branch: `rework/s7-sin-asistente` (no commits of its own yet beyond the doc commits). Base of everything: `master` at `a829c26`.
 
-## Tasks
+Branch chain (each based on the previous one, nothing pushed, no PRs):
 
-- [x] T1. Update strategy and brand docs to the "Claridad" positioning: `docs/estrategia/01-estrategia-mensaje.md`, `PRODUCT.md`, the narrative layer of `DESIGN.md`, and `CLAUDE.md`. Route: delegated writer (4 non-trivial files).
-- [ ] T2. Visual canon DECIDED 2026-10-07: hybrid (cards only for choosable items: store services, trainings, cases; flat hairline layout for narrative). Pending: update `DESIGN.md` tokens/components and `global.css` (radius scale, shadow rule, card/grid primitives).
-- [x] T3. Home page v1: content + local SEO (title, meta, single H1, LocalBusiness/ProfessionalService + FAQPage schema), on the current flat canon. Slice S1. Route: delegated writer (page + section components + schema helper).
-- [x] T10. /diagnostico page (step Entender), no price. Slice S2 on `rework/s2-diagnostico` (based on `rework/s1-home`), commit a4baf55. Route: delegated writer (page + 8 components + schema helpers).
-- [ ] T11. ReadinessCheck island: update `src/lib/readiness/readiness.ts` (links to the redirected `/servicios/auditoria-ai-readiness`, old "AI Readiness" naming, wrong "lo hace una IA" claim) before reusing it as a free self-check. Removed from /diagnostico in S2.
-- [x] T9. Slice S3 `rework/s3-asistente`: update the assistant system prompt in src/lib/assistant/assistant.ts to the Claridad positioning (it describes Zanovix to visitors; still says Puente, "IA aplicada a la pyme", "artesano experto").
-- [x] T12. Slice S4 `rework/s4-limpieza`: remove /manifiesto and /dev/primitives; merge /metodologia into a rewritten /sobre; remove dead code (ReadinessCheck, readiness lib if unused, DimensionGrid, FlowSteps); nav Diagnóstico · Servicios · Sobre · Contacto; footer Casos · Privacidad · Aviso legal; 301 redirects for removed URLs.
-- [x] T13. Slice S5 `rework/s5-casos`: shrink /casos to a short honest page (no real case yet), ready for SmartCatering (T5).
-- [x] T6b. Slice S6 `rework/s6-servicios`: /servicios hub + three short service pages (web; automation and AI; custom software) on one template, no demos; fold consultoria-tic and visibilidad-en-ia in with 301s; remove GeoSimulator, /api/geo-snapshot and single-use diagrams if orphaned; trim /privacidad to the data flows that remain.
-- [ ] T14. Slice S7 `rework/s7-sin-asistente`: remove the site-wide assistant entirely (user decision 2026-10-08) and rewrite /privacidad and /aviso-legal to describe only the real data flows (contact form with consent checkbox → /api/lead → email via Gmail SMTP). Route: delegated to Codex CLI (user request); parent reviews and commits.
-- [ ] T4. Trainings section: content collection, listing page and sign-up through the existing `/api/lead`.
-- [ ] T5. SmartCatering case page: dated AI captures (2026-07-16) plus Google Search Console data. Blocked on the GSC export from Pepe.
-- [ ] T6. Services reorganised by the four-step path.
-- [ ] T7. Store: decide whether to rescue `archive/tienda-n8n` or rebuild; entry-level paid services with visible prices.
-- [ ] T8. Home rebuild on the new canon.
+```
+master (a829c26)
+└─ rework/estrategia-posicionamiento   tracker: strategy docs v3 (af0f478) + this file
+   └─ rework/s1-home                   home v1 (e3067a5, 4b01f3d, 3075e32, b5c981e)
+      └─ rework/s2-diagnostico         /diagnostico (a4baf55)
+         └─ rework/s3-asistente        assistant prompt (8e3bfa0), now obsolete by T14
+            └─ rework/s4-limpieza      removals/nav/301s (c1edc25), /sobre (10bd3cd)
+               └─ rework/s5-casos      /casos shrunk (cf8461c)
+                  └─ rework/s6-servicios  services (0e09407, 51550a8, eac815a)
+                     └─ rework/s7-sin-asistente  ← current, T14 pending
+```
 
-## Acceptance criteria
+Other local branch: `archive/tienda-n8n` (old store work, 33 commits, parked; tracks `origin/tienda-n8n-f4-condiciones-runbook`).
 
-- Every page answers one step of the four-step path or supports it.
-- No fabricated social proof and no unattributable numbers anywhere.
-- WCAG 2.2 AA, `astro check` and `astro build` green.
+Site map now:
 
-## Checks
+| Route | Step | Notes |
+|---|---|---|
+| `/` | door | `src/pages/index.astro` + `src/components/astro/home/*` |
+| `/diagnostico` | Entender | `src/components/astro/diagnostico/*`, no price |
+| `/servicios` | Construir | hub, `src/components/astro/servicios/*` |
+| `/servicios/diseno-desarrollo-web` | Construir | shared template `ServicePage.astro`, data in `servicios/data/*.ts` |
+| `/servicios/automatizacion-e-ia` | Construir | new slug |
+| `/servicios/software-a-medida` | Construir | includes data migrations |
+| `/sobre` | support | includes "Cómo trabajamos un proyecto" (`#como-trabajamos`) |
+| `/casos` | proof | 50 lines, honest empty state, ready for the first case |
+| `/contacto` | support | `LeadForm.tsx` (consent checkbox) → `/api/lead` → email via Gmail SMTP |
+| `/privacidad`, `/aviso-legal` | legal | `/privacidad` still describes the assistant: fixed by T14 |
+| `/404` | | |
 
-- Docs (T1): structural readback; 0 em dashes in edited files; vetoed vocabulary only inside rule quotations.
-- Code tasks: `npm run build` (no test runner or typecheck script exists on master; test-first exception: content pages have no runnable deterministic RED), plus a visual check at 390 px and 1280 px.
+301 redirects (in `astro.config.mjs`): `/metodologia` and `/manifiesto` → `/sobre`; `/servicios/visibilidad-en-ia` and `/servicios/diseno-desarrollo-web-geo` → `/servicios/diseno-desarrollo-web`; `/servicios/consultoria-tic` and `/servicios/auditoria-ai-readiness` → `/diagnostico`.
 
-## Delivery
+Nav: Diagnóstico · Servicios · Sobre · Contacto. Footer: Casos · Privacidad · Aviso legal · GitHub.
 
-Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is well above 400 authored lines; strategy `ask-on-risk`. Chain strategy (user, 2026-10-07): `feature-branch-chain`. Tracker branch: `rework/estrategia-posicionamiento` (draft/no-merge tracker PR into `master`, opened only with user approval). Slices, one page at a time, each child branch based on its parent:
-- S1 `rework/s1-home` → tracker: home page v1 (content + local SEO) on the current flat canon. Covers T3 and the first pass of T8.
-- Later slices: one page each (trainings, diagnosis, services, case, store), plus T2 when the first card is needed.
+### Unexplained working-tree changes (not made by this feature)
 
-## Progress
+Found uncommitted on 2026-10-08 around 00:21. Neither Claude nor the Codex run for T14 made them. **Do not commit them as part of a feature task; ask the owner first.**
 
-- 2026-10-07: Feature document created.
-- 2026-10-07: T1 done (delegated writer; trigger: 4 non-trivial files). Checks: 0 em dashes in the 4 files; "experto/líder/referente/socio digital" only inside rules or the step-4 definition; DESIGN.md diff limited to description, status note and Do/Don't. Commit: af0f478.
-- 2026-10-07: User decision: hybrid visual canon (T2).
-- 2026-10-07: User decision: chain strategy feature-branch-chain; start with one page and scale content.
-- 2026-10-07: T3 / S1 done on `rework/s1-home`, commit e3067a5 (delegated writer; trigger: page + 8 components + schema). 1,636 authored lines (+855/−781), mostly removal of the old home; one cohesive page, no further split. Checks: `npm run build` ok (parent re-ran it: Complete); 0 em dashes; no vetoed vocabulary; title 57 chars, meta 157 chars, 1 H1, JSON-LD Organization/WebSite/ProfessionalService/FAQPage (7 Q); no horizontal scroll at 390/1280 px. RDD off (global), assess: medium, slice_budget_reached, no native review.
-- 2026-10-07: User changed the H1 to "Claridad en tecnología e inteligencia artificial para las empresas de Málaga."; <title> kept on the AI + Málaga search intent. Build ok.
-- 2026-10-07: User decision: the diagnosis price is NOT shown anywhere (avoid price anchoring). The diagnosis is sold through conversation, not the store.
-- 2026-10-07: S2 done, commit a4baf55 (+730/−435). Checks: build ok (parent re-ran: Complete); 0 em dashes; no price in copy or JSON-LD (Service, FAQPage, BreadcrumbList, no offers/price); title 51, meta 150, 1 H1; screenshots 390/1280 reviewed by parent. RDD off. Possibly orphaned components after S1/S2: BrandPetals, DimensionGrid, FlowSteps (unchecked).
-- 2026-10-07: User approved the audit map (3 short service pages, merges, removals with 301s). Impeccable plugin 4.4.0 installed for this project (local scope, .claude/settings.local.json, gitignored). Cleanup runs as sequential delegated slices S3 to S6.
-- 2026-10-07: S3 done, commit 8e3bfa0 (+24/−22, assistant.ts only). Build ok (parent re-ran). Assistant depends on src/lib/readiness, src/lib/companion/geo (+ /api/geo-snapshot) and src/lib/automation (+ /api/automation-sketch): these MUST stay in S4/S6. Untested against the live model.
-- 2026-10-07: S4 done, commits c1edc25 (removals, nav, footer, redirects, dead code, +36/−1727) and 10bd3cd (/sobre rewrite, +336/−258). Build ok (parent re-ran). /metodologia and /manifiesto 301 → /sobre; /dev/primitives 404. Leftover comments mentioning /metodologia in casos/index.astro and ReadinessCheck in diagnostico/index.astro.
-- 2026-10-08: S5 done, commit cf8461c (+256/−526; casos index 546 → 50 lines). Build ok (parent re-ran). No noindex (PageLayout has no robots prop). MethodDiagram now unused (only barrel export): remove in S6. Published-cases list not yet rendered with real data (check in T5).
-- 2026-10-08: S6 done, commits 0e09407 (template + 3 pages), 51550a8 (hub), eac815a (removals + 301s, −2398). Build ok (parent re-ran). Cleanup S3–S6 complete. Total vs master (src + astro.config): 63 files, +3139/−6827.
-- Open (S6): /privacidad says live tests ask consent "con una casilla clara", but the assistant inline GEO and automation forms have no checkbox (needs user decision: add checkbox vs reword legal text). AutomationSketch.tsx now orphaned; PageLayout.astro:146 stale GeoSimulator comment.
-- 2026-10-08: User decision: remove the assistant entirely ("fuera el asistente") instead of adding a consent checkbox; rewrite the legal text; executor Codex.
-- Open from S1: (a) RESOLVED: hero image added (AI-generated by Codex, option A, declared in alt + visible caption); (b) RESOLVED: ORGANIZATION description and Base.astro default title updated; (b2) assistant system prompt (src/lib/assistant/assistant.ts:114) still describes the old positioning, needs its own task; per-page "IA aplicada" signatures are updated when each page is reworked; (c) ProfessionalService address is Mijas 29650 (only address in code), Málaga only in areaServed; (d) old diagnosis CTAs opened the assistant, new ones are plain links.
+- `package.json`: `@astrojs/node` `^10.1.2` → `^11.1.7` (major upgrade), plus the matching `package-lock.json` changes (+235/−170).
+- `.gitignore`: adds `.atl/` under a "Local Pi runtime state" comment.
+- `.atl/skill-registry.md`: auto-generated, always modified; never stage it.
 
-## Next step
+## How to verify (no test runner exists in this repo)
 
-Decide the /privacidad consent mismatch. Then the home visual pilot (storyscroll, needs a DESIGN.md motion exception first) on a branch based on `rework/s6-servicios`.
+- `npm run build` must end with `[build] Complete!`.
+- Copy checks: `rg -c '—' <changed files>` (expect nothing), and a grep for the forbidden words above.
+- Serve the build: `npx astro preview --port <port> &`, keep the PID, check with `curl`, then kill **that PID only** (never `pkill` by pattern: it can kill your own shell).
+- Visual check: `chromium --headless=new --force-prefers-reduced-motion --hide-scrollbars --window-size=1280,4000 --screenshot=<file>.png http://localhost:<port>/<route>` and the same at width 390. `--force-prefers-reduced-motion` is needed because `[data-reveal]` content stays hidden in headless screenshots otherwise.
+- SEO per page: one `<h1>`, `<title>` ≤ 60 chars, meta description 140–160 chars, JSON-LD built with helpers in `src/lib/seo/schema.ts` (`service()`, `faqPage()`, `breadcrumbList()`, `LOCAL_AREA_SERVED`, `PROFESSIONAL_SERVICE`), never `price`/`offers`.
+- Test-first exception: content pages have no deterministic failing test to write first; say so in the commit/report.
+- A dev server may already be running on `http://127.0.0.1:4321` from this working tree; do not kill it unless you started it.
+
+## Next tasks, in order
+
+### T14. Remove the assistant and rewrite the legal pages (branch `rework/s7-sin-asistente`)
+
+Status: **blocked once, now unblocked.** The first Codex run stopped correctly because `src/components/react/LeadForm.tsx` imports `readContext` and `CompanionContext` from `src/lib/companion/context` (lines ~28–29, used at ~60 and ~80 to prefill the message from the assistant's saved context). Fix: remove that import and the prefill logic from `LeadForm.tsx` (the assistant no longer exists, so there is no context to read). Everything else in the form stays, including the consent checkbox.
+
+Scope:
+1. Delete, after proving with `rg` that only the files being deleted (plus `LeadForm.tsx`, fixed above) import them: `src/components/react/Assistant.tsx`, `src/components/react/AutomationSketch.tsx`, `src/lib/assistant/**`, `src/lib/companion/**`, `src/lib/automation/**`, `src/lib/readiness/**`, `src/pages/api/assistant.ts`, `src/pages/api/geo-snapshot.ts`, `src/pages/api/automation-sketch.ts`.
+2. `ContactDialog.tsx`: delete it if it only serves the `data-open-contact` / assistant mechanism; keep and report if it is an independent lead dialog. Goal: one lead path, `/contacto`.
+3. Every CTA with `data-open-contact` / `data-contact-origin` becomes a plain link (keep its `href`): see `src/components/astro/diagnostico/DiagHero.astro`, `DiagFinalCta.astro`, `src/components/astro/servicios/ServicePage.astro`, `src/pages/404.astro`, `src/pages/casos/[...slug].astro`. Remove `<Assistant>`, `<ContactDialog>` (if deleted) and the delegated trigger script (`setupAssistantTriggers`) from `src/layouts/PageLayout.astro`, plus stale comments (one at line ~146 mentions GeoSimulator).
+4. `src/styles/global.css`: remove only selectors proven to be used solely by deleted files (assistant launcher/panel, in-chat widgets, `.asketch*`, contact dialog if deleted). Never touch `@theme` tokens.
+5. Remove env vars used only by deleted code from `.env.example` and `src/lib/runtime-env.ts` (OpenRouter keys, model ids). Keep SMTP vars.
+6. `/privacidad`: describe only the remaining processing: contact form fields, consent checkbox, purpose (answering the request), legal basis (consent; pre-contractual measures when applicable), delivery by email through Google Workspace / Gmail SMTP, retention, rights (access, rectification, erasure, objection, restriction, portability, complaint to the AEPD), cookies or local storage only if the code still uses them (`rg -n "localStorage|sessionStorage|document.cookie|analytics|gtag|plausible|umami" src`), hosting provider only if stated somewhere in the repo. Remove every mention of the assistant, OpenRouter, AI providers, GEO radiography, automation sketch, chat history in sessionStorage and live tests. Keep the controller identity data exactly as it is. Do not invent facts; list unknowns for the owner. Update the "Última actualización" date if the page has one.
+7. `/aviso-legal`: only remove mentions of removed features or retired wording.
+8. Docs: `PRODUCT.md` (principle 1 "El medio es el mensaje" and any mention of the live assistant), `docs/estrategia/01-estrategia-mensaje.md` (remove the assistant from the proof list and the page-mapping table; add a 2026-10-08 changelog line), `DESIGN.md` (remove the Assistant component section and its Do/Don't lines; tokens untouched).
+9. Leftover grep: `rg -n -i "assistant|asistente|openrouter|geo-snapshot|automation-sketch|readiness|companion|data-open-contact|ContactDialog" src PRODUCT.md DESIGN.md docs/estrategia` must only return intentional mentions.
+10. Verify: build; `curl` on `/api/assistant`, `/api/geo-snapshot`, `/api/automation-sketch` returns 404 in preview; `/contacto` form still renders; screenshots of `/privacidad` and `/contacto`.
+11. Commits (suggested): `refactor(web): retira el asistente y sus APIs`, `docs(legal): reescribe privacidad y aviso legal sin el asistente`, `docs(estrategia): retira el asistente de la estrategia y del sistema de diseno`.
+12. Tell the owner to have the new legal text reviewed by their adviser.
+
+### T15. Home visual pilot (storyscroll), branch based on the T14 branch
+
+1. Write the motion exception in `DESIGN.md` §6: allowed "sticky visual next to steps that change while the scroll stays native"; still forbidden: scroll hijacking, 200vh pins, word-by-word reveals. Reduced motion shows the final state.
+2. Cut home text first: each section one headline + max two lines per item.
+3. Home changes:
+   - "¿Te suena?": four short phrases with icons, no paragraph under each.
+   - "Cuatro pasos": sticky SVG diagram of the path that highlights the active step as the user scrolls (IntersectionObserver, native scroll); text stays in HTML.
+   - "Datos sensibles": one interactive element "¿Puedo meter esto en una IA?": choose a data type (facturas, datos de clientes, contratos, nóminas...) and get a traffic-light answer with a short explanation and a "not legal advice" note; link to `/diagnostico`. Content must be generic and careful.
+   - "Por qué Zanovix": three icons with one line each.
+   - FAQ stays as text (SEO).
+4. Max one interactive element per page. Check performance (no heavy libraries; GSAP is available in `src/lib/motion/` but prefer CSS + IntersectionObserver).
+5. If the pilot is approved by the owner, apply the same pattern to the other pages.
+
+### Then (unordered backlog)
+
+- **T2** Encode the hybrid canon: radius scale tokens, a shadow rule limited to cards, Card and Grid primitives in `DESIGN.md` and `global.css`. Needed before the first card (trainings, store or cases list).
+- **T4** `/formaciones` (Aprender): content collection, listing, sign-up through `/api/lead`. Blocked on owner input: topics, approximate dates, format (in person in Málaga, online, both). Add it to the nav when it exists.
+- **T5** SmartCatering case as the first entry in `src/content/casos/` (rendered by `src/pages/casos/[...slug].astro`). Evidence: dated AI-answer captures from 2026-07-16 (ChatGPT recommends Smart Catering for corporate events in Málaga; Perplexity reads the brand correctly). The original screenshot files may be gone; recapture if needed. **Blocked on the Google Search Console export** from the owner (Performance, 16 months, queries and pages, plus the site launch date for before/after). Never use the "+31,8% impresiones" or "80.000€/año" figures (not attributable to Zanovix).
+- **T7** Store: decide whether to rescue `archive/tienda-n8n` (Stripe checkout, catalog, N8N audit) or rebuild. Only services with a visible price go in the store.
+- **T16** `/acompanamiento` page (Acompañar). Blocked on owner input: retainer scope (price is not shown).
+- **T17** Optional: `robots` prop in `PageLayout`/`Base` to allow `noindex` on `/casos` while it has no published case.
+- **T18** Local SEO follow-ups: the only address in the code is Mijas 29650 (Málaga province); keep it consistent with the Google Business Profile. Consider an `llms.txt` and Open Graph cards (both exist in `archive/tienda-n8n` history and can be cherry-picked).
+
+## Open owner inputs
+
+- Google Search Console export for SmartCatering (blocks T5).
+- Trainings: topics, dates, format (blocks T4).
+- Retainer scope (blocks T16).
+- Approval of the unexplained `@astrojs/node` major upgrade and `.gitignore` change.
+- Legal review of the rewritten `/privacidad` after T14.
+- When to open the tracker PR (`rework/estrategia-posicionamiento` → `master`, draft) and the chained child PRs.
+
+## Progress log (condensed)
+
+- 2026-09-06: branch cleanup; strategy rewritten to "Constructor" (0f59cfa), later superseded.
+- 2026-10-07: T1 strategy v3 "Claridad" (af0f478). Home v1 with local SEO (e3067a5), H1 with "tecnología" (4b01f3d), hero image (3075e32), site-wide schema/title (b5c981e). `/diagnostico` without price (a4baf55). Assistant prompt aligned (8e3bfa0). Cleanup: removals, nav, 301s, dead code (c1edc25); `/sobre` with the method merged (10bd3cd). Impeccable plugin 4.4.0 installed for this project (local scope, `.claude/settings.local.json`, gitignored; its commands appear after `/reload-plugins` in Claude Code).
+- 2026-10-08: `/casos` shrunk 546 → 50 lines (cf8461c). Services hub + 3 pages on one template, removals + 301s (0e09407, 51550a8, eac815a). Total vs master (src + astro.config): 63 files, +3139/−6827. Decision to remove the assistant; first Codex run for T14 stopped on the `LeadForm.tsx` dependency without changing anything.
+- Every slice: `npm run build` green, re-run by the reviewer; screenshots at 390 and 1280 px reviewed. Receipt-driven review is off globally, so no native review ran.
