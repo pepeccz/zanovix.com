@@ -35,7 +35,7 @@ Out of scope: Pepe's personal site (pepecabeza.es/.com, later), Revvo, the holdi
 
 - [x] T1. Update strategy and brand docs to the "Claridad" positioning: `docs/estrategia/01-estrategia-mensaje.md`, `PRODUCT.md`, the narrative layer of `DESIGN.md`, and `CLAUDE.md`. Route: delegated writer (4 non-trivial files).
 - [ ] T2. Visual canon DECIDED 2026-10-07: hybrid (cards only for choosable items: store services, trainings, cases; flat hairline layout for narrative). Pending: update `DESIGN.md` tokens/components and `global.css` (radius scale, shadow rule, card/grid primitives).
-- [ ] T3. Home page v1: content + local SEO (title, meta, single H1, LocalBusiness/ProfessionalService + FAQPage schema), on the current flat canon. Slice S1. Route: delegated writer (page + section components + schema helper).
+- [x] T3. Home page v1: content + local SEO (title, meta, single H1, LocalBusiness/ProfessionalService + FAQPage schema), on the current flat canon. Slice S1. Route: delegated writer (page + section components + schema helper).
 - [ ] T4. Trainings section: content collection, listing page and sign-up through the existing `/api/lead`.
 - [ ] T5. SmartCatering case page: dated AI captures (2026-07-16) plus Google Search Console data. Blocked on the GSC export from Pepe.
 - [ ] T6. Services reorganised by the four-step path.
@@ -64,7 +64,10 @@ Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is
 - 2026-10-07: Feature document created.
 - 2026-10-07: T1 done (delegated writer; trigger: 4 non-trivial files). Checks: 0 em dashes in the 4 files; "experto/líder/referente/socio digital" only inside rules or the step-4 definition; DESIGN.md diff limited to description, status note and Do/Don't. Commit: af0f478.
 - 2026-10-07: User decision: hybrid visual canon (T2).
+- 2026-10-07: User decision: chain strategy feature-branch-chain; start with one page and scale content.
+- 2026-10-07: T3 / S1 done on `rework/s1-home`, commit e3067a5 (delegated writer; trigger: page + 8 components + schema). 1,636 authored lines (+855/−781), mostly removal of the old home; one cohesive page, no further split. Checks: `npm run build` ok (parent re-ran it: Complete); 0 em dashes; no vetoed vocabulary; title 57 chars, meta 157 chars, 1 H1, JSON-LD Organization/WebSite/ProfessionalService/FAQPage (7 Q); no horizontal scroll at 390/1280 px. RDD off (global), assess: medium, slice_budget_reached, no native review.
+- Open from S1: (a) hero is text-only, needs a real visual; (b) site-wide ORGANIZATION description in schema.ts still says "IA aplicada a la pyme"; (c) ProfessionalService address is Mijas 29650 (only address in code), Málaga only in areaServed; (d) old diagnosis CTAs opened the assistant, new ones are plain links.
 
 ## Next step
 
-T3 / slice S1 on branch `rework/s1-home`. T2 is deferred until a page needs its first card.
+Pepe reviews the home v1. Then fix the S1 open items or start S2 (next page) on a branch based on `rework/s1-home`.
