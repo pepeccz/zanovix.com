@@ -35,7 +35,7 @@ Out of scope: Pepe's personal site (pepecabeza.es/.com, later), Revvo, the holdi
 
 - [x] T1. Update strategy and brand docs to the "Claridad" positioning: `docs/estrategia/01-estrategia-mensaje.md`, `PRODUCT.md`, the narrative layer of `DESIGN.md`, and `CLAUDE.md`. Route: delegated writer (4 non-trivial files).
 - [ ] T2. Visual canon DECIDED 2026-10-07: hybrid (cards only for choosable items: store services, trainings, cases; flat hairline layout for narrative). Pending: update `DESIGN.md` tokens/components and `global.css` (radius scale, shadow rule, card/grid primitives).
-- [ ] T3. Information architecture and home copy draft (sitemap, nav, section-by-section copy).
+- [ ] T3. Home page v1: content + local SEO (title, meta, single H1, LocalBusiness/ProfessionalService + FAQPage schema), on the current flat canon. Slice S1. Route: delegated writer (page + section components + schema helper).
 - [ ] T4. Trainings section: content collection, listing page and sign-up through the existing `/api/lead`.
 - [ ] T5. SmartCatering case page: dated AI captures (2026-07-16) plus Google Search Console data. Blocked on the GSC export from Pepe.
 - [ ] T6. Services reorganised by the four-step path.
@@ -51,11 +51,13 @@ Out of scope: Pepe's personal site (pepecabeza.es/.com, later), Revvo, the holdi
 ## Checks
 
 - Docs (T1): structural readback; 0 em dashes in edited files; vetoed vocabulary only inside rule quotations.
-- Code tasks: `pnpm astro check`, `pnpm build`, visual check at 390 px and 1280 px.
+- Code tasks: `npm run build` (no test runner or typecheck script exists on master; test-first exception: content pages have no runnable deterministic RED), plus a visual check at 390 px and 1280 px.
 
 ## Delivery
 
-Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is well above 400 authored lines; strategy `ask-on-risk` (ask for the chain strategy before the code tasks start).
+Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is well above 400 authored lines; strategy `ask-on-risk`. Chain strategy (user, 2026-10-07): `feature-branch-chain`. Tracker branch: `rework/estrategia-posicionamiento` (draft/no-merge tracker PR into `master`, opened only with user approval). Slices, one page at a time, each child branch based on its parent:
+- S1 `rework/s1-home` → tracker: home page v1 (content + local SEO) on the current flat canon. Covers T3 and the first pass of T8.
+- Later slices: one page each (trainings, diagnosis, services, case, store), plus T2 when the first card is needed.
 
 ## Progress
 
@@ -65,4 +67,4 @@ Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is
 
 ## Next step
 
-T2: encode the hybrid canon in DESIGN.md (radius scale, shadow rule limited to cards, Card/Grid primitives) and global.css, then T3 (IA and home copy).
+T3 / slice S1 on branch `rework/s1-home`. T2 is deferred until a page needs its first card.
