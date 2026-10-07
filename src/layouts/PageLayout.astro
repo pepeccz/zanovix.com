@@ -18,8 +18,6 @@
 
 import Base from './Base.astro'
 import SiteNav from '../components/astro/ui/SiteNav.astro'
-import ContactDialog from '../components/react/ContactDialog.tsx'
-import Assistant from '../components/react/Assistant.tsx'
 
 interface Props {
   title?: string
@@ -28,9 +26,6 @@ interface Props {
    *  Valores canonicos: 'home' | 'sobre' | 'contacto'. Default: ''.
    */
   page?: string
-  /** Compat: prop historica del dock del Companion (ya retirado). Se acepta
-   *  para no romper paginas que aun la pasan; no tiene efecto. */
-  showCompanion?: boolean
   /** Per-page JSON-LD schema object(s). Forwarded to Base.astro's head slot. */
   jsonLd?: object | object[]
 }
@@ -119,56 +114,6 @@ const { title, description, page = '', jsonLd } = Astro.props
     </div>
   </footer>
 
-  {/*
-    Asistente global discreto. Montado UNA vez aqui para estar disponible en
-    todas las paginas. client:idle: no es critico para el primer paint y solo
-    reacciona a una accion explicita del visitante (NUNCA se abre solo). El
-    lanzador es position:fixed y discreto; al abrir muestra un panel calmado.
-    Reemplaza al dock y al hero del antiguo Companion.
-  */}
-  <Assistant client:idle />
-
-  {/*
-    Dialogo de captacion en contexto. Montado UNA vez aqui para estar
-    disponible en todas las paginas. client:idle: no es critico para el
-    primer paint y solo reacciona a una accion explicita del visitante.
-    Escucha el CustomEvent global `zx:open-contact` (ver script delegado),
-    que dispara tanto un CTA [data-open-contact] como el handoff del asistente.
-  */}
-  <ContactDialog client:idle />
-
-  <script is:inline>
-    // Generic site CTAs: progressive enhancement.
-    // Delegated click listener on [data-open-contact]. With JS, intercepts the
-    // CTA, prevents navigation, and fires the global event that opens the
-    // Assistant panel. WITHOUT JS, the CTA stays as <a href="/contacto"> and
-    // navigates normally (graceful degradation).
-    // NOTE: Demo CTAs (GeoSimulator / AutomationSketch) call
-    // e.preventDefault() in their own React onClick handlers, so defaultPrevented
-    // is true when the event reaches this listener, so they are skipped and continue
-    // dispatching zx:open-contact with their rich context as before.
-    (function setupAssistantTriggers() {
-      document.addEventListener('click', function (e) {
-        var target = e.target;
-        if (!target || typeof target.closest !== 'function') return;
-        var trigger = target.closest('[data-open-contact]');
-        if (!trigger) return;
-        // Skip modifier clicks (new tab) and already-handled events (demo CTAs).
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-          return;
-        }
-        e.preventDefault();
-        var d = trigger.dataset || {};
-        window.dispatchEvent(
-          new CustomEvent('zx:open-assistant', {
-            detail: {
-              origin: d.contactOrigin || trigger.getAttribute('href') || undefined,
-            },
-          })
-        );
-      });
-    })();
-  </script>
 
   <style>
     /* ── Clearance bajo la isla flotante (nav fixed) ─────────────────────

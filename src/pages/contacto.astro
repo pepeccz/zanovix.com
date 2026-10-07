@@ -2,9 +2,7 @@
 /**
  * contacto.astro — pagina de contacto de Zanovix
  *
- * El formulario es ahora la via principal: capta el lead junto con el
- * contexto que el compañero ya infirio (sector/dolor/urgencia desde
- * sessionStorage, prellenado en cliente). Manda el lead por email
+ * El formulario es la via principal para captar el lead y enviarlo por email
  * transaccional via /api/lead.
  *
  * El mailto se conserva SOLO como linea secundaria de fallback honesto
@@ -14,7 +12,7 @@
  *   - Eyebrow // conversacion
  *   - H1: Hablemos.
  *   - Sub pausado
- *   - LeadForm (isla React, client:load): formulario real con prefill
+ *   - LeadForm (isla React, client:load): formulario real
  *   - Mini-info: Malaga · ES
  */
 import PageLayout from '../layouts/PageLayout.astro'
@@ -23,9 +21,8 @@ import LeadForm from '../components/react/LeadForm.tsx'
 
 <PageLayout
   title="Contacto · Zanovix"
-  description="Cuentanos tu caso en un minuto. Si ya has hablado con el asistente, llegas con el contexto a mano. Respondemos en menos de 24h habiles."
+  description="Cuéntanos tu caso en un minuto. Respondemos en menos de 24 horas hábiles."
   page="contacto"
-  showCompanion={false}
 >
   <section
     id="contacto-form"
@@ -37,9 +34,7 @@ import LeadForm from '../components/react/LeadForm.tsx'
         <p class="ctc__eyebrow">Conversación</p>
         <h1 id="contacto-title" class="display ctc__title">Hablemos.</h1>
         <p class="ctc__lede">
-          Cuéntanos tu caso en un minuto. Si ya has hablado con el asistente, llegas
-          con el contexto a mano y lo puedes corregir. Respondemos en menos de 24h
-          hábiles.
+          Cuéntanos tu caso en un minuto. Respondemos en menos de 24 horas hábiles.
         </p>
       </aside>
 
@@ -56,16 +51,6 @@ import LeadForm from '../components/react/LeadForm.tsx'
     max-width: var(--container-wide);
     margin: 0 auto;
     padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
-  }
-  /* El lanzador del asistente flota fijo abajo-derecha. En movil el formulario
-   * es de una columna y su submit cae justo en esa esquina: reservamos una zona
-   * inferior segura para que el boton "Enviar mensaje" se pueda desplazar SIEMPRE
-   * por encima del lanzador y quede plenamente pulsable en el punto de conversion.
-   * Alto del lanzador (~2.4rem) + su offset inferior (hasta 1.75rem) + holgura. */
-  @media (max-width: 879px) {
-    .ctc {
-      padding-bottom: calc(var(--spacing-section-y) + 5.5rem);
-    }
   }
   .ctc__inner {
     display: grid;

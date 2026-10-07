@@ -1,7 +1,7 @@
 /**
  * api/lead.ts — endpoint SSR de captacion de leads (POST)
  *
- * Recibe el formulario de /contacto (y el cierre del Companion), valida,
+ * Recibe el formulario de /contacto, valida,
  * filtra bots y envia el lead por email via el modulo aislado de envio.
  *
  * Esta ruta es on-demand (prerender = false). El resto del sitio sigue
@@ -17,13 +17,12 @@
  *
  * Respuesta: JSON honesto { ok, delivered, fallbackEmail, errors? }.
  *   - ok: la peticion era valida y se proceso.
- *   - delivered: el email salio de verdad (false si aun no hay clave Resend).
+ *   - delivered: el email salio de verdad (false si aun no hay SMTP configurado).
  *   - fallbackEmail: email directo a mostrar cuando delivered es false.
  */
 
 import type { APIRoute } from 'astro'
 import { sendLead, FALLBACK_EMAIL } from '../../lib/email/send'
-import type { LeadPayload } from '../../lib/email/send'
 
 export const prerender = false
 
@@ -109,7 +108,6 @@ interface RawLead {
   consent: boolean
   honeypot: string
   origin?: string
-  context?: LeadPayload['context']
 }
 
 async function readBody(request: Request): Promise<RawLead> {
@@ -125,10 +123,6 @@ async function readBody(request: Request): Promise<RawLead> {
       consent: data.consent === true || data.consent === 'on' || data.consent === 'true',
       honeypot: String(data.company_url ?? ''),
       origin: data.origin ? String(data.origin) : undefined,
-      context:
-        data.context && typeof data.context === 'object'
-          ? (data.context as LeadPayload['context'])
-          : undefined,
     }
   }
 
@@ -143,12 +137,6 @@ async function readBody(request: Request): Promise<RawLead> {
     consent: form.get('consent') === 'on' || form.get('consent') === 'true',
     honeypot: get('company_url'),
     origin: get('origin') || undefined,
-    context: {
-      sector: get('ctx_sector') || undefined,
-      pain: get('ctx_pain') || undefined,
-      urgency: get('ctx_urgency') || undefined,
-      raw: get('ctx_raw') || undefined,
-    },
   }
 }
 
@@ -208,7 +196,6 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     phone: raw.phone.trim(),
     message: raw.message.trim(),
     origin: raw.origin,
-    context: raw.context,
   })
 
   return json({

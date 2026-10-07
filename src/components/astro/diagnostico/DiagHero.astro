@@ -3,8 +3,7 @@
  * DiagHero.astro: cabecera de /diagnostico, paso 2 del camino (Entender).
  *
  * Unico H1 de la pagina. Continua el CTA de la home ("Pide tu diagnostico"):
- * el primario abre el asistente de contacto con [data-open-contact] (mismo
- * mecanismo que la pagina anterior) y sin JS navega a /contacto. El resumen
+ * el primario lleva directamente a /contacto. El resumen
  * de la derecha responde lo que pregunta el comprador economico (formato,
  * plazo, precio) con datos de la ficha del servicio, sin importe.
  */
@@ -45,8 +44,6 @@ const facts = [
       <a
         class="cta-primary"
         href="/contacto"
-        data-open-contact
-        data-contact-origin="reservar-diagnostico"
       >
         Pide tu diagnóstico
       </a>

@@ -64,15 +64,8 @@ export interface LeadPayload {
   phone: string
   /** Empresa o mensaje libre del visitante. */
   message: string
-  /** Canal por el que llego el lead (p.ej. 'asistente-embudo', 'contacto'). */
+  /** Canal por el que llego el lead, si se informa. */
   origin?: string
-  /** Contexto inferido por el Companion (puede venir vacio). */
-  context?: {
-    sector?: string
-    pain?: string
-    urgency?: string
-    raw?: string
-  }
 }
 
 /**
@@ -96,15 +89,13 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
-/** Construye el asunto, incluyendo el sector si el Companion lo infirio. */
-function buildSubject(lead: LeadPayload): string {
-  const sector = lead.context?.sector?.trim()
-  return sector ? `Nuevo lead Zanovix: ${sector}` : 'Nuevo lead Zanovix'
+/** Construye el asunto del mensaje recibido. */
+function buildSubject(): string {
+  return 'Nuevo lead Zanovix'
 }
 
 /** Cuerpo en texto plano, voz anti-hype, sin guiones largos. */
 function buildText(lead: LeadPayload): string {
-  const c = lead.context
   const lines = [
     'Nuevo contacto desde zanovix.com',
     '',
@@ -116,33 +107,13 @@ function buildText(lead: LeadPayload): string {
     'Mensaje:',
     lead.message || '(sin mensaje)',
   ]
-  if (c && (c.sector || c.pain || c.urgency || c.raw)) {
-    lines.push('', 'Contexto del asistente:')
-    if (c.sector) lines.push(`  Sector: ${c.sector}`)
-    if (c.pain) lines.push(`  Lo que mas pesa: ${c.pain}`)
-    if (c.urgency) lines.push(`  Como lo vive: ${c.urgency}`)
-    if (c.raw) lines.push(`  En sus palabras: ${c.raw}`)
-  }
   return lines.join('\n')
 }
 
 /** Cuerpo HTML simple y plano, coherente con la voz de marca. */
 function buildHtml(lead: LeadPayload): string {
-  const c = lead.context
   const row = (label: string, value: string) =>
     `<p style="margin:0 0 0.5rem"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</p>`
-
-  let contextBlock = ''
-  if (c && (c.sector || c.pain || c.urgency || c.raw)) {
-    const parts = [
-      '<h2 style="font-size:1rem;margin:1.5rem 0 0.75rem">Contexto del asistente</h2>',
-    ]
-    if (c.sector) parts.push(row('Sector', c.sector))
-    if (c.pain) parts.push(row('Lo que mas pesa', c.pain))
-    if (c.urgency) parts.push(row('Como lo vive', c.urgency))
-    if (c.raw) parts.push(row('En sus palabras', c.raw))
-    contextBlock = parts.join('')
-  }
 
   return [
     '<div style="font-family:system-ui,sans-serif;color:#1F2A26;line-height:1.6">',
@@ -153,7 +124,6 @@ function buildHtml(lead: LeadPayload): string {
     lead.origin ? row('Procedencia', lead.origin) : '',
     '<h2 style="font-size:1rem;margin:1.5rem 0 0.75rem">Mensaje</h2>',
     `<p style="margin:0;white-space:pre-wrap">${escapeHtml(lead.message || '(sin mensaje)')}</p>`,
-    contextBlock,
     '</div>',
   ].join('')
 }
@@ -196,7 +166,7 @@ export async function sendLead(lead: LeadPayload): Promise<SendResult> {
       from,
       to,
       replyTo: lead.email,
-      subject: buildSubject(lead),
+      subject: buildSubject(),
       text: buildText(lead),
       html: buildHtml(lead),
     })

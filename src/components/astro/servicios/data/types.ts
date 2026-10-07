@@ -56,6 +56,6 @@ export interface ServicePageData {
     title: string
     lede: string
   }
-  /** Origen para el asistente de contacto ([data-contact-origin]). */
+  /** Identificador editorial de la pagina de servicio. */
   contactOrigin: string
 }

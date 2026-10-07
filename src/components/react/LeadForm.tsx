@@ -2,10 +2,8 @@
  * LeadForm.tsx — formulario de captacion de leads (isla React)
  *
  * Jubila el mailto como via principal: el visitante acaba aqui y el lead se
- * envia por email transaccional via /api/lead. El contexto que el Companion
- * ya infirio (sector / dolor / urgencia) se PRECARGA desde sessionStorage y
- * se muestra editable: transparencia, no caja negra. El visitante puede
- * corregirlo o vaciarlo antes de enviar.
+ * envia por email transaccional via /api/lead. El visitante escribe y revisa
+ * sus propios datos antes de enviarlos.
  *
  * Degradacion honesta (sdd/captacion-ia/config: email build-now-connect-later):
  *   - Si el envio aun no esta configurado (sin clave Resend) o falla, el form
@@ -25,8 +23,6 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
-import { readContext } from '../../lib/companion/context'
-import type { CompanionContext } from '../../lib/companion/context'
 
 type Status = 'idle' | 'sending' | 'success' | 'error'
 
@@ -56,9 +52,6 @@ export default function LeadForm() {
   const [consent, setConsent] = useState(false)
   const [honeypot, setHoneypot] = useState('')
 
-  // Contexto del Companion, precargado y editable.
-  const [ctx, setCtx] = useState<CompanionContext | null>(null)
-
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<FieldErrors>({})
   // Mensaje global del estado error (rate limit, fallo de red, fallback).
@@ -75,16 +68,6 @@ export default function LeadForm() {
   const consentRef = useRef<HTMLInputElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
 
-  // Precarga del contexto del Companion al montar.
-  useEffect(() => {
-    const saved = readContext()
-    if (saved) {
-      setCtx(saved)
-      if (saved.raw && !message) setMessage(saved.raw)
-    }
-    // Se ejecuta una sola vez al montar; no dependemos de message a proposito.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   // Foco al primer error tras una validacion fallida.
   function focusFirstError(e: FieldErrors) {
@@ -143,7 +126,6 @@ export default function LeadForm() {
           message: message.trim(),
           consent,
           company_url: honeypot,
-          context: ctx ?? undefined,
         }),
       })
 
@@ -331,59 +313,6 @@ export default function LeadForm() {
         )}
       </div>
 
-      {/* Contexto del Companion: transparente y editable. Solo si existe. */}
-      {ctx && (
-        <fieldset className="leadform__context">
-          <legend className="leadform__context-legend">
-            Lo que entendio el asistente. Corrigelo si hace falta.
-          </legend>
-
-          <div className="leadform__field">
-            <label className="leadform__label" htmlFor="lead-ctx-sector">
-              Tu sector
-            </label>
-            <input
-              id="lead-ctx-sector"
-              name="ctx_sector"
-              className="leadform__input"
-              type="text"
-              value={ctx.sector}
-              onChange={(e) => setCtx((c) => (c ? { ...c, sector: e.target.value } : c))}
-            />
-          </div>
-
-          <div className="leadform__field">
-            <label className="leadform__label" htmlFor="lead-ctx-pain">
-              Lo que mas te pesa
-            </label>
-            <input
-              id="lead-ctx-pain"
-              name="ctx_pain"
-              className="leadform__input"
-              type="text"
-              value={ctx.pain}
-              onChange={(e) => setCtx((c) => (c ? { ...c, pain: e.target.value } : c))}
-            />
-          </div>
-
-          <div className="leadform__field">
-            <label className="leadform__label" htmlFor="lead-ctx-urgency">
-              Como lo vives
-            </label>
-            <input
-              id="lead-ctx-urgency"
-              name="ctx_urgency"
-              className="leadform__input"
-              type="text"
-              value={ctx.urgency}
-              onChange={(e) => setCtx((c) => (c ? { ...c, urgency: e.target.value } : c))}
-            />
-          </div>
-
-          {/* El texto libre original viaja oculto para el correo. */}
-          <input type="hidden" name="ctx_raw" value={ctx.raw ?? ''} />
-        </fieldset>
-      )}
 
       <div className="leadform__consent">
         <input

@@ -10,8 +10,7 @@
  * tarjetas, sin sombras, sin demos ni diagramas.
  *
  * CTA principal: /diagnostico (enlace normal, la pagina del diagnostico lo
- * explica). Secundario: /contacto con [data-open-contact], el mismo mecanismo
- * que /diagnostico (abre el asistente de contacto; sin JS, navega).
+ * explica). Secundario: /contacto como enlace ordinario para contar el caso.
  *
  * SEO: JSON-LD Service (area servida Malaga y Costa del Sol, sin offers ni
  * precio), FAQPage con el mismo texto que el bloque visible y BreadcrumbList.
@@ -89,8 +88,6 @@ const jsonLd = [
       <a
         class="cta-ghost"
         href="/contacto"
-        data-open-contact
-        data-contact-origin={data.contactOrigin}
       >
         Cuéntanos tu caso
         <span aria-hidden="true">→</span>
@@ -180,8 +177,6 @@ const jsonLd = [
         <a
           class="cta-ghost"
           href="/contacto"
-          data-open-contact
-          data-contact-origin={data.contactOrigin}
         >
           Cuéntanos tu caso
           <span aria-hidden="true">→</span>

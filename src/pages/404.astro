@@ -7,8 +7,7 @@
  *
  * Tono: honesto y calmado, coherente con el empty-state de /casos.
  * Salidas útiles: / (inicio) y /diagnostico (puerta del embudo), con el
- * CTA principal apuntando a diagnóstico (data-open-contact para abrir el
- * dialog de captación con JS; href de fallback sin JS).
+ * CTA principal apuntando a diagnóstico.
  *
  * Accesibilidad: texto en color-ink / ink-soft (no teal en cuerpo).
  * Marca: teal solo como acento de subrayado en el enlace de inicio.
@@ -36,8 +35,6 @@ import PageLayout from '../layouts/PageLayout.astro'
       <a
         class="cta-primary"
         href="/diagnostico"
-        data-open-contact
-        data-contact-origin="404"
       >
         Empezar el diagnóstico
       </a>
