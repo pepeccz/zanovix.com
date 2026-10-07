@@ -66,6 +66,7 @@ Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is
 - 2026-10-07: User decision: hybrid visual canon (T2).
 - 2026-10-07: User decision: chain strategy feature-branch-chain; start with one page and scale content.
 - 2026-10-07: T3 / S1 done on `rework/s1-home`, commit e3067a5 (delegated writer; trigger: page + 8 components + schema). 1,636 authored lines (+855/−781), mostly removal of the old home; one cohesive page, no further split. Checks: `npm run build` ok (parent re-ran it: Complete); 0 em dashes; no vetoed vocabulary; title 57 chars, meta 157 chars, 1 H1, JSON-LD Organization/WebSite/ProfessionalService/FAQPage (7 Q); no horizontal scroll at 390/1280 px. RDD off (global), assess: medium, slice_budget_reached, no native review.
+- 2026-10-07: User changed the H1 to "Claridad en tecnología e inteligencia artificial para las empresas de Málaga."; <title> kept on the AI + Málaga search intent. Build ok.
 - Open from S1: (a) hero is text-only, needs a real visual; (b) site-wide ORGANIZATION description in schema.ts still says "IA aplicada a la pyme"; (c) ProfessionalService address is Mijas 29650 (only address in code), Málaga only in areaServed; (d) old diagnosis CTAs opened the assistant, new ones are plain links.
 
 ## Next step

@@ -104,7 +104,7 @@ export const PROFESSIONAL_SERVICE = {
   url: 'https://zanovix.com',
   image: ORGANIZATION.logo,
   description:
-    'Claridad en inteligencia artificial para las empresas de Málaga: formación, diagnóstico de IA (RGPD y AI Act), implantación, automatización, software a medida y acompañamiento mensual.',
+    'Claridad en tecnología e inteligencia artificial para las empresas de Málaga: formación, diagnóstico de IA (RGPD y AI Act), implantación, automatización, software a medida y acompañamiento mensual.',
   email: ORGANIZATION.email,
   telephone: ORGANIZATION.telephone,
   address: ORGANIZATION.address,

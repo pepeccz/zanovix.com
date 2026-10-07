@@ -165,7 +165,8 @@ respiración:
 
 | Uso | Frase |
 |-----|-------|
-| Titular de portada | **"Claridad en inteligencia artificial para las empresas de Málaga."** |
+| Titular de portada (H1) | **"Claridad en tecnología e inteligencia artificial para las empresas de Málaga."** (2026-10-07: "tecnología" cubre lo que no es IA: webs, software, migraciones) |
+| Título SEO (`<title>`) | **"Inteligencia artificial para empresas en Málaga \| Zanovix"**. Se mantiene centrado en la búsqueda principal; no se le añade "tecnología", que es un término demasiado amplio para posicionar. |
 | Subtítulo de portada | Te explicamos qué puede hacer la IA por tu negocio, lo construimos contigo y nos quedamos para que siga funcionando. |
 | Descriptor de una línea | IA, automatización y software a medida en Málaga. |
 | Firma de carácter | Ingeniería pausada con IA. |
