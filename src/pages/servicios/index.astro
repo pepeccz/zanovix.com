@@ -1,337 +1,233 @@
 ---
 /**
- * servicios/index.astro — hub de servicios
+ * servicios/index.astro: indice de servicios, paso 3 del camino del cliente
+ * (Construir), en el posicionamiento "Claridad en IA para las empresas de
+ * Malaga" (docs/estrategia/01-estrategia-mensaje.md, §2, §3 y §8).
  *
- * Cuatro maneras de bajar la IA a una pyme. No es un catálogo: es una guía
- * honesta de por dónde empezar según lo que de verdad te pesa. Patrón de
- * lista con hairlines (coherente con la home), sin card-grid ni eyebrow por
- * sección ni numeración de relleno. Visibilidad en IA es la punta de lanza, como línea propia.
+ * Orden: hero (unico H1) → las tres cosas que construimos (dolor, que
+ * construimos, enlace) → y despues: acompanamiento → cierre hacia el
+ * diagnostico. Canon plano: lista con hairlines, sin tarjetas ni sombras.
+ * Entradas en components/astro/servicios/data/catalog.ts.
  *
- * El compañero (dock) se monta desde PageLayout en páginas internas: si traes
- * contexto desde la home, lo verás resumido aquí con un enlace a contacto.
+ * Se puede empezar por el diagnostico o venir con una necesidad clara: el
+ * hero ofrece las dos puertas. Sin precios.
+ *
+ * SEO: BreadcrumbList e ItemList con las tres paginas de servicio (cada una
+ * emite su propio Service). Organization y WebSite los emite Base.astro.
  */
 import PageLayout from '../../layouts/PageLayout.astro'
-import BrandPetals from '../../components/astro/ui/BrandPetals.astro'
+import Eyebrow from '../../components/astro/ui/Eyebrow.astro'
+import { SERVICE_CATALOG } from '../../components/astro/servicios/data/catalog'
+import { breadcrumbList } from '../../lib/seo/schema'
 
-/* Cuatro líneas de servicio. Visibilidad en IA va primera: es la punta de lanza
- * (PRODUCT.md) y su entrada es el análisis "Tu negocio en la IA", que se puede
- * empezar directamente. Las otras tres suelen venir del diagnóstico (la puerta).
- * AI Readiness se retiró del catálogo: ahora es el Diagnóstico.
- * Nota: la web sigue siendo GEO-ready por debajo, pero GEO ya no es el titular
- * de la web; vive como línea propia (Visibilidad en IA). */
-const servicios = [
+const url = 'https://zanovix.com/servicios'
+
+const jsonLd = [
+  breadcrumbList([
+    { name: 'Inicio', url: 'https://zanovix.com/' },
+    { name: 'Servicios', url },
+  ]),
   {
-    slug: 'visibilidad-en-ia',
-    name: 'Visibilidad en IA',
-    lede:
-      'Que te encuentren y te citen cuando tus clientes preguntan a una IA por lo que tú haces. Empieza por medir dónde estás hoy.',
-    para: 'el dueño que ya no aparece donde sus clientes preguntan',
-  },
-  {
-    slug: 'diseno-desarrollo-web',
-    name: 'Diseño y desarrollo web',
-    lede:
-      'Una web que carga rápido y se entiende, hecha para que tu negocio por fin esté a la altura de lo que haces.',
-    para: 'el dueño que sabe que su web no está a la altura del negocio',
-  },
-  {
-    slug: 'software-a-medida',
-    name: 'Software a medida',
-    lede:
-      'Herramientas hechas para tu proceso concreto, no plantillas a las que te toca adaptarte tú.',
-    para: 'el equipo que pelea cada día con hojas de cálculo y tareas a mano',
-  },
-  {
-    slug: 'consultoria-tic',
-    name: 'Consultoría TIC',
-    lede:
-      'Criterio técnico para decidir bien antes de gastar, con alguien que te habla claro y no te vende lo que le interesa.',
-    para: 'quien tiene que tomar una decisión técnica y no sabe en quién confiar',
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Servicios de Zanovix en Málaga',
+    itemListElement: SERVICE_CATALOG.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: s.name,
+      url: `https://zanovix.com${s.href}`,
+    })),
   },
 ]
 ---
 
 <PageLayout
-  title="Servicios · Zanovix"
-  description="Lo que hacemos: visibilidad en IA, diseño y desarrollo web, software a medida y consultoría TIC. Intervenciones a medida, no un catálogo para elegir a ciegas."
+  title="Servicios de tecnología e IA en Málaga | Zanovix"
+  description="Servicios de tecnología e inteligencia artificial para empresas de Málaga: webs, automatización con IA, software a medida y migración de datos."
   page="servicios"
+  jsonLd={jsonLd}
 >
-  <!-- ── Intro: intervenciones POST-diagnóstico ─────────────────────── -->
-  <section class="intro" aria-labelledby="intro-title" data-reveal>
-    <p class="intro__from">Esto empieza con un <a href="/diagnostico" data-open-contact data-contact-origin="servicios-intro-diagnostico">diagnóstico</a></p>
-    <h1 id="intro-title" class="display intro__title">
-      Esto es lo que hacemos.
+  <section class="hhero" aria-labelledby="hhero-title">
+    <Eyebrow class="hhero__eyebrow">Paso 3: construir</Eyebrow>
+    <h1 id="hhero-title" class="display hhero__title">
+      Servicios de tecnología e inteligencia artificial en Málaga.
     </h1>
-    <p class="intro__lede">
-      No es un catálogo para que elijas a ciegas. Lo normal es empezar por el
-      diagnóstico: entendemos tu negocio y desde ahí decidimos qué tiene
-      sentido, en qué orden y por qué. Pero si tu pregunta ya es concreta, como
-      tu visibilidad en IA, puedes entrar directo. Estas son las cuatro.
+    <p class="hhero__lede">
+      Construimos lo que tu negocio necesita para funcionar mejor. Si todavía no
+      sabes qué te conviene, empieza por el diagnóstico. Si ya tienes clara la
+      necesidad, ve directo al servicio.
     </p>
-    <p class="intro__sign">IA aplicada, con ingeniería pausada.</p>
-  </section>
-
-  <!-- ── Lista de servicios ─────────────────────────────────────── -->
-  <section class="list" aria-label="Servicios de Zanovix">
-    <ul class="list__items">
-      {
-        servicios.map((s, i) => (
-          <li class="list__item" data-reveal data-reveal-i={i}>
-            <a class="list__link" href={`/servicios/${s.slug}`}>
-              <h2 class="list__name">{s.name}</h2>
-              <p class="list__lede">{s.lede}</p>
-              <p class="list__for">
-                Para {s.para}.<span class="list__go" aria-hidden="true">Ver el detalle →</span>
-              </p>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- ── Acompañamiento mensual: la relación tras la intervención ─────
-   * Cambio de mundo deliberado a forest (drenched), igual que en home y
-   * casos: rompe la planicie tipográfica del hub y da ritmo visual. El motivo
-   * de marca sella el bloque como firma de Zanovix. No es decorativo de
-   * relleno: marca el cambio de fase (de elegir intervención a la relación).
-   -->
-  <section class="accomp" aria-labelledby="accomp-title">
-    <div class="accomp__inner" data-reveal>
-      <BrandPetals tone="paper" corner="top-right" size={260} />
-      <h2 id="accomp-title" class="display accomp__title">
-        Lo que hacemos no se entrega y se olvida.
-      </h2>
-      <p class="accomp__lede">
-        Si encaja, seguimos a tu lado cada mes: ajustes, mediciones y criterio
-        cuando lo necesites, con una cuota fija. Sin candado, sin permanencias.
-        Te puedes ir cuando quieras; preferimos que te quedes porque aporta.
-      </p>
+    <div class="cta-row">
+      <a class="cta-primary" href="/diagnostico">Empieza por el diagnóstico</a>
+      <a class="cta-ghost" href="#que-construimos">
+        Ver los servicios
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
-  <!-- ── Cierre: a la puerta del embudo ─────────────────────────────── -->
-  <section class="close" aria-labelledby="close-title" data-reveal>
-    <h2 id="close-title" class="display close__title">
-      ¿No tienes claro por dónde empezar?
-    </h2>
-    <p class="close__lede">
-      Es lo más normal, y para eso está el diagnóstico. Cuéntanos tu situación,
-      lo miramos a fondo y te decimos con honestidad qué haríamos primero y por
-      qué. Si no hace falta nada, también te lo diremos.
-    </p>
-    <a class="cta-primary" href="/diagnostico" data-open-contact data-contact-origin="reservar-diagnostico">Reservar diagnóstico</a>
-    <p class="cta-fallback">
-      Si lo prefieres, escríbenos directo a
-      <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
-    </p>
-    <p class="close__meta">Málaga · ES · respondemos en menos de 24h hábiles</p>
+  <section class="diag-section" id="que-construimos" aria-labelledby="cat-title">
+    <div class="diag-cols">
+      <div class="home-head" data-reveal>
+        <h2 id="cat-title" class="display home-title">Qué construimos</h2>
+        <p class="home-lede">
+          Tres maneras de ayudarte, cada una pensada para un problema que
+          seguramente reconoces.
+        </p>
+      </div>
+      <ul class="cat__list">
+        {
+          SERVICE_CATALOG.map((s) => (
+            <li class="cat__item">
+              <h3 class="cat__name">
+                <a class="cat__link" href={s.href}>
+                  {s.name}
+                </a>
+              </h3>
+              <p class="cat__pain">«{s.pain}»</p>
+              <p class="cat__build">{s.build}</p>
+              <a class="home-link" href={s.href}>
+                Más sobre {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="diag-section" aria-labelledby="after-title">
+    <div class="diag-cols">
+      <div class="home-head" data-reveal>
+        <h2 id="after-title" class="display home-title">
+          Y después: acompañamiento
+        </h2>
+      </div>
+      <div class="after__body">
+        <p class="after__text">
+          Cuando lo que construimos está funcionando, podemos quedarnos: una
+          cuota mensual para mantenerlo, mejorarlo y darte criterio cuando
+          aparece algo nuevo. Es lo que llamamos ser tu socio digital.
+        </p>
+        <a class="home-link" href="/contacto">Pregúntanos por el acompañamiento</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hfinal" aria-labelledby="hfinal-title">
+    <div class="hfinal__inner">
+      <h2 id="hfinal-title" class="display home-title">¿No sabes por cuál empezar?</h2>
+      <p class="home-lede hfinal__lede">
+        Es lo más normal, y para eso está el diagnóstico. Miramos cómo trabaja
+        tu negocio y te decimos qué haríamos primero y por qué. Si lo honesto es
+        decirte que todavía no, te lo decimos.
+      </p>
+      <div class="cta-row">
+        <a class="cta-primary" href="/diagnostico">Empieza por el diagnóstico</a>
+      </div>
+      <p class="cta-fallback">
+        Si lo prefieres, escríbenos a
+        <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
+      </p>
+    </div>
   </section>
 </PageLayout>
 
 <style>
-  /* ── Intro ────────────────────────────────────────────────────── */
-  .intro {
+  .hhero {
     max-width: var(--container-wide);
     margin: 0 auto;
-    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
+    padding: var(--spacing-hero-y) var(--spacing-section-x)
+      calc(var(--spacing-section-y) * 0.5);
   }
-  .intro__title {
+  .hhero :global(.hhero__eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .hhero__title {
     font-size: var(--text-display);
     color: var(--color-ink);
-    margin: 0 0 1.25rem;
-    max-width: 18ch;
+    margin: 0 0 1.5rem;
+    max-width: 22ch;
   }
-  .intro__lede {
+  .hhero__lede {
     font-size: var(--text-lede);
     line-height: 1.55;
     color: var(--ink-soft);
     max-width: 54ch;
-    margin: 0 0 1.5rem;
-  }
-  .intro__from {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute-strong);
-    margin: 0 0 1rem;
-  }
-  .intro__from a {
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-teal-deep);
-    text-underline-offset: 3px;
-  }
-  .intro__from a:hover {
-    text-decoration-color: var(--color-teal);
-  }
-  .intro__sign {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-    margin: 0;
+    margin: 0 0 2rem;
   }
 
-  /* ── Acompañamiento mensual (mundo forest drenched) ──────────────── */
-  .accomp {
-    background: var(--color-forest);
-    color: var(--paper-on-dark);
-    margin-top: var(--spacing-section-y);
-  }
-  .accomp__inner {
-    position: relative;
-    overflow: hidden;
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  .accomp__inner > :not(.brandpetals) {
-    position: relative;
-    z-index: 1;
-  }
-  .accomp__title {
-    font-size: var(--text-h1);
-    color: var(--paper-on-dark);
-    margin: 0 0 1rem;
-    max-width: 20ch;
-  }
-  .accomp__lede {
-    font-size: var(--text-lede);
-    line-height: 1.6;
-    color: var(--paper-on-dark-soft);
-    max-width: 58ch;
-    margin: 0;
-  }
-
-  /* ── Lista ────────────────────────────────────────────────────── */
-  .list {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--spacing-section-x);
-  }
-  .list__items {
+  .cat__list {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-  .list__item {
-    border-top: 1px solid var(--color-rule);
-  }
-  .list__item:last-child {
     border-bottom: 1px solid var(--color-rule);
   }
-  .list__link {
-    display: grid;
-    gap: 0.5rem;
-    padding: clamp(1.5rem, 3vw, 2.75rem) 0;
-    text-decoration: none;
-    color: inherit;
+  .cat__item {
+    padding: clamp(1.5rem, 3.5vw, 2.25rem) 0;
+    border-top: 1px solid var(--color-rule);
   }
-  @media (min-width: 760px) {
-    .list__link {
-      grid-template-columns: minmax(0, 24rem) 1fr;
-      column-gap: clamp(2rem, 5vw, 5rem);
-      align-items: start;
-    }
-  }
-  .list__name {
+  .cat__name {
     font-family: var(--font-display);
     font-weight: 540;
     font-size: var(--text-h2);
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--color-ink);
-    margin: 0;
-    transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.6rem;
   }
-  .list__lede {
+  .cat__link {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .cat__link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .cat__link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .cat__pain {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-mute-strong);
+    font-style: italic;
+    margin: 0 0 0.4rem;
+    max-width: 56ch;
+  }
+  .cat__build {
     font-size: var(--text-body);
     line-height: 1.6;
     color: var(--ink-soft);
-    max-width: 52ch;
-    margin: 0;
-  }
-  .list__for {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    align-items: baseline;
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    color: var(--ink-mute);
-    margin: 0.25rem 0 0;
-  }
-  .list__go {
-    color: var(--ink-mute-strong);
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .list__link:hover .list__go,
-  .list__link:focus-visible .list__go {
-    color: var(--color-teal-deep);
-  }
-  @media (min-width: 760px) {
-    .list__for {
-      justify-content: space-between;
-    }
-  }
-  /* Estado interactivo en todo el bloque enlazado */
-  .list__link:hover .list__name,
-  .list__link:focus-visible .list__name {
-    color: var(--color-teal-deep);
-  }
-  .list__link:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 4px;
-    border-radius: 2px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .list__link:hover .list__go {
-      transform: translateX(3px);
-    }
+    margin: 0 0 1rem;
+    max-width: 56ch;
   }
 
-  /* ── Cierre ───────────────────────────────────────────────────── */
-  .close {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
+  .after__body {
+    padding-top: clamp(1.1rem, 2.5vw, 1.5rem);
+    border-top: 1px solid var(--color-rule);
   }
-  .close__title {
-    font-size: var(--text-h1);
-    color: var(--color-ink);
-    margin: 0 0 1rem;
-    max-width: 18ch;
-  }
-  .close__lede {
+  .after__text {
     font-size: var(--text-lede);
     line-height: 1.55;
     color: var(--ink-soft);
-    max-width: 52ch;
-    margin: 0 0 2rem;
+    margin: 0 0 1.5rem;
+    max-width: 56ch;
   }
-  .close__mail {
-    font-family: var(--font-mono);
-    font-size: clamp(1.5rem, 3vw + 0.5rem, 2.75rem);
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-teal-deep);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
-    display: inline-block;
-    margin-bottom: 1.75rem;
-    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  .hfinal {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x) 0;
   }
-  .close__mail:hover {
-    text-decoration-color: var(--color-teal);
+  .hfinal__inner {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--color-rule-strong);
   }
-  .close__meta {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-    margin: 0;
+  .hfinal__lede {
+    margin-bottom: 2rem;
   }
 </style>
