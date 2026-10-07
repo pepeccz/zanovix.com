@@ -11,8 +11,6 @@
  * nunca se presenta como "nuestra oficina". Se sirve en AVIF/WebP con srcset
  * y carga prioritaria porque esta por encima del pliegue.
  */
-import Eyebrow from '../ui/Eyebrow.astro'
-
 const heroWidths = [640, 960, 1280, 1536]
 const heroSrcset = (format: 'avif' | 'webp') =>
   heroWidths
@@ -23,7 +21,7 @@ const heroSizes = '(min-width: 64rem) 50vw, 100vw'
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner">
-    <Eyebrow class="hero__eyebrow">Inteligencia artificial en Málaga</Eyebrow>
+    <p class="hero__context">Inteligencia artificial en Málaga.</p>
     <h1 id="hero-title" class="display hero__title">
       Claridad en tecnología e inteligencia artificial para las empresas de Málaga.
     </h1>
@@ -76,7 +74,11 @@ const heroSizes = '(min-width: 64rem) 50vw, 100vw'
   .hero__inner {
     max-width: 62rem;
   }
-  .hero__inner :global(.hero__eyebrow) {
+  .hero__context {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--ink-mute-strong);
     margin: 0 0 1.25rem;
   }
   .hero__title {
@@ -96,9 +98,9 @@ const heroSizes = '(min-width: 64rem) 50vw, 100vw'
     margin: 0 0 2rem;
   }
   .hero__sign {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.5;
     color: var(--ink-mute-strong);
     margin: 0;
     padding-top: 1.25rem;

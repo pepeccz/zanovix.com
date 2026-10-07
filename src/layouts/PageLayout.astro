@@ -40,11 +40,10 @@ const { title, description, page = '', jsonLd } = Astro.props
   ))}
 
   <!-- Skip link de accesibilidad (visible al tabular) -->
-  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+  <a href="#main-content" class="skip-link" data-impeccable-ignore="text-overflow">Saltar al contenido principal</a>
 
-  <!-- Nav de producción: isla flotante (píldora) con floración por dirección de
-       scroll, isotipo real como flor-pivote y subrayado de página activa. Trae
-       su propio overlay móvil. Ver SiteNav.astro. -->
+  <!-- Navegación estable: isotipo central y enlaces siempre visibles en escritorio;
+       overlay móvil accesible gestionado por SiteNav.astro. -->
   <SiteNav />
 
   <main id="main-content" class="page-main">

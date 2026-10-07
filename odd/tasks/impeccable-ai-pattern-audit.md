@@ -16,7 +16,7 @@ Use `--no-hooks`: automatic post-edit and Stop hooks add execution/download side
 ## Delivery
 
 - Strategy: `single-pr`.
-- No remote action or implementation is authorized.
+- Local implementation is authorized by the user's `Dale`; remote actions remain out of scope.
 
 ## Tasks
 
@@ -30,7 +30,14 @@ Use `--no-hooks`: automatic post-edit and Stop hooks add execution/download side
   - False positives: skip-link text-overflow, nav cross-fade buried-raster, privacy heading rhythm, and functional all-caps labels.
   - Positives: no shadows, decorative gradients, card-grid repetition, purple defaults, fake proof, or horizontal overflow. Málaga/RGPD/AI Act specificity and honest qualification are strong anti-slop signals.
   - Recommendation: replace the hero evidence first; resolve the visual canon before navigation or CTA changes.
+- [x] **I3 — Remove accepted AI-pattern findings from the home**
+  - Route: delegated; triggers: preparation plus a multi-file writer task.
+  - Authorization: user-approved `Dale` after the audit recommendations.
+  - Observed RED: the existing Impeccable audit found the uppercase home kicker and hero labels, a desktop navigation that animates layout properties, stale `nav--scrolled` rules, and retired v1 video-mask/persistent-flower motion scaffolding. This is a visual-audit correction, so no unit-test RED is invented.
+  - Scope: sentence-case contextual copy, static desktop navigation preserving mobile accessibility and route semantics, and removal of proven-dead motion CSS.
+  - Verification: `npm run build` passed; `impeccable detect --json src/` passed with `[]`; source grep found no `nav--scrolled`, collapsed-nav, wordmark, video-mask, or persistent-flower references in the changed runtime surfaces. Desktop (1440×900) and mobile (390×844) browser checks confirmed visible route links, no horizontal overflow, mobile menu focus/escape behavior, and the skip target. The CLI rendered detector could not launch Chromium in the sandbox; its JSON placeholders remain in `/tmp` and require the parent escalated check.
+  - Commit: pending the single work-unit commit; its identity is reported with delivery to avoid an evidence-only follow-up commit.
 
 ## Result
 
-The feature audit is complete. Findings are recorded for a future, separately authorized implementation.
+The audit and its authorized home-page corrections are complete. Intentional detector handling is limited to the skip link's supported `text-overflow` suppression; the desktop wordmark was removed with the scroll-collapse design, so it needs no raster suppression.
