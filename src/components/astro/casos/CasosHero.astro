@@ -1,0 +1,69 @@
+---
+/**
+ * CasosHero.astro: cabecera de /casos. Unico H1 de la pagina.
+ *
+ * Dos estados: sin casos publicados, la entradilla dice con honestidad que
+ * los primeros casos se estan documentando (sin nombres ni cifras); con
+ * casos, presenta el listado. Salidas: diagnostico (paso Entender) y contacto.
+ */
+import Eyebrow from '../ui/Eyebrow.astro'
+
+interface Props {
+  hasCases: boolean
+}
+
+const { hasCases } = Astro.props
+---
+
+<section class="chero" aria-labelledby="chero-title">
+  <Eyebrow class="chero__eyebrow">Casos</Eyebrow>
+  <h1 id="chero-title" class="display chero__title">
+    Casos reales, con fecha y fuente.
+  </h1>
+  {
+    hasCases ? (
+      <p class="chero__lede">
+        Proyectos que hemos hecho con empresas, contados con datos reales: qué
+        les pasaba, qué construimos y qué cambió.
+      </p>
+    ) : (
+      <p class="chero__lede">
+        Estamos documentando los primeros casos con datos reales y fechados. Los
+        publicaremos aquí cuando estén completos. Hasta entonces, preferimos
+        dejar esta página corta a rellenarla con algo inventado.
+      </p>
+    )
+  }
+  <div class="cta-row">
+    <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
+    <a class="cta-ghost" href="/contacto">
+      Escríbenos
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .chero {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x)
+      calc(var(--spacing-section-y) * 0.5);
+  }
+  .chero :global(.chero__eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .chero__title {
+    font-size: var(--text-display);
+    color: var(--color-ink);
+    margin: 0 0 1.5rem;
+    max-width: 18ch;
+  }
+  .chero__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    margin: 0 0 2rem;
+  }
+</style>

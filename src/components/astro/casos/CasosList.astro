@@ -1,0 +1,95 @@
+---
+/**
+ * CasosList.astro: listado de casos publicados (solo no-draft, ya filtrados
+ * y ordenados por la pagina). Lista plana con hairline, sin tarjetas: el
+ * canon hibrido permite tarjetas para casos, pero falta decidir su token.
+ * Cada fila enlaza a /casos/<slug>.
+ */
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  cases: CollectionEntry<'casos'>[]
+}
+
+const { cases } = Astro.props
+---
+
+<section class="diag-section" aria-labelledby="clist-title">
+  <h2 id="clist-title" class="display home-title">Casos publicados</h2>
+  <ul class="clist">
+    {
+      cases.map((c) => (
+        <li class="clist__item">
+          <a class="clist__link" href={`/casos/${c.data.slug ?? c.id}`}>
+            <p class="clist__meta">
+              {[c.data.sector, c.data.zona, c.data.year].filter(Boolean).join(' · ')}
+            </p>
+            <h3 class="clist__title">{c.data.title}</h3>
+            <p class="clist__summary">{c.data.summary}</p>
+            <span class="clist__cta">
+              Ver el caso <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .clist {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .clist__item {
+    border-top: 1px solid var(--color-rule);
+  }
+  .clist__link {
+    display: block;
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .clist__link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .clist__meta {
+    font-family: var(--font-brand);
+    font-size: var(--text-eyebrow);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute-strong);
+    margin: 0 0 0.4rem;
+  }
+  .clist__title {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.4rem;
+  }
+  .clist__summary {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0 0 0.75rem;
+    max-width: 60ch;
+  }
+  .clist__cta {
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .clist__link:hover .clist__cta {
+    text-decoration-color: var(--color-ink);
+  }
+</style>

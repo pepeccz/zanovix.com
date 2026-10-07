@@ -1,0 +1,62 @@
+---
+/**
+ * CasosStandard.astro: que contendra cada caso. Fija el estandar de
+ * honestidad (estrategia v3, §5) sin inventar datos: problema en palabras
+ * del cliente, que construimos y resultados con fecha y fuente.
+ * Mismo patron plano que DiagProcess y SobreMethod: hairlines, sin tarjetas.
+ */
+const items = [
+  {
+    name: 'El problema, contado por el cliente',
+    desc: 'Qué le pasaba y por qué le importaba, con sus palabras y no con las nuestras.',
+  },
+  {
+    name: 'Qué construimos',
+    desc: 'La solución que pusimos en marcha y las decisiones que tomamos por el camino.',
+  },
+  {
+    name: 'Resultados con fecha y fuente',
+    desc: 'Solo datos del periodo en que trabajamos nosotros, con su fecha de inicio y de dónde sale cada uno.',
+  },
+]
+---
+
+<section class="diag-section" aria-labelledby="cstd-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="cstd-title" class="display home-title">Qué tendrá cada caso</h2>
+      <p class="home-lede">
+        Lo mismo en todos, para que puedas comprobar lo que contamos.
+      </p>
+    </div>
+    <ul class="diag-list">
+      {
+        items.map((it) => (
+          <li class="diag-item">
+            <h3 class="cstd__name">{it.name}</h3>
+            <p class="cstd__desc">{it.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cstd__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.4rem;
+  }
+  .cstd__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 56ch;
+  }
+</style>
