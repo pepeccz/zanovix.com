@@ -158,9 +158,9 @@ const SERVICE_META: Record<
   Exclude<ReadinessService, 'ninguno'>,
   { label: string; href: string }
 > = {
-  geo: { label: 'Ver tu visibilidad en IA', href: '/servicios/visibilidad-en-ia' },
+  geo: { label: 'Ver web y visibilidad', href: '/servicios/diseno-desarrollo-web' },
   software: { label: 'Ver software a medida', href: '/servicios/software-a-medida' },
-  auditoria: { label: 'Ver auditoría AI Readiness', href: '/servicios/auditoria-ai-readiness' },
+  auditoria: { label: 'Ver el diagnóstico', href: '/diagnostico' },
 }
 
 /**

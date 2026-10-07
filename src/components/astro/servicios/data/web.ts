@@ -2,7 +2,7 @@
  * web.ts: datos de /servicios/diseno-desarrollo-web (Web y visibilidad).
  *
  * Dolor 1 de la estrategia: "No me encuentran donde ahora se busca". Recoge
- * lo que decian la pagina web anterior y la retirada /servicios/visibilidad-en-ia
+ * lo que decian la pagina web anterior y la retirada pagina de Visibilidad en IA
  * (que ahora redirige aqui): web a medida, rapida y accesible, preparada para
  * buscadores y asistentes de IA, y medir como te ven las IAs. Sin prometer
  * posiciones en ChatGPT, que no existen.

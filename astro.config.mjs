@@ -22,12 +22,21 @@ export default defineConfig({
       status: 301,
       destination: '/diagnostico',
     },
-    // GEO se separa: el servicio web pasa a ser construccion pura, y los
-    // activos GEO (simulador, mecanismo) viven en /servicios/visibilidad-en-ia.
     // La web mantiene su slug propio sin "-geo". 301 para preservar SEO.
     '/servicios/diseno-desarrollo-web-geo': {
       status: 301,
       destination: '/servicios/diseno-desarrollo-web',
+    },
+    // Visibilidad en IA se funde en Web y visibilidad, y la consultoria TIC
+    // pasa a ser el diagnostico (paso Entender). Destinos directos a paginas
+    // 200, sin cadenas de redirecciones.
+    '/servicios/visibilidad-en-ia': {
+      status: 301,
+      destination: '/servicios/diseno-desarrollo-web',
+    },
+    '/servicios/consultoria-tic': {
+      status: 301,
+      destination: '/diagnostico',
     },
     // /metodologia se funde en /sobre ("Como trabajamos un proyecto") y el
     // manifiesto se retira; sus valores viven ahora en /sobre. 301 para

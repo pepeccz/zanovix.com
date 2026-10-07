@@ -8,7 +8,8 @@
  *   - El asistente de la web conversa con una IA externa (OpenRouter) solo
  *     cuando tú abres el panel y escribes: lo que escribes se envía a ese
  *     proveedor para poder responderte. Lo decimos en el propio panel.
- *   - La radiografía GEO de la página de servicio: solo si tú lo pides y das
+ *   - La radiografía GEO y el esbozo de automatización, dentro del asistente:
+ *     solo si tú lo pides y das
  *     consentimiento explícito, envía el texto que escribiste a la misma IA
  *     externa para mostrarte qué sabe de tu negocio.
  *   - El contexto del formulario se guarda en sessionStorage (clave
@@ -28,8 +29,8 @@ const datos = [
     como: 'Si abres el panel del asistente y le escribes, lo que escribes se envía a una IA externa (OpenRouter) para poder responderte. No se abre solo: solo si tú lo abres. Te lo decimos en el propio panel antes de que escribas.',
   },
   {
-    dato: 'Las pruebas en vivo de los servicios',
-    como: 'En las páginas de servicio hay pruebas en vivo (la radiografía GEO y el esbozo de automatización). Si rellenas el campo y marcas la casilla de consentimiento, ese texto se envía a la misma IA externa para enseñarte el resultado al momento. Sin marcar la casilla, no se envía nada.',
+    dato: 'Las pruebas en vivo del asistente',
+    como: 'Dentro del asistente hay pruebas en vivo (la radiografía GEO y el esbozo de automatización). Si rellenas el campo y marcas la casilla de consentimiento, ese texto se envía a la misma IA externa para enseñarte el resultado al momento. Sin marcar la casilla, no se envía nada.',
   },
   {
     dato: 'El formulario de contacto',
@@ -92,7 +93,7 @@ const datos = [
   <section class="block" aria-labelledby="geo-title">
     <h2 id="geo-title" class="display block__title">Las pruebas en vivo y la IA externa</h2>
     <p class="block__body">
-      En las páginas de servicio hay pruebas en vivo: la radiografía GEO, donde
+      Dentro del asistente hay pruebas en vivo: la radiografía GEO, donde
       le preguntamos a una IA qué sabe hoy de tu negocio, y el esbozo de
       automatización, donde describes una tarea repetitiva y te dibujamos qué
       parte se podría automatizar. Las dos funcionan igual: para enseñarte el
