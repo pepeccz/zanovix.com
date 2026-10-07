@@ -1,0 +1,90 @@
+---
+/**
+ * SobreValues.astro: lo que no cambia, en la unica banda forest de /sobre.
+ * Tres valores cortos: claridad, construir (no solo aconsejar) y la firma
+ * "Ingenieria pausada con IA". Texto paper sobre forest (tintas AA); sin teal
+ * en el texto. Plano: filetes, sin tarjetas ni sombras.
+ */
+const values = [
+  {
+    title: 'Claridad.',
+    desc: 'Te explicamos qué te sirve y qué no, con palabras normales. Si lo honesto es decirte que todavía no, te lo decimos.',
+  },
+  {
+    title: 'Construimos, no solo aconsejamos.',
+    desc: 'Lo que proponemos lo hacemos nosotros y lo dejamos funcionando en tu negocio.',
+  },
+  {
+    title: 'Ingeniería pausada con IA.',
+    desc: 'Lo mínimo que resuelve el problema y se mantiene en el tiempo. Sin ruido ni promesas grandes.',
+  },
+]
+---
+
+<section class="values" aria-labelledby="values-title">
+  <div class="values__inner">
+    <h2 id="values-title" class="display values__title" data-reveal>Lo que no cambia</h2>
+    <ul class="values__list">
+      {
+        values.map((v, i) => (
+          <li class="values__item" data-reveal data-reveal-i={i}>
+            <h3 class="values__name">{v.title}</h3>
+            <p class="values__desc">{v.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .values {
+    background: var(--color-forest);
+    color: var(--paper-on-dark);
+    margin-block: calc(var(--spacing-section-y) * 0.5);
+  }
+  .values__inner {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x);
+  }
+  .values__title {
+    font-size: var(--text-h1);
+    color: var(--paper-on-dark);
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+    max-width: 18ch;
+  }
+  .values__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  @media (min-width: 880px) {
+    .values__list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+  .values__item {
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    border-top: 1px solid var(--color-rule-invert);
+  }
+  .values__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--paper-on-dark);
+    margin: 0 0 0.6rem;
+  }
+  .values__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--paper-on-dark-soft);
+    margin: 0;
+    max-width: 44ch;
+  }
+</style>

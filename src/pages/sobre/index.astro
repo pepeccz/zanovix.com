@@ -1,270 +1,44 @@
 ---
 /**
- * sobre/index.astro — "Sobre nosotros" honesto
+ * sobre/index.astro: quien es Zanovix y como trabaja (estrategia v3, §8:
+ * "Sobre" apoya todos los pasos del camino). Absorbe la antigua /metodologia
+ * (redirige aqui) y los valores del manifiesto retirado (redirige aqui).
  *
- * Evoca "hay personas detrás, no una máquina". Hoy somos dos, desde Málaga.
- * Decisión de marca: NO damos protagonismo a los nombres ni ponemos fotos.
- * Se menciona a Pepe de pasada (nombre de pila) como quien lo arranca, en
- * segundo plano; al compañero no se le nombra. Lo que vende es el trabajo y
- * cómo pensamos, no quién figura.
+ * Orden: hero (unico H1) → quienes somos → como trabajamos un proyecto →
+ * lo que no cambia → cierre. La empresa es la protagonista: sin nombres,
+ * fotos ni biografias. Canon plano: hairlines, sin tarjetas ni sombras.
+ * Secciones en components/astro/sobre/.
  *
- * IMPORTANTE: NO se inventa biografía, trayectoria, clientes ni datos
- * personales. Sin hueco de foto y sin bio detallada: la presentación es
- * deliberadamente sobria.
- *
- * Decisiones de diseño:
- *   - Voz cálida y cercana, primera persona del plural y singular donde toca.
- *   - Cadencia propia: intro a sangre + bloque de quiénes somos (prosa, sin
- *     foto ni ficha) + posicionamiento honesto + cierre. Sin card-grid.
- *   - El compañero (dock) se monta desde PageLayout en internas.
+ * SEO: BreadcrumbList. Organization y WebSite los emite Base.astro para todo
+ * el sitio. Sin AboutPage: no hay helper en lib/seo/schema.ts.
  */
 import PageLayout from '../../layouts/PageLayout.astro'
+import SobreHero from '../../components/astro/sobre/SobreHero.astro'
+import SobreWho from '../../components/astro/sobre/SobreWho.astro'
+import SobreMethod from '../../components/astro/sobre/SobreMethod.astro'
+import SobreValues from '../../components/astro/sobre/SobreValues.astro'
+import SobreFinalCta from '../../components/astro/sobre/SobreFinalCta.astro'
+import { breadcrumbList } from '../../lib/seo/schema'
+
+const url = 'https://zanovix.com/sobre'
+
+const jsonLd = [
+  breadcrumbList([
+    { name: 'Inicio', url: 'https://zanovix.com/' },
+    { name: 'Sobre Zanovix', url },
+  ]),
+]
 ---
 
 <PageLayout
-  title="Sobre nosotros · Zanovix"
-  description="Quién hay detrás de Zanovix: un equipo pequeño desde Málaga que baja la IA aplicada a la pyme con ingeniería pausada. Honestos también con dónde estamos hoy."
+  title="Sobre Zanovix: tecnología e IA desde Málaga"
+  description="Zanovix es un equipo pequeño de Málaga: te explicamos qué puede hacer la IA por tu empresa y lo construimos contigo. Cómo trabajamos y qué nos importa."
   page="sobre"
+  jsonLd={jsonLd}
 >
-  <!-- ── Intro: hay personas detrás ─────────────────────────────── -->
-  <section class="lead" aria-labelledby="lead-title" data-reveal>
-    <h1 id="lead-title" class="display lead__title">
-      Detrás de Zanovix hay personas, no una máquina que vende IA.
-    </h1>
-    <p class="lead__body">
-      Trabajamos en un sector lleno de ruido, de promesas grandes y de gente que
-      te vende lo que sea con tal de cerrar. Nosotros preferimos lo contrario:
-      hablarte claro, decirte cuándo algo no te hace falta y dejarte el porqué
-      por escrito. Eso es más lento. También es lo que hace que dure.
-    </p>
-    <p class="lead__sign">IA aplicada, con ingeniería pausada.</p>
-  </section>
-
-  <!-- ── Quiénes estamos detrás (prosa sobria, sin foto ni nombres) ── -->
-  <section class="person" aria-labelledby="person-title">
-    <h2 id="person-title" class="display person__title" data-reveal>Quiénes estamos detrás</h2>
-
-    <div class="person__prose" data-reveal>
-      <p class="person__lede">
-        Hoy somos dos, desde Málaga. No damos mucho el nombre porque lo que
-        importa es el trabajo y cómo pensamos, no quién figura. Lo arranqué yo,
-        Pepe, y desde hace un tiempo trabajamos codo con codo los dos.
-      </p>
-      <p class="person__body">
-        Zanovix nace con una idea sencilla: que una pyme de aquí, de Vigo o de
-        Cuenca pueda usar IA con criterio sin pasar por una consultora cara y
-        lenta ni por un producto enlatado que no entiende su negocio.
-      </p>
-      <p class="person__body">
-        Trabajamos con método documentado a propósito: para que ningún proyecto
-        dependa de una sola persona y para poder decirte a la cara, sin rodeos,
-        cuándo la IA te aporta y cuándo no te hace falta.
-      </p>
-    </div>
-  </section>
-
-  <!-- ── Posicionamiento honesto (mundo forest) ─────────────────── -->
-  <section class="honest" aria-labelledby="honest-title">
-    <div class="honest__inner honest__cols">
-      <div class="honest__aside" data-reveal>
-        <h2 id="honest-title" class="honest__title">
-          Seamos honestos sobre dónde estamos hoy
-        </h2>
-      </div>
-      <div class="honest__main" data-reveal data-reveal-i="1">
-        <p class="honest__body">
-          Zanovix está empezando y somos un equipo pequeño. No lo escondemos: lo
-          decimos porque es la verdad y porque marca cómo trabajamos, con calma y
-          sin prometer más de lo que podemos sostener.
-        </p>
-        <p class="honest__body">
-          Crecemos despacio y a propósito: método documentado para que cualquiera
-          que se sume pueda continuar un proyecto, y procesos que no dependan de
-          un solo nombre. La meta no es ser la empresa más grande. Es ser la que
-          mejor atiende a quien atiende.
-        </p>
-        <p class="honest__quote">
-          Somos pocos, y nos gusta así. Lo justo para hacerlo bien y responder
-          por cada proyecto.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Cierre: a la conversación ──────────────────────────────── -->
-  <section class="close" aria-labelledby="close-title" data-reveal>
-    <h2 id="close-title" class="display close__title">
-      ¿Hablamos?
-    </h2>
-    <p class="close__lede">
-      Si te encaja cómo pensamos, empieza por el diagnóstico: te atiende una
-      persona de verdad, miramos tu situación a fondo y decidimos juntos qué
-      tiene sentido. Sin formularios eternos ni respuestas de plantilla.
-    </p>
-    <a class="cta-primary" href="/diagnostico" data-open-contact data-contact-origin="reservar-diagnostico">Reservar diagnóstico</a>
-    <p class="cta-fallback">
-      Si lo prefieres, escríbenos directo a
-      <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
-    </p>
-    <p class="close__meta">Málaga · ES · respondemos en menos de 24h hábiles</p>
-  </section>
+  <SobreHero />
+  <SobreWho />
+  <SobreMethod />
+  <SobreValues />
+  <SobreFinalCta />
 </PageLayout>
-
-<style>
-  /* ── Intro ────────────────────────────────────────────────────── */
-  .lead {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--spacing-section-y);
-  }
-  .lead__title {
-    font-size: var(--text-display);
-    color: var(--color-ink);
-    margin: 0 0 1.5rem;
-    max-width: 20ch;
-  }
-  .lead__body {
-    font-size: var(--text-lede);
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 56ch;
-    margin: 0 0 1.5rem;
-  }
-  .lead__sign {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-    margin: 0;
-  }
-
-  /* ── Persona ──────────────────────────────────────────────────── */
-  .person {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: 0 var(--spacing-section-x) var(--spacing-section-y);
-  }
-  .person__title {
-    font-size: var(--text-h1);
-    color: var(--color-ink);
-    margin: 0 0 clamp(2rem, 4vw, 3rem);
-    max-width: 18ch;
-  }
-  .person__prose {
-    max-width: 60ch;
-  }
-  .person__lede {
-    font-size: var(--text-lede);
-    line-height: 1.55;
-    color: var(--color-ink);
-    margin: 0 0 1.5rem;
-  }
-  .person__body {
-    font-size: var(--text-body);
-    line-height: 1.65;
-    color: var(--ink-soft);
-    margin: 0 0 1.25rem;
-  }
-  .person__body:last-child {
-    margin-bottom: 0;
-  }
-
-  /* ── Posicionamiento honesto (mundo forest drenched) ──────────── */
-  .honest {
-    background: var(--color-forest);
-    color: var(--color-paper);
-  }
-  .honest__inner {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  /* Dos columnas editoriales: el titular a un lado, el desarrollo al otro.
-     Rompe el aire muerto del lado derecho sin tocar el copy. En móvil apila. */
-  .honest__cols {
-    display: grid;
-    gap: clamp(1.5rem, 4vw, 3rem);
-  }
-  @media (min-width: 880px) {
-    .honest__cols {
-      grid-template-columns: 0.85fr 1.15fr;
-      column-gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: start;
-    }
-    .honest__aside {
-      position: sticky;
-      top: 6rem;
-      align-self: start;
-    }
-  }
-  .honest__title {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h1);
-    letter-spacing: -0.03em;
-    color: var(--color-paper);
-    margin: 0 0 1.5rem;
-    max-width: 22ch;
-  }
-  .honest__body {
-    font-size: var(--text-lede);
-    line-height: 1.6;
-    color: color-mix(in oklab, var(--color-paper) 86%, transparent);
-    max-width: 60ch;
-    margin: 0 0 1.25rem;
-  }
-  .honest__quote {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h3);
-    line-height: 1.35;
-    letter-spacing: -0.025em;
-    color: var(--color-teal-bright);
-    max-width: 48ch;
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
-    padding-top: clamp(1.5rem, 3vw, 2.5rem);
-    border-top: 1px solid var(--color-rule-invert);
-  }
-
-  /* ── Cierre ───────────────────────────────────────────────────── */
-  .close {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  .close__title {
-    font-size: var(--text-h1);
-    color: var(--color-ink);
-    margin: 0 0 1rem;
-    max-width: 18ch;
-  }
-  .close__lede {
-    font-size: var(--text-lede);
-    line-height: 1.55;
-    color: var(--ink-soft);
-    max-width: 54ch;
-    margin: 0 0 2rem;
-  }
-  .close__mail {
-    font-family: var(--font-mono);
-    font-size: clamp(1.5rem, 3vw + 0.5rem, 2.75rem);
-    color: var(--color-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--color-teal-deep);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.3em;
-    display: inline-block;
-    margin-bottom: 1.75rem;
-    transition: text-decoration-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .close__mail:hover {
-    text-decoration-color: var(--color-teal);
-  }
-  .close__meta {
-    font-family: var(--font-brand);
-    font-size: var(--text-eyebrow);
-    letter-spacing: 0.08em;
-    color: var(--ink-mute);
-    margin: 0;
-  }
-</style>

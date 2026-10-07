@@ -1,0 +1,43 @@
+---
+/**
+ * SobreFinalCta.astro: cierre de /sobre. Dos salidas en enlaces normales:
+ * el diagnostico (paso Entender) y el contacto, mas el email directo como
+ * alternativa honesta, igual que el resto de cierres.
+ */
+---
+
+<section class="final" aria-labelledby="sfinal-title">
+  <div class="final__inner">
+    <h2 id="sfinal-title" class="display home-title">¿Hablamos de tu empresa?</h2>
+    <p class="home-lede final__lede">
+      Si quieres saber qué puede hacer la IA por tu negocio, empieza por el
+      diagnóstico. Si prefieres contarnos antes tu caso, escríbenos.
+    </p>
+    <div class="cta-row">
+      <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
+      <a class="cta-ghost" href="/contacto">
+        Escríbenos
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="cta-fallback">
+      Si lo prefieres, escríbenos a
+      <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .final {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x) 0;
+  }
+  .final__inner {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--color-rule-strong);
+  }
+  .final__lede {
+    margin-bottom: 2rem;
+  }
+</style>

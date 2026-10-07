@@ -1,0 +1,91 @@
+---
+/**
+ * SobreMethod.astro: como trabajamos un proyecto (antes /metodologia, que
+ * redirige aqui). Es el metodo de entrega de cualquier proyecto, no los cuatro
+ * pasos del camino del cliente: por eso el titulo habla de "un proyecto".
+ * Lista ordenada (secuencia real), mismo patron que DiagProcess.
+ */
+const steps = [
+  {
+    name: 'Escuchar antes de proponer',
+    desc: 'Miramos cómo trabajas hoy y dónde se te van las horas antes de hablar de tecnología.',
+  },
+  {
+    name: 'Una propuesta que cabe en una hoja',
+    desc: 'Qué haríamos primero, por qué y qué queda fuera, con alcance y precio sobre la mesa.',
+  },
+  {
+    name: 'Construir y medir',
+    desc: 'Medimos de dónde partes antes de tocar nada y avanzamos en tramos cortos que puedes seguir.',
+  },
+  {
+    name: 'Entregar con el porqué',
+    desc: 'Te dejamos la solución en marcha y, por escrito, qué decidimos y qué sigue.',
+  },
+]
+---
+
+<section class="diag-section" id="como-trabajamos" aria-labelledby="method-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="method-title" class="display home-title">Cómo trabajamos un proyecto</h2>
+      <p class="home-lede">
+        Siempre en el mismo orden, sea una automatización, un software o una web.
+      </p>
+    </div>
+    <ol class="method__list">
+      {
+        steps.map((s, i) => (
+          <li class="method__item">
+            <span class="method__num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3 class="method__name">{s.name}</h3>
+              <p class="method__desc">{s.desc}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .method__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .method__item {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0 clamp(0.75rem, 2vw, 1.5rem);
+    align-items: baseline;
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .method__num {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .method__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.4rem;
+  }
+  .method__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 56ch;
+  }
+</style>

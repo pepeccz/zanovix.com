@@ -1,0 +1,27 @@
+---
+/**
+ * SobreWho.astro: quienes somos, en hechos. Solo lo que ya decia la antigua
+ * /sobre (equipo pequeno, Malaga, metodo documentado, empresa que empieza).
+ * Sin nombres, biografias, anos ni cifras. Listado plano con hairline.
+ */
+const facts = [
+  'Estamos en Málaga. Trabajamos en persona por Málaga y la Costa del Sol, u online si te viene mejor.',
+  'Somos pocos a propósito: lo justo para hacerlo bien y responder por cada proyecto.',
+  'Documentamos lo que hacemos, para que ningún proyecto dependa de una sola persona.',
+  'Zanovix está empezando y no lo escondemos. Preferimos prometer menos y cumplir lo que decimos.',
+]
+---
+
+<section class="diag-section" aria-labelledby="who-title">
+  <div class="diag-cols">
+    <div class="home-head" data-reveal>
+      <h2 id="who-title" class="display home-title">Una empresa pequeña, de aquí</h2>
+      <p class="home-lede">
+        IA, automatización y software a medida en Málaga.
+      </p>
+    </div>
+    <ul class="diag-list">
+      {facts.map((f) => <li class="diag-item">{f}</li>)}
+    </ul>
+  </div>
+</section>

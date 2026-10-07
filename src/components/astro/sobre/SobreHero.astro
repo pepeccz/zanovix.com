@@ -1,0 +1,53 @@
+---
+/**
+ * SobreHero.astro: cabecera de /sobre. Unico H1 de la pagina.
+ *
+ * La empresa es la protagonista (estrategia v3, §0): sin caras ni nombres.
+ * Primario al diagnostico (paso Entender) y secundario al metodo, en la
+ * misma pagina (#como-trabajamos).
+ */
+import Eyebrow from '../ui/Eyebrow.astro'
+---
+
+<section class="shero" aria-labelledby="shero-title">
+  <Eyebrow class="shero__eyebrow">Sobre Zanovix</Eyebrow>
+  <h1 id="shero-title" class="display shero__title">
+    Quiénes somos: un equipo pequeño de Málaga.
+  </h1>
+  <p class="shero__lede">
+    Ayudamos a las empresas a entender qué pueden hacer con la tecnología y la
+    inteligencia artificial. Después, lo construimos con ellas.
+  </p>
+  <div class="cta-row">
+    <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
+    <a class="cta-ghost" href="#como-trabajamos">
+      Ver cómo trabajamos
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .shero {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x)
+      calc(var(--spacing-section-y) * 0.5);
+  }
+  .shero :global(.shero__eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .shero__title {
+    font-size: var(--text-display);
+    color: var(--color-ink);
+    margin: 0 0 1.5rem;
+    max-width: 18ch;
+  }
+  .shero__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    margin: 0 0 2rem;
+  }
+</style>
