@@ -35,8 +35,8 @@ Use `--no-hooks`: automatic post-edit and Stop hooks add execution/download side
   - Authorization: user-approved `Dale` after the audit recommendations.
   - Observed RED: the existing Impeccable audit found the uppercase home kicker and hero labels, a desktop navigation that animates layout properties, stale `nav--scrolled` rules, and retired v1 video-mask/persistent-flower motion scaffolding. This is a visual-audit correction, so no unit-test RED is invented.
   - Scope: sentence-case contextual copy, static desktop navigation preserving mobile accessibility and route semantics, and removal of proven-dead motion CSS.
-  - Verification: `npm run build` passed; `impeccable detect --json src/` passed with `[]`; source grep found no `nav--scrolled`, collapsed-nav, wordmark, video-mask, or persistent-flower references in the changed runtime surfaces. Desktop (1440×900) and mobile (390×844) browser checks confirmed visible route links, no horizontal overflow, mobile menu focus/escape behavior, and the skip target. Independent verification found the local rendered evidence stale; a fresh-server rendered detector rerun is required and is not yet marked passed.
-  - Commit: pending the single work-unit commit; its identity is reported with delivery to avoid an evidence-only follow-up commit.
+  - Verification: `npm run build` passed; `impeccable detect --json src/` passed with `[]`; source grep found no `nav--scrolled`, collapsed-nav, wordmark, video-mask, or persistent-flower references in the changed runtime surfaces. A clean dev-server restart was required because prior HMR had failed. Fresh rendered detector scans at 1440×900 and 390×844 exited `0` with `[]` and empty stderr; fresh full-page screenshots were visually coherent with no clipping or overflow. Independent terminal verdict: `PASS_WITH_FOLLOWUP`; the only follow-up was this tracker correction.
+  - Commits: implementation `40b6b991c637c3342f4a3ea4f1f41613cff3cbbe`; correction `b3f6c85959b50a1d078c23bd817690dd3afffdd8`.
 
 ## Result
 
