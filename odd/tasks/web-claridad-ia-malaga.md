@@ -29,7 +29,7 @@ Out of scope: Pepe's personal site (pepecabeza.es/.com, later), Revvo, the holdi
 
 - Project copy rules (CLAUDE.md): peninsular Spanish, "tú", no voseo, no em dashes, anti-hype vocabulary, no unattributable numbers, no fabricated social proof.
 - Do not claim "experto" or "líder": authority is shown through trainings, the case and content.
-- The visual canon (card grid vs hairline list) is an open decision; do not touch `global.css` before it is decided.
+- Visual canon is hybrid (decided 2026-10-07): cards only for choosable items, flat hairline layout for narrative. Encode it in DESIGN.md before changing `global.css`.
 
 ## Tasks
 
@@ -60,7 +60,7 @@ Branch: `rework/estrategia-posicionamiento` (base `master` a829c26). Forecast is
 ## Progress
 
 - 2026-10-07: Feature document created.
-- 2026-10-07: T1 done (delegated writer; trigger: 4 non-trivial files). Checks: 0 em dashes in the 4 files; "experto/líder/referente/socio digital" only inside rules or the step-4 definition; DESIGN.md diff limited to description, status note and Do/Don't. Commit: see git log (docs(estrategia): ... Claridad).
+- 2026-10-07: T1 done (delegated writer; trigger: 4 non-trivial files). Checks: 0 em dashes in the 4 files; "experto/líder/referente/socio digital" only inside rules or the step-4 definition; DESIGN.md diff limited to description, status note and Do/Don't. Commit: af0f478.
 - 2026-10-07: User decision: hybrid visual canon (T2).
 
 ## Next step
