@@ -107,7 +107,7 @@ Found uncommitted on 2026-10-08 around 00:21. Neither Claude nor the Codex run f
 
 ### T14. Remove the assistant and rewrite the legal pages (branch `rework/s7-sin-asistente`)
 
-Status: **blocked once, now unblocked.** The first Codex run stopped correctly because `src/components/react/LeadForm.tsx` imports `readContext` and `CompanionContext` from `src/lib/companion/context` (lines ~28–29, used at ~60 and ~80 to prefill the message from the assistant's saved context). Fix: remove that import and the prefill logic from `LeadForm.tsx` (the assistant no longer exists, so there is no context to read). Everything else in the form stays, including the consent checkbox.
+Status: **complete (2026-10-08).** The first Codex run stopped correctly because `src/components/react/LeadForm.tsx` imports `readContext` and `CompanionContext` from `src/lib/companion/context` (lines ~28–29, used at ~60 and ~80 to prefill the message from the assistant's saved context). Fix: remove that import and the prefill logic from `LeadForm.tsx` (the assistant no longer exists, so there is no context to read). Everything else in the form stays, including the consent checkbox.
 
 Scope:
 1. Delete, after proving with `rg` that only the files being deleted (plus `LeadForm.tsx`, fixed above) import them: `src/components/react/Assistant.tsx`, `src/components/react/AutomationSketch.tsx`, `src/lib/assistant/**`, `src/lib/companion/**`, `src/lib/automation/**`, `src/lib/readiness/**`, `src/pages/api/assistant.ts`, `src/pages/api/geo-snapshot.ts`, `src/pages/api/automation-sketch.ts`.
@@ -122,6 +122,33 @@ Scope:
 10. Verify: build; `curl` on `/api/assistant`, `/api/geo-snapshot`, `/api/automation-sketch` returns 404 in preview; `/contacto` form still renders; screenshots of `/privacidad` and `/contacto`.
 11. Commits (suggested): `refactor(web): retira el asistente y sus APIs`, `docs(legal): reescribe privacidad y aviso legal sin el asistente`, `docs(estrategia): retira el asistente de la estrategia y del sistema de diseno`.
 12. Tell the owner to have the new legal text reviewed by their adviser.
+
+#### Resultado T14 (2026-10-08)
+
+- [x] Retirados el asistente global, su dialogo de contacto, sus tres rutas API y las librerias de assistant, companion, automation y readiness. `ContactDialog.tsx` solo atendia el mecanismo `data-open-contact` y el contexto del asistente, por lo que se elimino. Todas las CTA afectadas conservan su `href` como enlaces ordinarios a `/contacto`.
+- [x] `LeadForm` conserva validacion, honeypot, envio, fallback y casilla de consentimiento, sin prefijado ni contexto del asistente. El backend de leads y el correo SMTP ya no aceptan ni incluyen ese contexto.
+- [x] La privacidad describe unicamente el formulario, consentimiento, respuesta, medidas precontractuales cuando proceda y entrega por Gmail SMTP de Google Workspace. No se modifico `aviso-legal` porque no contenia texto de funcionalidad retirada.
+- [x] Documentacion alineada: `PRODUCT.md`, estrategia y `DESIGN.md`; los tokens de diseno no cambiaron.
+
+**Ruta y alcance:** `delegated`; triggers: preparacion para escritura y escritor de multiples ficheros. La superficie se amplio durante la tarea con evidencia de referencias obsoletas para `src/pages/contacto.astro`, `src/pages/api/lead.ts`, `src/lib/email/send.ts` y `src/components/astro/servicios/data/types.ts`. No se tocaron `.atl/skill-registry.md`, `.gitignore`, `package.json` ni `package-lock.json`.
+
+**Excepcion test-first:** cambio de retirada y copy sin prueba determinista RED significativa. Se aplicaron comprobaciones estructurales, build, preview, curl y captura visual.
+
+**Verificacion observada:**
+- `npm run build`: correcto, termina en `[build] Complete!`.
+- Preview local: `/contacto` renderiza `LeadForm` y `lead-consent`; `/api/assistant`, `/api/geo-snapshot` y `/api/automation-sketch` devuelven `404`.
+- Capturas revisadas: `/tmp/t14-privacidad-{1280,390}.png` y `/tmp/t14-contacto-{1280,390}.png`, sin pagina en blanco ni recortes evidentes.
+- `rg` de almacenamientos y analitica: sin resultados. El grep de retirada solo deja referencias intencionales a asistentes de IA como tema de servicio, asistentes humanos de formaciones y la nota de cambio historica.
+- `git diff --check`: correcto.
+
+**Evidencia de commits:**
+- `2b4ce2c` `refactor(web): retira el asistente y sus APIs`
+- `3996946` `docs(legal): reescribe privacidad sin el asistente`
+- Conteo T14 antes del cierre documental: `+91/-6278` lineas, 6369 cambios.
+
+**Revision del propietario:** confirmar el plazo concreto de conservacion, los datos del alojamiento y registros de servidor, y los detalles contractuales del tratamiento por Google Workspace/Gmail SMTP con su asesor.
+
+**Siguiente tarea:** T15, piloto visual de la portada con scroll nativo.
 
 ### T15. Home visual pilot (storyscroll), branch based on the T14 branch
 

@@ -1,11 +1,11 @@
 # Estrategia de mensaje: zanovix.com
 
 > Documento fundacional y fuente única de verdad del mensaje. Todo lo demás
-> (estructura, copy fino, diseño, SEO/GEO, asistente IA, formaciones, tienda) se
+> (estructura, copy fino, diseño, SEO/GEO, formaciones, tienda) se
 > deriva de aquí. Si una página de la web no sirve a un paso del camino del cliente
 > (§2), sobra.
 >
-> Estado: **REESCRITO (2026-10-07)**, versión 3. Sustituye a la versión del
+> Estado: **REESCRITO (2026-10-07)**, versión 3. Actualizado el 2026-10-08 para retirar el asistente del sitio y concentrar la captación en `/contacto`. Sustituye a la versión del
 > 2026-09-06 ("Constructor", tres patas), que a su vez sustituyó al cimiento del
 > 2026-06-17 ("Puente").
 >
@@ -94,8 +94,8 @@ munición para el **comprador económico**.
 
 | Modo | Qué hace | Paso donde entra (§2) |
 |------|----------|-----------------------|
-| **Asistente a una formación** | Se inscribe gratis para aprender; es la entrada de arriba del embudo | Aprender |
-| **Lead a proyecto** | Formulario o asistente, conversación, propuesta | Entender o Construir |
+| **Inscrito en una formación** | Se inscribe gratis para aprender; es la entrada de arriba del embudo | Aprender |
+| **Lead a proyecto** | Formulario de contacto, conversación, propuesta | Entender o Construir |
 | **Autoservicio** | Compra directa en la tienda de un servicio con alcance y precio cerrados | Entender o Construir |
 | **Escalera** | Compra pequeña primero, proyecto después, cuota mensual al final | Todo el camino |
 
@@ -201,9 +201,7 @@ La autoridad se **demuestra**, no se declara.
    calendario.
 3. **El método.** Proceso productizado y repetible: munición para el comprador
    económico.
-4. **El asistente IA, la prueba viviente.** El propio sitio corre un asistente que
-   acompaña y precalifica. El comprador experimenta el producto mientras decide.
-5. **La tienda, prueba de alcance.** Publicar precio y alcance cerrados es en sí mismo
+4. **La tienda, prueba de alcance.** Publicar precio y alcance cerrados es en sí mismo
    una señal de que se sabe lo que cuesta hacer el trabajo.
 
 ### Reglas de honestidad sobre datos (no negociables)
@@ -302,8 +300,7 @@ Cada página sirve a un paso del camino (§2) o lo apoya. Si no, sobra.
 | **Casos** | Apoya Entender y Construir | SmartCatering con capturas fechadas y, cuando exista, datos de Search Console | Económico |
 | **Tienda** | Apoya Entender y Construir | Servicios con alcance y precio cerrados: entrada de bajo riesgo | Económico |
 | **Sobre** | Apoya todos | Quién es Zanovix como empresa, en Málaga, y cómo trabaja (método) | Ambos |
-| **Contacto** | Apoya todos | Cierre y handoff al asistente | Ambos |
-| **Asistente IA** | Capa transversal | Precalifica en vivo y orienta al paso que toca | Ambos |
+| **Contacto** | Apoya todos | Cierre y conversación sobre la solicitud | Ambos |
 
 **Cambio estructural respecto a la versión anterior:** la web deja de ordenarse por
 síntomas y patas y pasa a ordenarse por el camino del cliente. Formaciones y
@@ -335,7 +332,7 @@ Se hornea desde el día 1, pero amplifica el mensaje; no lo reemplaza.
 | Caso SmartCatering sin datos de Search Console | ⏳ **En curso**: permiso concedido (2026-09-06) y capturas de IA fechadas (2026-07-16). Bloqueado únicamente por el export de Google Search Console, que debe aportar Zanovix |
 | Formaciones sin calendario ni contenido | ⏳ **Abierta**: planificadas desde finales de 2026; no hay fechas, temas ni lugar cerrados |
 | Canon visual sin decidir | ⏳ **Abierta**: rejilla de tarjetas (referencia aspiracional) frente a listado con hairline (`DESIGN.md` vigente). Se decide antes de tocar `global.css` |
-| Stack del asistente sin empaquetar | ⏳ **Abierta**: el asistente se muestra como visión y demo, no se vende como servicio cerrado hasta empaquetarlo |
+| Captación unificada | ✅ **Resuelta (2026-10-08)**: un único formulario de contacto en `/contacto` |
 | Tienda sin infraestructura en `master` | ⏳ **Abierta**: no existe ruta, catálogo, pasarela ni checkout en la rama principal |
 
 ---

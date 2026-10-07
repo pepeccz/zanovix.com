@@ -27,13 +27,13 @@ claridad y un resultado, no una tecnología.
 sensibles y entran por la claridad normativa (RGPD y AI Act). El resto de sectores
 sigue siendo bienvenido.
 
-**Entrada de arriba del embudo:** el **asistente a una formación** gratuita
+**Entrada de arriba del embudo:** la **inscripción a una formación** gratuita
 (presencial en Málaga u online). Todavía no compra: aprende, deja su contacto y conoce
 a Zanovix. Es el primer paso del camino.
 
 **Tres modos de compra** (la web debe servir a los tres sin que compitan):
 
-- **Lead a proyecto:** el camino clásico. Formulario o asistente, conversación, propuesta.
+- **Lead a proyecto:** el camino clásico. Formulario de contacto, conversación, propuesta.
 - **Autoservicio:** compra directa de un servicio productizado en la tienda, sin hablar
   con nadie. Alcance y precio cerrados.
 - **Escalera:** compra pequeña primero, proyecto a medida después y cuota mensual al
@@ -77,13 +77,12 @@ Dolores que la web nombra (el primero abre la puerta):
 | "Mi equipo hace a mano lo que ya no hace falta hacer a mano" | Construir: automatización |
 | "Mis herramientas se han quedado cortas" | Construir: desarrollo de software y migraciones |
 
-El diferencial en vivo sigue siendo el asistente IA, que acompaña al visitante, le da
-valor primero (mini-diagnóstico) y precalifica (sector, dolor, urgencia, presupuesto,
-poder de decisión) mientras su propio uso **demuestra el producto**.
+La web concentra la captación en un único camino: el formulario de `/contacto`.
+La claridad del mensaje, los servicios explicados y la conversación posterior hacen el
+trabajo de orientar cada solicitud sin crear rutas paralelas.
 
-Éxito = contactos captados en formaciones, leads precualificados que llegan ya
-"educados" sobre el problema y con munición para justificar la inversión, ventas
-directas de tienda y clientes que pasan a cuota mensual.
+Éxito = contactos captados en formaciones, solicitudes de proyecto que llegan con un
+caso explicado, ventas directas de tienda y clientes que pasan a cuota mensual.
 
 Fuente de verdad del mensaje: `docs/estrategia/01-estrategia-mensaje.md`.
 
@@ -130,8 +129,9 @@ quedan fuera por incompatibles con la voz anti-hype.
 
 ## Design Principles
 
-1. **El medio es el mensaje.** La propia web demuestra lo que vendemos: el asistente IA
-   precalifica en vivo. Practicamos lo que predicamos; no lo contamos, se experimenta.
+1. **El medio es el mensaje.** La propia web demuestra lo que vendemos con información
+   clara, servicios explicados y un contacto directo. Practicamos la claridad que
+   proponemos; no añadimos una capa que compita con ella.
 2. **Honestidad sobre humo.** Nada de promesas grandilocuentes ni números prestados. Si
    algo es hipótesis o está en progreso, se dice. La honestidad ES el diferenciador en
    un sector saturado de vendedores de motos. En concreto, quedan prohibidos: cifras sin

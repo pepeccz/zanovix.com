@@ -86,18 +86,16 @@ components:
 > generosos, mientras este sistema declara plano absoluto, sin box-shadow, y el
 > listado con hairline como patron preferido frente al card-grid (§5, §7). Cambiar eso
 > es un cambio de canon deliberado, no una excepcion puntual: se decide y se documenta
-> antes de tocar `global.css`. Nota de nomenclatura: el componente es `Assistant.tsx`,
-> pero `src/lib/companion/*` conserva el nombre antiguo en codigo.
+> antes de tocar `global.css`.
 
 ## 1. Overview
 
 **Mundo visual: "Herramienta honesta calida"**
 
-Zanovix se siente como abrir un asistente competente y tranquilo, no como un
-folleto. El asistente que piensa en voz alta (Assistant) es el heroe de la home y
-una capa transversal del sitio: el medio es el mensaje (principio nº1). Precision
-de Linear pero calida, en la familia de Raycast y un Vercel humano. El monospace
-se usa FUNCIONALMENTE, porque es una herramienta real, no como eyebrow decorativo.
+Zanovix se siente como una herramienta competente y tranquila, no como un
+folleto. La claridad de la informacion y el contacto directo sostienen el recorrido.
+Precision de Linear pero calida, en la familia de Raycast y un Vercel humano. El
+monospace se usa FUNCIONALMENTE, porque es una herramienta real, no como eyebrow decorativo.
 
 El sistema rechaza dos errores de la categoria y, ademas, un tercero que la v1
 cometio: el lane "editorial-typographic" (display serif italico + etiquetas mono +
@@ -122,7 +120,7 @@ sin reveals palabra a palabra. `prefers-reduced-motion` salta siempre al estado 
 
 Paleta "restrained/committed" en OKLCH. El tinte de los neutros apunta al hue de
 marca (~165), no a warmth-por-defecto. Se anade un verde profundo "drenched"
-(forest / forest-deep) para el Assistant y las superficies de prueba.
+(forest / forest-deep) para superficies de contraste deliberado.
 
 ### Neutros (sobre claro)
 - **paper** `oklch(0.976 0.005 165)`: superficie base. Off-white calmo tintado al verde, NO crema. Sustituye al antiguo `#F4F1EA`.
@@ -130,14 +128,14 @@ marca (~165), no a warmth-por-defecto. Se anade un verde profundo "drenched"
 - **ink** `#1F2A26`: texto principal. Verde muy oscuro, no negro.
 
 ### Drenched (superficies oscuras)
-- **forest** `oklch(0.245 0.030 165)`: panel drenched (el Assistant vive aqui).
+- **forest** `oklch(0.245 0.030 165)`: panel drenched de contraste.
 - **forest-deep** `oklch(0.205 0.026 165)`: drenched mas profundo (inputs, contraste interno).
 - **night** `#14201B`: reservado para dark mode futuro. No usar en produccion.
 
 ### Acento
 - **teal** `#3BAA8C`: acento decorativo / texto grande. **NO sirve para texto de cuerpo** (2.55:1 sobre paper). Usar con disciplina; su rareza es su fuerza.
 - **teal-deep** `#2A8A70`: variante para texto de acento que necesita AA sobre claro.
-- **teal-bright** `oklch(0.80 0.130 170)`: acento sobre superficies oscuras (forest), focos, CTA del Assistant.
+- **teal-bright** `oklch(0.80 0.130 170)`: acento sobre superficies oscuras (forest), focos y CTA sobre oscuro.
 
 ### Tintas con jerarquia (medidas sobre el nuevo paper)
 Sobre `paper` (oklch 0.976) el minimo teorico para AA 4.5:1 es ~84% alpha. Por eso
@@ -175,7 +173,7 @@ metadatos). El objetivo es que el sitio "hable" el mismo idioma que el logo. Tok
 League Spartan NO va en el cuerpo: es display geometrico y cansa en bloques largos.
 **Mono tecnico:** JetBrains Mono SOLO en contextos genuinamente tecnicos: lecturas
 numericas (contadores, numeros de paso), mailto mostrado como dato, labels de
-formulario y UI del asistente/simuladores. No es eyebrow-disfraz.
+formulario. No es eyebrow-disfraz.
 
 **Fuentes retiradas:** Cormorant Garamond, Newsreader e Inter quedan fuera del sistema;
 eran el lane editorial-IA que el rediseno abandona. JetBrains Mono se mantiene porque
@@ -215,7 +213,7 @@ titulares, el nav y las etiquetas la usan para que el sitio hable el idioma del 
 League Spartan NO va en el cuerpo (es display: cansa en lectura larga).
 
 **La Regla del Mono Funcional.** El monospace marca dato tecnico real (lecturas
-numericas, mailto, labels de formulario, UI del asistente/simuladores), nunca un
+numericas, mailto, labels de formulario), nunca un
 eyebrow decorativo encima de cada seccion. Mono como disfraz de "tecnico" es un tell de IA.
 
 **La Regla de la Escala Fluid.** Todos los tamanos son clamp(). Sin breakpoints fijos.
@@ -238,17 +236,6 @@ prohibido. (Excepcion deliberada: el subrayado teal del mailto, 2px, como acento
 
 ## 5. Components
 
-### Assistant (asistente transparente): eje del sistema
-Isla React (`src/components/react/Assistant.tsx`). Panel drenched (forest) donde el
-visitante cuenta que hace su empresa y el asistente MUESTRA lo que infiere (sector,
-dolor, urgencia) de forma editable. La transparencia es la demo de "IA aplicada con
-honestidad". v1 = inferencia determinista por reglas, sin red ni LLM. v2 (fuera de
-alcance) = swap del motor de inferencia tras un contrato estable (`Inferencer`), sin
-reescribir la superficie. Dos formas por prop `variant`: `hero` (home, panel completo)
-y `dock` (resto, forma reducida persistente). Contexto entre paginas via sessionStorage
-(`zx.companion.v1`), escrito solo tras accion del visitante. Degradacion: sin JS el
-contacto normal (hola@zanovix.com) sigue disponible. A11y: input etiquetado, aria-live,
-teclado completo, reduced-motion salta al estado final.
 
 ### Container
 Dos anchuras maximas: `narrow` (720px) para texto largo, `wide` (1180px) para layouts
@@ -264,7 +251,7 @@ de "tarjetas iguales con icono + titulo + texto repetidas".
 
 ### Eyebrow / etiqueta mono
 JetBrains Mono, uppercase, `--text-eyebrow`. Solo donde es etiqueta FUNCIONAL real (p.
-ej. estado del asistente). Prohibido como scaffolding encima de cada seccion.
+ej. estado de un formulario). Prohibido como scaffolding encima de cada seccion.
 
 ### Navegacion (header sticky)
 Z-index 50. Estado scroll (`nav--scrolled`) via IntersectionObserver inline. Paginas sin
@@ -273,8 +260,7 @@ hero entran directamente en estado scrolled. Menu movil: overlay full-screen acc
 
 ### Botones / CTA
 No hay un Button formal de sistema sobre claro: los CTA son enlaces con tipografia de
-cuerpo o el mailto con subrayado teal. El Assistant SI tiene CTA solidos (teal-bright
-sobre forest) por ser una herramienta. No inventar botones con sombra sobre paper.
+cuerpo o el mailto con subrayado teal. No inventar botones con sombra sobre paper.
 
 ## 6. Motion
 
@@ -300,7 +286,7 @@ sobre forest) por ser una herramienta. No inventar botones con sombra sobre pape
 - **Do** usar `paper` (oklch 0.976 0.005 165) como fondo base. Nunca `#FFFFFF` ni el viejo crema `#F4F1EA` como fondo de pagina.
 - **Do** llevar los titulares, el nav y las etiquetas en League Spartan (la tipo del logo); el cuerpo en Hanken Grotesk; el mono solo para dato tecnico real.
 - **Do** medir contraste: teal NO en texto de cuerpo; tintas ink-* en 85-88% sobre el nuevo paper.
-- **Do** usar forest/forest-deep para el Assistant y superficies de prueba drenched.
+- **Do** reservar forest/forest-deep para superficies de contraste deliberado.
 - **Do** preferir listados con hairline a card-grids repetidos.
 - **Do** mantener el motion calmado (Lenis + Reveal) y reduced-motion siempre.
 - **Do** preservar la distincion logo SVG real (identidad) vs cualquier mark de animacion.
