@@ -125,7 +125,7 @@ Scope:
 
 #### Resultado T14 (2026-10-08)
 
-- [x] Retirados el asistente global, su dialogo de contacto, sus tres rutas API y las librerias de assistant, companion, automation y readiness. `ContactDialog.tsx` solo atendia el mecanismo `data-open-contact` y el contexto del asistente, por lo que se elimino. Todas las CTA afectadas conservan su `href` como enlaces ordinarios a `/contacto`.
+- [x] Retirados el asistente global, su dialogo de contacto, sus tres rutas API y las librerias de assistant, companion, automation y readiness. `ContactDialog.tsx` solo atendia el mecanismo `data-open-contact` y el contexto del asistente, por lo que se elimino. Todas las CTA afectadas se convirtieron en enlaces ordinarios que conservan su `href` original, incluido `/diagnostico` en la pagina 404 y `/contacto` en los cierres de captacion.
 - [x] `LeadForm` conserva validacion, honeypot, envio, fallback y casilla de consentimiento, sin prefijado ni contexto del asistente. El backend de leads y el correo SMTP ya no aceptan ni incluyen ese contexto.
 - [x] La privacidad describe unicamente el formulario, consentimiento, respuesta, medidas precontractuales cuando proceda y entrega por Gmail SMTP de Google Workspace. No se modifico `aviso-legal` porque no contenia texto de funcionalidad retirada.
 - [x] Documentacion alineada: `PRODUCT.md`, estrategia y `DESIGN.md`; los tokens de diseno no cambiaron.
@@ -138,13 +138,16 @@ Scope:
 - `npm run build`: correcto, termina en `[build] Complete!`.
 - Preview local: `/contacto` renderiza `LeadForm` y `lead-consent`; `/api/assistant`, `/api/geo-snapshot` y `/api/automation-sketch` devuelven `404`.
 - Capturas revisadas: `/tmp/t14-privacidad-{1280,390}.png` y `/tmp/t14-contacto-{1280,390}.png`, sin pagina en blanco ni recortes evidentes.
-- `rg` de almacenamientos y analitica: sin resultados. El grep de retirada solo deja referencias intencionales a asistentes de IA como tema de servicio, asistentes humanos de formaciones y la nota de cambio historica.
+- `rg` de almacenamientos y analitica: sin usos de implementacion en `src`. La divulgacion de privacidad menciona esos conceptos intencionadamente. El grep de retirada solo deja referencias intencionales a asistentes de IA como tema de servicio, asistentes humanos de formaciones y la nota de cambio historica.
 - `git diff --check`: correcto.
 
 **Evidencia de commits:**
 - `2b4ce2c` `refactor(web): retira el asistente y sus APIs`
 - `3996946` `docs(legal): reescribe privacidad sin el asistente`
+- `1abd77b` `docs(estrategia): retira el asistente del sistema`
 - Conteo T14 antes del cierre documental: `+91/-6278` lineas, 6369 cambios.
+
+**Verificacion independiente:** `PASS_WITH_FOLLOWUP`. `.codegraph/` se genero durante T14 fuera de la superficie autorizada, permanece sin seguimiento y requiere disposicion del propietario.
 
 **Revision del propietario:** confirmar el plazo concreto de conservacion, los datos del alojamiento y registros de servidor, y los detalles contractuales del tratamiento por Google Workspace/Gmail SMTP con su asesor.
 
