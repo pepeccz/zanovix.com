@@ -1,12 +1,24 @@
 ---
 /**
- * HomeHero.astro: portada: el titular de "Claridad" y las dos puertas.
+ * HomeHero.astro: portada: el titular de "Claridad", las dos puertas y la
+ * imagen de ambiente.
  *
- * Unico H1 de la pagina. Sin escena ni demo: el impacto lo pone la tipografia
- * y el aire. CTA primario al diagnostico (paso Entender), secundario a
- * contacto. Enlaces normales: funcionan sin JS.
+ * Unico H1 de la pagina. CTA primario al diagnostico (paso Entender),
+ * secundario a contacto. Enlaces normales: funcionan sin JS.
+ *
+ * La imagen es una escena de ambiente generada con IA (sin personas, sin
+ * pantalla con datos). Se declara como tal en el alt y en una nota visible:
+ * nunca se presenta como "nuestra oficina". Se sirve en AVIF/WebP con srcset
+ * y carga prioritaria porque esta por encima del pliegue.
  */
 import Eyebrow from '../ui/Eyebrow.astro'
+
+const heroWidths = [640, 960, 1280, 1536]
+const heroSrcset = (format: 'avif' | 'webp') =>
+  heroWidths
+    .map((w) => `/images/home/hero-escritorio-malaga-${w}.${format} ${w}w`)
+    .join(', ')
+const heroSizes = '(min-width: 64rem) 50vw, 100vw'
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -28,6 +40,22 @@ import Eyebrow from '../ui/Eyebrow.astro'
     </div>
     <p class="hero__sign">IA, automatización y software a medida en Málaga.</p>
   </div>
+
+  <figure class="hero__media">
+    <picture>
+      <source type="image/avif" srcset={heroSrcset('avif')} sizes={heroSizes} />
+      <source type="image/webp" srcset={heroSrcset('webp')} sizes={heroSizes} />
+      <img
+        src="/images/home/hero-escritorio-malaga-1280.webp"
+        width="1536"
+        height="1024"
+        alt="Escritorio de piedra con un portátil, una taza verde y una planta, junto a una ventana con vistas a Málaga. Imagen generada con IA."
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <figcaption class="hero__caption">Imagen generada con IA.</figcaption>
+  </figure>
 </section>
 
 <style>
@@ -36,6 +64,14 @@ import Eyebrow from '../ui/Eyebrow.astro'
     margin: 0 auto;
     padding: var(--spacing-hero-y) var(--spacing-section-x)
       calc(var(--spacing-section-y) * 0.75);
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
   }
   .hero__inner {
     max-width: 62rem;
@@ -68,5 +104,20 @@ import Eyebrow from '../ui/Eyebrow.astro'
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-rule);
     max-width: 50ch;
+  }
+  .hero__media {
+    margin: 0;
+  }
+  .hero__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .hero__caption {
+    margin-top: 0.625rem;
+    font-size: var(--text-eyebrow);
+    color: var(--ink-mute-strong);
   }
 </style>
