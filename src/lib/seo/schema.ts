@@ -17,7 +17,7 @@ export const ORGANIZATION = {
   name: 'Zanovix',
   url: 'https://zanovix.com',
   logo: 'https://zanovix.com/apple-touch-icon.png',
-  description: 'IA aplicada a la pyme con ingenieria pausada. Desde Malaga.',
+  description: 'Claridad en tecnología e inteligencia artificial para las empresas de Málaga: IA, automatización y software a medida, con ingeniería pausada.',
   email: 'info@zanovix.com',
   telephone: '+34684765696',
   address: {
