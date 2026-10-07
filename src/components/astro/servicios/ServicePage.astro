@@ -1,0 +1,292 @@
+---
+/**
+ * ServicePage.astro: plantilla compartida de las paginas de servicio, paso 3
+ * del camino del cliente (Construir), en el posicionamiento "Claridad en IA
+ * para las empresas de Malaga" (docs/estrategia/01-estrategia-mensaje.md).
+ *
+ * Cada pagina (/servicios/<slug>) solo pasa sus datos (servicios/data/*.ts).
+ * Orden: migas → hero (unico H1) → ¿Te suena? → Que construimos → Como lo
+ * hacemos → preguntas frecuentes → cierre. Canon plano: hairlines, sin
+ * tarjetas, sin sombras, sin demos ni diagramas.
+ *
+ * CTA principal: /diagnostico (enlace normal, la pagina del diagnostico lo
+ * explica). Secundario: /contacto con [data-open-contact], el mismo mecanismo
+ * que /diagnostico (abre el asistente de contacto; sin JS, navega).
+ *
+ * SEO: JSON-LD Service (area servida Malaga y Costa del Sol, sin offers ni
+ * precio), FAQPage con el mismo texto que el bloque visible y BreadcrumbList.
+ */
+import PageLayout from '../../../layouts/PageLayout.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import HomeFaq from '../home/HomeFaq.astro'
+import {
+  LOCAL_AREA_SERVED,
+  breadcrumbList,
+  faqPage,
+  service,
+} from '../../../lib/seo/schema'
+import type { ServicePageData } from './data/types'
+
+interface Props {
+  data: ServicePageData
+}
+
+const { data } = Astro.props
+const url = `https://zanovix.com/servicios/${data.slug}`
+
+/* Metodo de entrega comun a cualquier proyecto, resumido de /sobre
+ * ("Como trabajamos un proyecto"). Alli esta entero; aqui solo tres pasos. */
+const steps = [
+  {
+    name: 'Escuchamos antes de proponer',
+    desc: 'Miramos cómo trabajáis hoy y qué necesitas, a partir del diagnóstico o de lo que nos cuentes.',
+  },
+  {
+    name: 'Propuesta con precio cerrado',
+    desc: 'Qué haríamos primero, por qué y qué queda fuera, con el alcance y el precio sobre la mesa antes de empezar.',
+  },
+  {
+    name: 'Construimos por tramos',
+    desc: 'Empezamos por la pieza que más te duele y la usas de verdad antes de seguir. Lo que construimos se queda contigo y se puede explicar.',
+  },
+]
+
+const jsonLd = [
+  service({
+    id: `${url}#service`,
+    name: data.schema.name,
+    serviceType: data.schema.serviceType,
+    url,
+    description: data.schema.description,
+    areaServed: LOCAL_AREA_SERVED,
+  }),
+  faqPage(data.faq),
+  breadcrumbList([
+    { name: 'Inicio', url: 'https://zanovix.com/' },
+    { name: 'Servicios', url: 'https://zanovix.com/servicios' },
+    { name: data.shortName, url },
+  ]),
+]
+---
+
+<PageLayout
+  title={data.seo.title}
+  description={data.seo.description}
+  page="servicios"
+  jsonLd={jsonLd}
+>
+  <section class="shero" aria-labelledby="shero-title">
+    <nav class="shero__crumbs" aria-label="Migas de pan">
+      <a href="/servicios">Servicios</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{data.shortName}</span>
+    </nav>
+    <Eyebrow class="shero__eyebrow">Paso 3: construir</Eyebrow>
+    <h1 id="shero-title" class="display shero__title">{data.hero.title}</h1>
+    <p class="shero__lede">{data.hero.lede}</p>
+    <div class="cta-row">
+      <a class="cta-primary" href="/diagnostico">Empieza por el diagnóstico</a>
+      <a
+        class="cta-ghost"
+        href="/contacto"
+        data-open-contact
+        data-contact-origin={data.contactOrigin}
+      >
+        Cuéntanos tu caso
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="diag-section" aria-labelledby="fit-title">
+    <div class="diag-cols">
+      <div class="home-head" data-reveal>
+        <h2 id="fit-title" class="display home-title">¿Te suena?</h2>
+        <p class="home-lede">
+          Si te reconoces en alguna de estas situaciones, esto es para ti.
+        </p>
+      </div>
+      <ul class="diag-list">
+        {data.situations.map((s) => <li class="diag-item">{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="diag-section" aria-labelledby="build-title">
+    <div class="diag-cols">
+      <div class="home-head" data-reveal>
+        <h2 id="build-title" class="display home-title">Qué construimos</h2>
+        <p class="home-lede">{data.build.lede}</p>
+      </div>
+      <div>
+        <ul class="sbuild__list">
+          {
+            data.build.items.map((item) => (
+              <li class="sbuild__item">
+                <h3 class="sbuild__name">{item.name}</h3>
+                <p class="sbuild__desc">{item.desc}</p>
+              </li>
+            ))
+          }
+        </ul>
+        {data.build.note && <p class="diag-note">{data.build.note}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="diag-section" aria-labelledby="how-title">
+    <div class="diag-cols">
+      <div class="home-head" data-reveal>
+        <h2 id="how-title" class="display home-title">Cómo lo hacemos</h2>
+        <p class="home-lede">
+          Siempre en el mismo orden, sea una web, una automatización o un
+          software.
+        </p>
+      </div>
+      <div>
+        <ol class="sbuild__list">
+          {
+            steps.map((s, i) => (
+              <li class="sbuild__item sbuild__item--step">
+                <span class="sbuild__num" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="sbuild__name">{s.name}</h3>
+                  <p class="sbuild__desc">{s.desc}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="diag-note">
+          <a class="home-link" href="/sobre#como-trabajamos">
+            Ver cómo trabajamos un proyecto
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <HomeFaq items={data.faq} />
+
+  <section class="sfinal" aria-labelledby="sfinal-title">
+    <div class="sfinal__inner">
+      <h2 id="sfinal-title" class="display home-title">{data.finalCta.title}</h2>
+      <p class="home-lede sfinal__lede">
+        {data.finalCta.lede} Y cuando esté funcionando, podemos acompañarte con
+        una cuota mensual para que siga funcionando y mejore.
+      </p>
+      <div class="cta-row">
+        <a class="cta-primary" href="/diagnostico">Empieza por el diagnóstico</a>
+        <a
+          class="cta-ghost"
+          href="/contacto"
+          data-open-contact
+          data-contact-origin={data.contactOrigin}
+        >
+          Cuéntanos tu caso
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <p class="cta-fallback">
+        Si lo prefieres, escríbenos a
+        <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
+      </p>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .shero {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x)
+      calc(var(--spacing-section-y) * 0.5);
+  }
+  .shero__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.75rem;
+    font-size: var(--text-body);
+    color: var(--ink-mute-strong);
+  }
+  .shero__crumbs a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal-deep);
+    text-underline-offset: 0.25em;
+  }
+  .shero__crumbs a:hover {
+    text-decoration-color: var(--color-ink);
+  }
+  .shero :global(.shero__eyebrow) {
+    margin: 0 0 1.25rem;
+  }
+  .shero__title {
+    font-size: var(--text-display);
+    color: var(--color-ink);
+    margin: 0 0 1.5rem;
+    max-width: 22ch;
+  }
+  .shero__lede {
+    font-size: var(--text-lede);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 54ch;
+    margin: 0 0 2rem;
+  }
+
+  .sbuild__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .sbuild__item {
+    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  .sbuild__item--step {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    gap: 0 clamp(0.75rem, 2vw, 1.5rem);
+    align-items: baseline;
+  }
+  .sbuild__num {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-teal-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .sbuild__name {
+    font-family: var(--font-display);
+    font-weight: 540;
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0 0 0.4rem;
+  }
+  .sbuild__desc {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 56ch;
+  }
+
+  .sfinal {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-section-y) var(--spacing-section-x) 0;
+  }
+  .sfinal__inner {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--color-rule-strong);
+  }
+  .sfinal__lede {
+    margin-bottom: 2rem;
+  }
+</style>
