@@ -268,6 +268,8 @@ Scope:
 - El HTML servido sin JavaScript mantiene el orden hero, fotografia con caption y pains. La fotografia conserva las ocho variantes AVIF/WebP y no se anadio ningun `IntersectionObserver` ni animacion de propiedades de layout.
 - El orden DOM sigue copy, CTA, fotografia y pains. La fotografia no crea un destino de foco, por lo que el tabulado conserva el orden de enlaces legible.
 
+**Commit de implementacion:** `f4130e3` `feat(home): acompana la apertura con la fotografia`.
+
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 
 ### Then (unordered backlog)
