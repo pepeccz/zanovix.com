@@ -236,6 +236,7 @@ Scope:
 - Work-unit commit: `4c8e5ad` `feat(home): aclara el recorrido de decisión`.
 - Parent visual readback: desktop full page and mobile 390×844 confirm the simplified hero, readable path, context-before-diagram ordering, explicit selector state, process-proof block, stronger FAQ affordances and reduced dead space. A normal mobile scroll also confirms the reveal content appears in sequence.
 - Risk assessment for `4ba6f5c..4c8e5ad`: `medium`, `review_due=false`, reason `under_budget`. Receipt-driven review remains disabled, so ordinary verification applies.
+- Owner follow-up: restored the original AI-generated Málaga desk photograph in the hero while retaining the T19 copy and CTA hierarchy. The responsive AVIF/WebP variants, factual alt text and visible AI caption remain intact. Commit `cb4f43c` `feat(home): recupera la imagen ambiental del hero`; independent verification passed build, diff check, Impeccable `[]`, asset checks and 1440×900/390×844 visual inspection.
 
 ### Then (unordered backlog)
 
