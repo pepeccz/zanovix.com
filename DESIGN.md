@@ -279,7 +279,7 @@ cuerpo o el mailto con subrayado teal. No inventar botones con sombra sobre pape
 - **Reveals** sobrios via la isla `Reveal` (IntersectionObserver puro, 0KB de lib):
   enhance de contenido ya visible, nunca gate de visibilidad.
 - **Curva** expo-out `cubic-bezier(0.16, 1, 0.3, 1)`, duraciones 180-600ms.
-- **Sticky visual de pasos:** se permite junto a pasos HTML que cambian mientras el scroll sigue siendo nativo. No fija el documento, no usa pins de 200vh y en movil se muestra antes de la lista sin `sticky`. La mejora via IntersectionObserver siempre deja el estado final completo con reduced motion o sin JavaScript.
+- **Sticky visual de pasos:** se permite junto a pasos HTML que cambian mientras el scroll sigue siendo nativo. No fija el documento, no usa pins de 200vh y en movil se muestra antes de la lista sin `sticky`. IntersectionObserver solo resalta el paso activo como mejora progresiva: sin JavaScript, texto y diagrama siguen completos y legibles; con JavaScript y reduced motion se inicializa el estado final resaltado.
 - **Prohibido** (derogado de la v1): scroll secuestrado, pins de 200vh, reveals
   palabra a palabra, mascaras de scroll-jacking, contadores con numeros no atribuibles.
 - **reduced-motion** elimina la capa de motion: estado final directo, sin alternativa

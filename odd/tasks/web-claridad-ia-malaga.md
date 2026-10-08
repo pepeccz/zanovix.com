@@ -176,7 +176,7 @@ Scope:
 
 **Outcome T15**
 
-- The home now leads with a code-native input, criterion, output SVG instead of the generated-office image. Pains use four icon-led phrases; the path keeps HTML text beside a sticky SVG enhancement that resolves to its complete final state without JavaScript or with reduced motion.
+- The home now leads with a code-native input, criterion, output SVG instead of the generated-office image. Pains use four icon-led phrases; the path keeps its HTML text and diagram complete and readable without JavaScript. Active highlighting is a progressive enhancement; with JavaScript and reduced motion it initializes in the final highlighted state.
 - The only active interaction is the accessible sensitive-data selector. It exposes button state, a live status result, text plus an icon for green, amber, red guidance, the required legal caution, and a `/diagnostico` link.
 - FAQ content and its JSON-LD source remain unchanged: seven visible items and one H1. The navigation and skip link remain ordinary semantic links.
 
@@ -185,17 +185,19 @@ Scope:
 - `npm run build`: passed, ending in `[build] Complete!`.
 - `git diff --check` on the authorized paths: passed.
 - Impeccable detector: passed with `[]` after documenting the three semantic status colors in `DESIGN.md`.
-- Chromium: 1440x900 and 390x844 rendered cleanly; full-page captures at `/tmp/t15-home-1440.png` and `/tmp/t15-home-390.png` show no clipping or horizontal overflow. Desktop keeps the path diagram sticky; mobile places it above the list without sticky positioning.
-- DOM and keyboard: one H1, seven FAQ items, FAQPage JSON-LD, skip target, nav links, `aria-pressed` selector state, `role=status`, and FAQ disclosure all verified. Reduced-motion capture and no-JavaScript source readback preserve complete content.
+- Chromium: 1440x900 and 390x844 rendered cleanly. The correction captures are viewport-only hero evidence at `/tmp/t15-correction-1440.png` and `/tmp/t15-correction-390.png`, proving hero hierarchy and contrast at those viewports, not lower-section heading spacing. Source and layout inspection confirm each heading retains its direct section spacing after label removal; desktop keeps the path diagram sticky and mobile places it above the list without sticky positioning.
+- DOM and keyboard: one H1, seven FAQ items, FAQPage JSON-LD, skip target, nav links, `aria-pressed` selector state, `role=status`, and FAQ disclosure all verified. No-JavaScript source readback keeps path text and diagram content complete and readable; active highlighting remains JavaScript-only. With JavaScript and reduced motion, the path initializes in its final highlighted state.
 - Source guardrails: no new runtime dependency, no scroll hijacking, no 200vh pin, and no forbidden positioning claims in the authorized implementation.
 - Independent verification found an accented `/diagnóstico` href in the Entender CTA. Corrected it to the existing `/diagnostico` route; an exact scan of the current home found no other accented internal paths.
 - Fresh clean-server rendered detector found primary findings at 1440x900 and 390x844: editorial section labels and low-contrast informative hero SVG text. The correction removes the labels, replaces the hero artifact gradient with a solid surface, and uses a solid ink foreground for informative SVG text.
-- Final clean-server rendered detector: PASS at 1440x900 and 390x844, both `[]` and exit 0. The source detector also returns `[]`; screenshots `/tmp/t15-correction-1440.png` and `/tmp/t15-correction-390.png` confirm spacing remains clear after removing the labels.
+- Final clean-server rendered detector: PASS at 1440x900 and 390x844, both `[]` and exit 0. The source detector also returns `[]`. Independent verification corrected the final evidence record: the viewport-only screenshots prove hero hierarchy and contrast, while lower-section heading spacing is supported by source and layout inspection.
 
 **Commit evidence**
 
 - `c1d53ac` `feat(home): convierte la portada en un recorrido visual`
 - `827505b` `feat(home): añade orientacion visual sobre datos sensibles`
+- `a496123` `fix(home): corrige el enlace del diagnostico`
+- `599a5d4` `fix(home): mejora contraste y elimina etiquetas editoriales`
 
 ### Then (unordered backlog)
 
