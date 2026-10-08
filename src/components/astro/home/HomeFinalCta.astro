@@ -1,17 +1,20 @@
 ---
-/** HomeFinalCta.astro: cierre breve que conserva las dos rutas de captacion. */
+/** HomeFinalCta.astro: cierre que remite a una conversación, no a otra promesa. */
 ---
 <section class="final" aria-labelledby="final-title">
   <div class="final__inner">
     <h2 id="final-title" class="display home-title">Trae la pregunta. Buscamos el paso útil.</h2>
-    <div class="cta-row">
-      <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
-      <a class="cta-ghost" href="/contacto">Cuéntanos tu caso <span aria-hidden="true">→</span></a>
+    <p>Si ya tienes un caso concreto, cuéntanoslo. Si aún estás ordenando ideas, también puedes empezar por una formación cuando se anuncie.</p>
+    <div class="final__actions">
+      <a class="home-link" href="/contacto">Ir a contacto <span aria-hidden="true">→</span></a>
+      <a class="home-link" href="#camino">Ver los cuatro pasos</a>
     </div>
   </div>
 </section>
 <style>
-  .final { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x) 0; }
-  .final__inner { border-top: 1px solid var(--color-rule-strong); padding-top: clamp(2rem, 5vw, 4rem); }
-  .final .home-title { margin-bottom: 2rem; max-width: 19ch; }
+  .final { max-width: var(--container-wide); margin: 0 auto; padding: var(--home-section-gap) var(--spacing-section-x) 0; }
+  .final__inner { border-top: 1px solid var(--color-rule-strong); padding-top: clamp(1.75rem, 4vw, 3rem); }
+  .final .home-title { margin-bottom: 1rem; max-width: 19ch; }
+  .final p { color: var(--ink-soft); font-size: var(--text-lede); line-height: 1.55; margin: 0; max-width: 52ch; }
+  .final__actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.5rem; }
 </style>

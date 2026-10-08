@@ -21,7 +21,7 @@
         <button type="button" data-data-type="payroll" aria-pressed="false">Nóminas</button>
       </div>
     </fieldset>
-    <div class="sensitive__result" role="status" aria-live="polite" data-sensitive-result>
+    <div class="sensitive__result" role="status" aria-live="polite" data-sensitive-result data-state="empty">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" /><path d="M16 10v7m0 5h.01" /></svg>
       <p>Elige una opción para ver una orientación general.</p>
     </div>
@@ -49,6 +49,7 @@
       buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
       if (result) {
         result.dataset.level = message.level
+        result.dataset.state = 'selected'
         result.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M10 16h12"/></svg><p>${message.text}</p>`
       }
     }))
@@ -56,16 +57,19 @@
 </script>
 
 <style>
-  .sensitive { background: var(--color-surface); padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 6vw, 5rem); }
+  .sensitive { background: var(--color-surface); padding: var(--home-section-gap) var(--spacing-section-x); display: grid; gap: clamp(2rem, 6vw, 5rem); }
   .sensitive > * { width: min(100%, var(--container-wide)); margin-inline: auto; }
   @media (min-width: 60rem) { .sensitive { grid-template-columns: minmax(0, .75fr) minmax(0, 1.05fr); align-items: start; } .sensitive > * { width: auto; margin-inline: 0; } .sensitive__intro { justify-self: end; width: min(100%, 27rem); } .sensitive__tool { width: min(100%, 40rem); } }
   fieldset { border: 0; padding: 0; margin: 0; }
   legend { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 540; letter-spacing: -.02em; margin-bottom: 1rem; }
   .sensitive__choices { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .sensitive__choices button { appearance: none; background: var(--color-paper); border: 1px solid var(--color-rule-strong); border-radius: 999px; color: var(--color-ink); cursor: pointer; font: inherit; line-height: 1.2; min-height: 2.75rem; padding: .6rem .9rem; }
-  .sensitive__choices button:hover, .sensitive__choices button[aria-pressed="true"] { background: var(--color-forest); border-color: var(--color-forest); color: var(--paper-on-dark); }
+  .sensitive__choices button { appearance: none; background: var(--color-paper); border: 1px solid var(--color-rule-strong); border-radius: 999px; color: var(--color-ink); cursor: pointer; font: inherit; line-height: 1.2; min-height: 2.75rem; padding: .6rem .9rem; transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease; }
+  .sensitive__choices button:hover { border-color: var(--color-ink); }
+  .sensitive__choices button[aria-pressed="true"] { background: var(--color-forest); border-color: var(--color-forest); color: var(--paper-on-dark); font-weight: 650; }
+  .sensitive__choices button[aria-pressed="true"]::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .45rem; border-radius: 50%; background: var(--color-teal-bright); vertical-align: .03em; }
   .sensitive__choices button:focus-visible, .sensitive__tool a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
   .sensitive__result { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 1rem; align-items: start; border-block: 1px solid var(--color-rule-strong); color: var(--ink-soft); margin: 1.25rem 0 .75rem; min-height: 8rem; padding: 1.25rem 0; }
+  .sensitive__result[data-state="empty"] { color: var(--ink-mute-strong); background: var(--paper-overlay); padding-inline: 1rem; border-inline: 1px solid var(--color-rule); }
   .sensitive__result svg { width: 2rem; fill: none; stroke: var(--ink-mute-strong); stroke-linecap: round; stroke-width: 1.8; }
   .sensitive__result p { font-size: var(--text-body); line-height: 1.55; margin: 0; max-width: 44ch; }
   .sensitive__result[data-level="green"] svg { stroke: #2f7d57; } .sensitive__result[data-level="amber"] svg { stroke: #8a6417; } .sensitive__result[data-level="red"] svg { stroke: #a54242; }

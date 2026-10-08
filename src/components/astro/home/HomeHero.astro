@@ -1,9 +1,5 @@
 ---
-/**
- * HomeHero.astro: unica H1 y una pieza SVG propia que explica el recorrido.
- * No representa una pantalla ni datos de clientes: es un mapa generico del
- * trabajo de convertir entradas dispersas en una decision utilizable.
- */
+/** HomeHero.astro: única H1 y un diagrama legible de la transformación propuesta. */
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -13,90 +9,60 @@
       Claridad en tecnología e inteligencia artificial para las empresas de Málaga.
     </h1>
     <p class="hero__lede">
-      Convertimos una pregunta confusa en un siguiente paso que tu equipo puede usar.
+      Empezamos por tu pregunta, ordenamos lo que importa y acordamos un siguiente paso que tu equipo pueda revisar.
     </p>
-    <div class="cta-row hero__cta">
-      <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
-      <a class="cta-ghost" href="/contacto">Cuéntanos tu caso <span aria-hidden="true">→</span></a>
+    <div class="hero__cta">
+      <a class="cta-primary" href="/contacto">Cuéntanos qué necesitas</a>
+      <p class="hero__cta-note">Si prefieres empezar aprendiendo, <a class="home-link" href="/contacto">te avisamos de las próximas formaciones</a>. Aún no tienen fecha cerrada.</p>
     </div>
   </div>
 
   <div class="hero__artifact">
-    <svg viewBox="0 0 640 510" role="img" aria-labelledby="flow-title flow-desc">
-      <title id="flow-title">De una entrada confusa a una decisión utilizable</title>
-      <desc id="flow-desc">Facturas, contratos y consultas pasan por datos, reglas y contexto para producir una decisión clara, una tarea lista y un siguiente paso.</desc>
+    <svg viewBox="0 0 680 360" role="img" aria-labelledby="flow-title flow-desc">
+      <title id="flow-title">De una pregunta a un siguiente paso claro</title>
+      <desc id="flow-desc">Una pregunta de negocio se contrasta con los datos, las condiciones y el contexto para acordar una decisión revisable.</desc>
       <defs>
-        <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
           <path d="M 0 0 L 10 5 L 0 10 z" />
         </marker>
       </defs>
-      <path class="hero__guide" d="M178 88 H246 M394 88 H462" marker-end="url(#flow-arrow)" />
-      <text class="hero__label" x="35" y="35">ENTRADA</text>
-      <text class="hero__label" x="256" y="35">CRITERIO</text>
-      <text class="hero__label" x="472" y="35">SALIDA</text>
-
-      <g class="hero__in">
-        <rect x="24" y="62" width="154" height="76" rx="3" />
-        <path d="M45 87h34m-34 14h72m-72 14h54" />
-        <text x="100" y="121">Factura</text>
-        <rect x="24" y="158" width="154" height="76" rx="3" />
-        <path d="M45 183h44m-44 14h70m-70 14h48" />
-        <text x="100" y="217">Contrato</text>
-        <rect x="24" y="254" width="154" height="76" rx="3" />
-        <path d="M45 279h66m-66 14h42m-42 14h58" />
-        <text x="100" y="313">Consulta</text>
+      <path class="hero__guide" d="M212 176H294M386 176H468" marker-end="url(#flow-arrow)" />
+      <g class="hero__stage hero__stage--question">
+        <circle cx="130" cy="176" r="78" />
+        <path d="M104 151c6-17 40-17 40 1 0 15-18 17-18 31m0 21h.01" />
+        <text x="130" y="280">TU PREGUNTA</text>
       </g>
-
-      <g class="hero__criterion">
-        <circle cx="320" cy="156" r="102" />
-        <circle cx="320" cy="156" r="64" />
-        <path d="M320 54v38m0 128v38M218 156h38m128 0h38" />
-        <circle cx="320" cy="156" r="8" />
-        <text x="320" y="137">datos</text>
-        <text x="320" y="163">reglas</text>
-        <text x="320" y="189">contexto</text>
+      <g class="hero__stage hero__stage--criterion">
+        <circle cx="340" cy="176" r="78" />
+        <path d="M340 119v114M283 176h114" />
+        <text x="340" y="280">CRITERIO</text>
       </g>
-
-      <g class="hero__out">
-        <rect x="462" y="62" width="154" height="76" rx="3" />
-        <path d="M486 101l10 10 21-25" />
-        <text x="539" y="121">Decisión clara</text>
-        <rect x="462" y="158" width="154" height="76" rx="3" />
-        <path d="M486 195l8 8 16-18" />
-        <text x="539" y="217">Tarea lista</text>
-        <rect x="462" y="254" width="154" height="76" rx="3" />
-        <path d="M486 292h27m-8-10 10 10-10 10" />
-        <text x="539" y="313">Siguiente paso</text>
+      <g class="hero__stage hero__stage--next">
+        <circle cx="550" cy="176" r="78" />
+        <path d="m518 178 21 20 44-47" />
+        <text x="550" y="280">SIGUIENTE PASO</text>
       </g>
-
-      <path class="hero__thread" d="M101 362 C158 362 174 412 234 412 H405 C466 412 480 460 539 460" />
-      <circle class="hero__thread-dot" cx="101" cy="362" r="5" />
-      <circle class="hero__thread-dot" cx="320" cy="412" r="5" />
-      <circle class="hero__thread-dot" cx="539" cy="460" r="5" />
-      <text class="hero__caption" x="320" y="495">De lo disperso a lo que se puede decidir y construir.</text>
+      <text class="hero__caption" x="340" y="332">No prometemos una respuesta antes de entender la pregunta.</text>
     </svg>
   </div>
 </section>
 
 <style>
-  .hero { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-hero-y) var(--spacing-section-x) calc(var(--spacing-section-y) * .8); display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-  @media (min-width: 64rem) { .hero { grid-template-columns: minmax(0, .94fr) minmax(28rem, 1.06fr); } }
+  .hero { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-hero-y) var(--spacing-section-x) var(--home-section-gap); display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+  @media (min-width: 64rem) { .hero { grid-template-columns: minmax(0, .95fr) minmax(30rem, 1.05fr); } }
   .hero__context { color: var(--ink-mute-strong); font-size: var(--text-body); margin: 0 0 1rem; }
-  .hero__title { color: var(--color-ink); font-size: var(--text-display); margin: 0 0 1.4rem; max-width: 16ch; }
-  .hero__lede { color: var(--ink-soft); font-size: var(--text-lede); line-height: 1.5; max-width: 38ch; margin: 0 0 2rem; }
-  .hero__artifact { background: var(--color-surface); border-block: 1px solid var(--color-rule); padding: clamp(1rem, 3vw, 2rem) 0; }
+  .hero__title { color: var(--color-ink); font-size: var(--text-display); margin: 0 0 1.35rem; max-width: 16ch; }
+  .hero__lede { color: var(--ink-soft); font-size: var(--text-lede); line-height: 1.5; max-width: 40ch; margin: 0 0 1.6rem; }
+  .hero__cta { display: grid; justify-items: start; gap: .85rem; }
+  .hero__cta-note { color: var(--ink-mute-strong); font-size: .95rem; line-height: 1.5; margin: 0; max-width: 43ch; }
+  .hero__artifact { background: var(--color-surface); border-block: 1px solid var(--color-rule); padding: clamp(1rem, 2.5vw, 1.75rem) 0; }
   .hero__artifact svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .hero__artifact :global(.hero__label) { fill: #1F2A26; font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
-  .hero__artifact :global(.hero__caption) { fill: #1F2A26; font-family: var(--font-sans); font-size: 13px; text-anchor: middle; }
-  .hero__artifact :global(.hero__guide) { fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; }
-  .hero__artifact :global(.hero__in rect), .hero__artifact :global(.hero__out rect) { fill: var(--color-paper); stroke: var(--color-rule-strong); }
-  .hero__artifact :global(.hero__in path), .hero__artifact :global(.hero__out path) { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 1.5; }
-  .hero__artifact :global(.hero__in text), .hero__artifact :global(.hero__out text) { fill: #1F2A26; font-family: var(--font-display); font-size: 13px; font-weight: 540; text-anchor: middle; }
-  .hero__artifact :global(.hero__criterion circle) { fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; }
-  .hero__artifact :global(.hero__criterion circle:last-of-type) { fill: var(--color-teal-deep); }
-  .hero__artifact :global(.hero__criterion path) { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
-  .hero__artifact :global(.hero__criterion text) { fill: #1F2A26; font-family: var(--font-display); font-size: 15px; font-weight: 540; text-anchor: middle; }
-  .hero__artifact :global(.hero__thread) { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
-  .hero__artifact :global(.hero__thread-dot) { fill: var(--color-teal-deep); }
-  @media (max-width: 34rem) { .hero__artifact { margin-inline: -0.5rem; } .hero__artifact :global(.hero__caption) { font-size: 11px; } }
+  .hero__artifact :global(.hero__guide) { fill: none; stroke: var(--color-teal-deep); stroke-width: 2; }
+  .hero__artifact :global(.hero__stage circle) { fill: var(--color-paper); stroke: var(--color-rule-strong); stroke-width: 1.5; }
+  .hero__artifact :global(.hero__stage path) { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .hero__artifact :global(.hero__stage--criterion circle) { fill: var(--teal-faint); stroke: var(--color-teal-deep); }
+  .hero__artifact :global(.hero__stage--criterion path) { stroke: var(--color-rule-strong); stroke-width: 1.25; }
+  .hero__artifact :global(.hero__stage text) { fill: var(--color-ink); font-family: var(--font-display); font-size: 20px; font-weight: 580; letter-spacing: -.02em; text-anchor: middle; }
+  .hero__artifact :global(.hero__caption) { fill: var(--ink-mute-strong); font-family: var(--font-sans); font-size: 16px; text-anchor: middle; }
+  @media (max-width: 34rem) { .hero__artifact { margin-inline: -.25rem; } .hero__artifact :global(.hero__stage text) { font-size: 22px; } .hero__artifact :global(.hero__caption) { font-size: 17px; } }
 </style>

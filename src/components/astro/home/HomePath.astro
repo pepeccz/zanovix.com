@@ -1,9 +1,5 @@
 ---
-/**
- * HomePath.astro: texto HTML y diagrama SVG que se mejora con scroll nativo.
- * Sin JavaScript, texto y diagrama siguen completos y legibles. El resaltado
- * activo es una mejora progresiva; con JavaScript y reduced motion inicializa el estado final.
- */
+/** HomePath.astro: el camino se lee como una secuencia y se mejora con scroll nativo. */
 const steps = [
   { name: 'Aprender', summary: 'Entender el terreno antes de comprar una solución.', href: '/contacto', cta: 'Recibir avisos de formaciones' },
   { name: 'Entender', summary: 'Ver datos, procesos y riesgos con criterio.', href: '/diagnostico', cta: 'Ver el diagnóstico' },
@@ -11,86 +7,61 @@ const steps = [
   { name: 'Acompañar', summary: 'Mantener, ajustar y decidir el siguiente cambio.', href: '/contacto', cta: 'Hablar de acompañamiento' },
 ]
 ---
-<section class="path" aria-labelledby="path-title" data-path>
+<section id="camino" class="path" aria-labelledby="path-title" data-path>
   <div class="path__heading home-head">
     <h2 id="path-title" class="display home-title">Cuatro pasos. Una decisión cada vez.</h2>
-    <p class="home-lede">El orden evita saltar a una herramienta antes de entender el problema.</p>
+    <p class="home-lede">Cada paso responde a una pregunta distinta. Así no acabas eligiendo una herramienta antes de entender el problema.</p>
   </div>
 
-  <div class="path__visual" aria-hidden="true">
-    <svg viewBox="0 0 260 510">
-      <path class="path__rail" d="M130 44V465" />
+  <div class="path__content">
+    <div class="path__visual" aria-hidden="true">
+      <svg viewBox="0 0 780 210">
+        <path class="path__rail" d="M100 92H680" />
+        {steps.map((step, index) => (
+          <g class="path__node" data-path-node={index} data-active>
+            <circle cx={100 + index * 193} cy="92" r="31" />
+            <text class="path__svg-number" x={100 + index * 193} y="101">{index + 1}</text>
+            <text class="path__svg-name" x={100 + index * 193} y="160">{step.name}</text>
+          </g>
+        ))}
+        <path class="path__arrow" d="M669 84l11 8-11 8" />
+      </svg>
+    </div>
+
+    <ol class="path__list">
       {steps.map((step, index) => (
-        <g class="path__node" data-path-node={index}>
-          <circle cx="130" cy={60 + index * 130} r="22" />
-          <text x="130" y={66 + index * 130}>{index + 1}</text>
-          <text class="path__svg-name" x={index % 2 ? 105 : 155} y={66 + index * 130} text-anchor={index % 2 ? 'end' : 'start'}>{step.name}</text>
-        </g>
+        <li class="path__item" data-path-step={index}>
+          <span class="path__number" aria-hidden="true">0{index + 1}</span>
+          <div>
+            <h3>{step.name}</h3>
+            <p>{step.summary}</p>
+            <a class="home-link" href={step.href}>{step.cta}</a>
+          </div>
+        </li>
       ))}
-      <path class="path__arrow" d="M122 455l8 10 8-10" />
-    </svg>
+    </ol>
   </div>
-
-  <ol class="path__list">
-    {steps.map((step, index) => (
-      <li class="path__item" data-path-step={index}>
-        <span class="path__number" aria-hidden="true">0{index + 1}</span>
-        <div>
-          <h3>{step.name}</h3>
-          <p>{step.summary}</p>
-          <a class="home-link" href={step.href}>{step.cta}</a>
-        </div>
-      </li>
-    ))}
-  </ol>
 </section>
 
-<script>
-  const roots = document.querySelectorAll<HTMLElement>('[data-path]')
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  roots.forEach((root) => {
-    const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-path-node]'))
-    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-path-step]'))
-    const setActive = (index: number) => {
-      nodes.forEach((node, nodeIndex) => node.toggleAttribute('data-active', nodeIndex <= index))
-    }
-    setActive(nodes.length - 1)
-    if (reducedMotion || !('IntersectionObserver' in window)) return
-
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-      if (!visible.length) return
-      const active = steps.indexOf(visible[0].target as HTMLElement)
-      if (active >= 0) setActive(active)
-    }, { rootMargin: '-32% 0px -50% 0px', threshold: 0.01 })
-
-    steps.forEach((step) => observer.observe(step))
-    window.addEventListener('pagehide', () => observer.disconnect(), { once: true })
-  })
-</script>
 
 <style>
-  .path { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 5vw, 4rem); }
-  @media (min-width: 68rem) { .path { grid-template-columns: .74fr .3fr .96fr; align-items: start; } .path__heading, .path__visual { position: sticky; top: 6rem; } }
-  .path__visual { order: -1; border-block: 1px solid var(--color-rule); padding: .75rem 0; }
-  .path__visual svg { display: block; width: min(100%, 15rem); height: auto; margin: 0 auto; }
-  .path__rail { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
-  .path__node circle { fill: var(--color-paper); stroke: var(--color-rule-strong); stroke-width: 1.5; transition: fill 180ms ease, stroke 180ms ease; }
-  .path__node text { fill: var(--ink-mute-strong); font-family: var(--font-mono); font-size: 12px; text-anchor: middle; }
-  .path__node .path__svg-name { font-family: var(--font-display); font-size: 14px; text-anchor: start; }
-  .path__node:nth-of-type(odd) .path__svg-name { text-anchor: end; }
+  .path { max-width: var(--container-wide); margin: 0 auto; padding: var(--home-section-gap) var(--spacing-section-x); display: grid; gap: clamp(2rem, 5vw, 5.5rem); }
+  @media (min-width: 68rem) { .path { grid-template-columns: minmax(16rem, .67fr) minmax(0, 1.33fr); align-items: start; } .path__heading { position: sticky; top: var(--nav-clearance); } }
+  .path__content { min-width: 0; }
+  .path__visual { border-block: 1px solid var(--color-rule); padding: clamp(1rem, 2vw, 1.5rem) 0 clamp(1.25rem, 2.5vw, 1.75rem); }
+  .path__visual svg { display: block; width: 100%; height: auto; }
+  .path__rail { fill: none; stroke: var(--color-rule-strong); stroke-width: 2; }
+  .path__node circle { fill: var(--color-paper); stroke: var(--color-rule-strong); stroke-width: 2; transition: fill 180ms ease, stroke 180ms ease; }
+  .path__svg-number { fill: var(--ink-mute-strong); font-family: var(--font-mono); font-size: 22px; text-anchor: middle; }
+  .path__svg-name { fill: var(--color-ink); font-family: var(--font-display); font-size: 25px; font-weight: 560; letter-spacing: -.02em; text-anchor: middle; }
   .path__node[data-active] circle { fill: var(--color-teal-deep); stroke: var(--color-teal-deep); }
-  .path__node[data-active] text { fill: var(--color-paper); }
-  .path__node[data-active] .path__svg-name { fill: var(--color-ink); }
-  .path__arrow { fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; }
-  .path__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-rule); }
-  .path__item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); padding: clamp(1.5rem, 4vw, 2.5rem) 0; border-bottom: 1px solid var(--color-rule); }
-  .path__number { color: var(--color-teal-deep); font-family: var(--font-mono); font-size: .78rem; padding-top: .35rem; }
-  .path__item h3 { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 540; letter-spacing: -.025em; margin: 0 0 .5rem; }
-  .path__item p { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.55; margin: 0 0 .9rem; max-width: 31ch; }
-  @media (max-width: 67.99rem) { .path__visual { margin-top: .25rem; } }
+  .path__node[data-active] .path__svg-number { fill: var(--color-paper); }
+  .path__arrow { fill: none; stroke: var(--color-teal-deep); stroke-width: 2; }
+  .path__list { list-style: none; padding: 0; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; border-top: 1px solid var(--color-rule); }
+  .path__item { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); padding: clamp(1.2rem, 2.5vw, 1.8rem) 0; border-bottom: 1px solid var(--color-rule); }
+  .path__number { color: var(--color-teal-deep); font-family: var(--font-mono); font-size: .8rem; padding-top: .35rem; }
+  .path__item h3 { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 540; letter-spacing: -.025em; margin: 0 0 .4rem; }
+  .path__item p { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.55; margin: 0 0 .8rem; max-width: 36ch; }
+  @media (max-width: 42rem) { .path__visual { margin-inline: -.25rem; } .path__svg-name { font-size: 30px; } .path__svg-number { font-size: 25px; } }
   @media (prefers-reduced-motion: reduce) { .path__node circle { transition: none; } }
 </style>

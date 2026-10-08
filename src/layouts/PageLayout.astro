@@ -122,7 +122,7 @@ const { title, description, page = '', jsonLd } = Astro.props
      * aportaba (~64px). El padding-top se SUMA al espaciado propio del hero
      * (--spacing-hero-y), por lo que no rompe heros con su propio aire. */
     .page-main {
-      padding-top: 4rem;
+      padding-top: var(--nav-clearance);
     }
   </style>
 </Base>

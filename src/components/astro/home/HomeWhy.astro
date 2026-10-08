@@ -1,23 +1,24 @@
 ---
-/** HomeWhy.astro: tres pruebas de forma de trabajar, no sellos de autoridad. */
+/** HomeWhy.astro: prueba tangible del proceso, sin sellos de autoridad ni cifras inventadas. */
 const reasons = [
-  { icon: 'place', title: 'Málaga, sin intermediarios.', text: 'Hablamos directo sobre el trabajo que tienes delante.' },
-  { icon: 'build', title: 'Lo construye quien lo plantea.', text: 'Tu equipo recibe algo que puede usar, no solo un informe.' },
-  { icon: 'pause', title: 'También sabemos parar.', text: 'Decimos cuando no merece la pena automatizar o meter IA.' },
+  { icon: 'question', title: 'Un problema bien acotado.', text: 'Empezamos por lo que se atasca, quién lo usa y qué decisión hay que tomar. No por elegir una herramienta.' },
+  { icon: 'map', title: 'Un mapa para decidir.', text: 'Hacemos visibles los datos, condiciones y dudas que hay que resolver antes de mover nada.' },
+  { icon: 'check', title: 'Un siguiente paso revisable.', text: 'La recomendación se puede revisar con tu equipo: avanzar, posponer o decidir que no conviene automatizar.' },
 ]
 ---
 <section class="why" aria-labelledby="why-title">
   <div class="why__inner">
-    <div class="why__heading">
-      <h2 id="why-title" class="display why__title">Por qué Zanovix</h2>
+    <div class="why__heading home-head">
+      <h2 id="why-title" class="display why__title">Lo que puedes esperar del proceso</h2>
+      <p>Sin casos ni cifras que no podamos enseñar, preferimos hacer visible cómo se toma la decisión.</p>
     </div>
     <ul class="why__list">
       {reasons.map((reason) => (
         <li>
           <svg viewBox="0 0 48 48" aria-hidden="true">
-            {reason.icon === 'place' && <><path d="M24 42s13-12.1 13-23A13 13 0 1 0 11 19c0 10.9 13 23 13 23Z" /><circle cx="24" cy="19" r="4" /></>}
-            {reason.icon === 'build' && <><path d="M10 39 27 22m-8-8 5-5 10 10-5 5m-14 0-6-6 5-5 6 6m2 7 7 7" /></>}
-            {reason.icon === 'pause' && <><circle cx="24" cy="24" r="16" /><path d="M20 17v14m8-14v14" /></>}
+            {reason.icon === 'question' && <><circle cx="24" cy="24" r="16" /><path d="M18 19a6 6 0 0 1 12 0c0 5-6 5-6 9m0 4h.01" /></>}
+            {reason.icon === 'map' && <><path d="m8 12 11-4 10 4 11-4v28l-11 4-10-4-11 4V12Z" /><path d="M19 8v28m10-24v28" /></>}
+            {reason.icon === 'check' && <><circle cx="24" cy="24" r="16" /><path d="m16 24 5 5 11-11" /></>}
           </svg>
           <div>
             <h3>{reason.title}</h3>
@@ -29,14 +30,16 @@ const reasons = [
   </div>
 </section>
 <style>
-  .why { background: var(--color-forest); color: var(--paper-on-dark); margin-block: calc(var(--spacing-section-y) * .5); }
-  .why__inner { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x); }
-  .why__title { color: var(--paper-on-dark); font-size: var(--text-h1); margin: 0 0 clamp(2rem, 5vw, 4rem); max-width: 12ch; }
+  .why { background: var(--color-forest); color: var(--paper-on-dark); margin-block: 0; }
+  .why__inner { max-width: var(--container-wide); margin: 0 auto; padding: var(--home-section-gap) var(--spacing-section-x); }
+  .why__heading { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .why__title { color: var(--paper-on-dark); font-size: var(--text-h1); margin: 0; max-width: 16ch; }
+  .why__heading > p { color: var(--paper-on-dark-soft); font-size: var(--text-body); line-height: 1.55; margin: 0; max-width: 48ch; }
   .why__list { list-style: none; border-top: 1px solid var(--color-rule-invert); display: grid; margin: 0; padding: 0; }
   @media (min-width: 58rem) { .why__list { grid-template-columns: repeat(3, 1fr); } .why__list li + li { border-left: 1px solid var(--color-rule-invert); } }
-  .why__list li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; border-bottom: 1px solid var(--color-rule-invert); padding: clamp(1.5rem, 3vw, 2.25rem) clamp(0rem, 2vw, 2rem) clamp(1.5rem, 3vw, 2.25rem) 0; }
+  .why__list li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; border-bottom: 1px solid var(--color-rule-invert); padding: clamp(1.35rem, 2.8vw, 2rem) clamp(0rem, 2vw, 2rem) clamp(1.35rem, 2.8vw, 2rem) 0; }
   @media (min-width: 58rem) { .why__list li + li { padding-left: clamp(1rem, 2vw, 2rem); } }
   .why__list svg { fill: none; height: 2rem; stroke: var(--color-teal-bright); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; width: 2rem; }
   .why__list h3 { color: var(--paper-on-dark); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 540; letter-spacing: -.025em; line-height: 1.18; margin: 0 0 .55rem; }
-  .why__list p { color: var(--paper-on-dark-soft); font-size: var(--text-body); line-height: 1.5; margin: 0; max-width: 25ch; }
+  .why__list p { color: var(--paper-on-dark-soft); font-size: var(--text-body); line-height: 1.5; margin: 0; max-width: 28ch; }
 </style>

@@ -201,7 +201,7 @@ Scope:
 
 ### T19. Correct the home visual critique (branch `rework/s8-home-visual`)
 
-**Status: in progress (2026-10-08).**
+**Status: complete (2026-10-08).**
 
 **Route:** delegated. Triggers: visual preparation for writing and a multi-file writer. The owner explicitly authorized correcting the complete visual critique through ODD.
 
@@ -211,19 +211,29 @@ Scope:
 
 **Acceptance checklist:**
 
-- [ ] Reduce dead vertical space between hero, pains, path, proof, FAQ and closing CTA without making the page dense or noisy.
-- [ ] Recompose the four-step section so its heading has a readable measure, its visual carries useful information and desktop space is balanced.
-- [ ] On mobile, show the path heading and context before its visual; simplify the visual so labels are legible at 390 px.
-- [ ] Simplify and enlarge the hero transformation so its informative labels remain legible on desktop and mobile.
-- [ ] Clarify the hierarchy and consequence of the primary and secondary calls to action, including the lower-friction formation route, without inventing dates or availability.
-- [ ] Replace abstract trust claims with honest, concrete proof of process or existing evidence; do not invent clients, results or metrics.
-- [ ] Prevent the fixed navigation from obscuring section headings or anchor targets.
-- [ ] Keep the sensitive-data selector as the only active page interaction and make its selected state and empty state visually explicit.
-- [ ] Verify build, `git diff --check`, Impeccable source/rendered findings, desktop 1440x900, mobile 390x844, keyboard focus and reduced motion.
+- [x] Reduce dead vertical space between hero, pains, path, proof, FAQ and closing CTA without making the page dense or noisy.
+- [x] Recompose the four-step section so its heading has a readable measure, its visual carries useful information and desktop space is balanced.
+- [x] On mobile, show the path heading and context before its visual; simplify the visual so labels are legible at 390 px.
+- [x] Simplify and enlarge the hero transformation so its informative labels remain legible on desktop and mobile.
+- [x] Clarify the hierarchy and consequence of the primary and secondary calls to action, including the lower-friction formation route, without inventing dates or availability.
+- [x] Replace abstract trust claims with honest, concrete proof of process or existing evidence; do not invent clients, results or metrics.
+- [x] Prevent the fixed navigation from obscuring section headings or anchor targets.
+- [x] Keep the sensitive-data selector as the only active page interaction and make its selected state and empty state visually explicit.
+- [x] Verify build, `git diff --check`, Impeccable source/rendered findings, desktop 1440x900, mobile 390x844, keyboard focus and reduced motion.
 
 **Test-first exception:** visual composition has no meaningful deterministic unit RED. The dual visual critique, captured desktop/mobile evidence and its prioritized findings are the observed RED baseline. Functional DOM behavior of the existing selector remains subject to deterministic browser verification.
 
 **Recovery mirror:** pending. The runtime supplied no authoritative Engram session identity, so the task remains recoverable from this repository document and must be mirrored when session attribution is restored.
+
+**Evidence (2026-10-08):** Reworked the home as one quieter conversion path: a simplified question → criterion → next-step hero, reduced home rhythm, a horizontal four-step sequence with the heading before the visual on mobile, and explicit training/contact consequences. Replaced abstract trust language with concrete process artifacts. The data selector now distinguishes empty and selected states; the FAQ retains its seven source/schema-backed questions while its native disclosure sign is more visible. Added global anchor clearance for the fixed navigation and removed the path observer, leaving the existing global reveal as the sole homepage `IntersectionObserver`.
+
+**Verification:**
+- `npm run build` — passed (Astro production build).
+- `git diff --check -- <authorized paths>` — passed.
+- `impeccable detect --json src/pages/index.astro src/components/astro/home src/components/astro/ui/SiteNav.astro` — `[]`.
+- Local preview inspected at 1440×900 and 390×844, including mobile heading-before-path ordering, full-page desktop composition, selector state, FAQ affordances and final CTA. A headless 390×844 reduced-motion capture remained complete and readable.
+- Browser DOM checks — one H1; seven FAQ items; five selector buttons with `aria-pressed`; one `role=status`; no accented internal routes; no horizontal overflow; every homepage target reports `scroll-margin-top: 80px`; keyboard focus reached the visible skip link. The path's extra observer was removed; the only homepage observer comes from the existing global reveal enhancer.
+- Commit: work-unit `feat(home): aclara el recorrido de decisión` (the current T19 commit).
 
 ### Then (unordered backlog)
 
