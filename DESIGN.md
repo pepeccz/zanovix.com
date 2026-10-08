@@ -280,6 +280,7 @@ cuerpo o el mailto con subrayado teal. No inventar botones con sombra sobre pape
   enhance de contenido ya visible, nunca gate de visibilidad.
 - **Curva** expo-out `cubic-bezier(0.16, 1, 0.3, 1)`, duraciones 180-600ms.
 - **Sticky visual de pasos:** se permite junto a pasos HTML que cambian mientras el scroll sigue siendo nativo. No fija el documento, no usa pins de 200vh y en movil se muestra antes de la lista sin `sticky`. IntersectionObserver solo resalta el paso activo como mejora progresiva: sin JavaScript, texto y diagrama siguen completos y legibles; con JavaScript y reduced motion se inicializa el estado final resaltado.
+- **Fotografia de apertura:** la fotografia ambiental de la home puede permanecer `sticky` solo en escritorio mientras une el hero con las entradas de “¿Te suena?”. Se libera antes de “Cuatro pasos”, conserva una composicion estatica sin JavaScript y solo admite un ajuste de recorte CSS muy leve como mejora progresiva. En movil se mantiene en flujo normal y reduced-motion no sigue el scroll.
 - **Prohibido** (derogado de la v1): scroll secuestrado, pins de 200vh, reveals
   palabra a palabra, mascaras de scroll-jacking, contadores con numeros no atribuibles.
 - **reduced-motion** elimina la capa de motion: estado final directo, sin alternativa

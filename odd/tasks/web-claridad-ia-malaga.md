@@ -240,21 +240,33 @@ Scope:
 
 ### T20. Let the hero photograph accompany the opening scroll
 
-**Status: in progress (2026-10-08).**
+**Status: complete (2026-10-08).**
 
 **Route:** delegated. Triggers: motion design across multiple components and preparation for writing. The owner approved one focal sequence: on desktop, the restored photograph stays sticky while the visitor moves from the hero through “¿Te suena?”, receives only a subtle crop shift, and releases before “Cuatro pasos”. Mobile keeps native document flow and a restrained crop response without sticky positioning.
 
 **Acceptance checklist:**
 
-- [ ] Treat hero plus pains as one semantic opening sequence without duplicating copy or media.
-- [ ] Keep the photograph sticky only on capable desktop viewports and release it before the path section.
-- [ ] Use transform or object-position for the scroll response; do not animate layout properties or add dependencies.
-- [ ] Preserve the visible AI caption, responsive AVIF/WebP sources, CTA hierarchy and complete no-JavaScript reading order.
-- [ ] Give `prefers-reduced-motion` an intentional static composition with no spatial tracking.
-- [ ] Keep mobile in normal flow with no sticky trap, horizontal overflow or oversized empty region.
-- [ ] Verify build, diff check, Impeccable, scroll behavior, resize, reduced motion, keyboard and 1440×900/390×844 renders.
+- [x] Hero y pains forman una sola apertura semantica, sin duplicar copy ni media.
+- [x] La fotografia solo queda `sticky` en escritorio capaz y se libera antes de la seccion del camino.
+- [x] La respuesta al scroll usa solo `transform`, sin propiedades de layout, dependencias ni otro `IntersectionObserver`.
+- [x] Se conservan caption visible de IA, fuentes AVIF/WebP responsive, jerarquia de CTA y orden de lectura completo sin JavaScript.
+- [x] `prefers-reduced-motion` recibe una composicion estatica intencional, sin seguimiento espacial.
+- [x] Movil queda en flujo normal, sin sticky, overflow horizontal ni region vacia sobredimensionada.
+- [x] Se retiro la linea de contexto del hero sin sustituto y se ajusto la medida del H1; el wrapping fue comprobado en escritorio y movil.
+- [x] Se comprobaron build, diff check, Impeccable, scroll, resize, reduced motion, teclado y renders 1440×900/390×844.
 
 **Test-first exception:** the approved motion thesis and current static hero are the visual RED baseline; no meaningful deterministic unit test exists for scroll composition. Browser/runtime checks must prove the behavior and fallback.
+
+**Evidencia observada (2026-10-08):**
+
+- `npm run build`: correcto, termina en `[build] Complete!`.
+- `git diff --check --` sobre todas las rutas autorizadas: correcto.
+- Impeccable: `impeccable detect --json src/pages/index.astro src/components/astro/home/HomeHero.astro src/components/astro/home/HomeHeroMedia.astro src/components/astro/home/HomePains.astro` devuelve `[]`.
+- Preview aislado en `http://127.0.0.1:4324`: a 1440×900 la media es `sticky`, permanece a `top: 92px` durante pains y a `scrollY: 1580` se libera por encima de `#camino`. La timeline CSS aplica una variacion de transform contenida. Sin reduced motion, `animationTimeline` resuelve a `--home-opening`.
+- A 390×844 la media es `position: static`, no hay overflow horizontal, la caption queda inmediatamente antes de pains y la imagen no recibe animacion scroll-driven. El H1 conserva una medida legible en ambos breakpoints.
+- Renders revisados: `/tmp/t20-1440-top.png`, `/tmp/t20-1440-reduced.png`, `/tmp/t20-390-top.png` y `/tmp/t20-390-reduced.png`. Los dos renders reduced-motion conservan la composicion completa y estatica.
+- El HTML servido sin JavaScript mantiene el orden hero, fotografia con caption y pains. La fotografia conserva las ocho variantes AVIF/WebP y no se anadio ningun `IntersectionObserver` ni animacion de propiedades de layout.
+- El orden DOM sigue copy, CTA, fotografia y pains. La fotografia no crea un destino de foco, por lo que el tabulado conserva el orden de enlaces legible.
 
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 

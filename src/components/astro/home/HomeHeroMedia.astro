@@ -1,0 +1,55 @@
+---
+/**
+ * HomeHeroMedia.astro: fotografia ambiental declarada como generada con IA.
+ * El recorte solo se mejora con CSS scroll-driven en escritorio.
+ */
+const heroWidths = [640, 960, 1280, 1536]
+const heroSrcset = (format: 'avif' | 'webp') =>
+  heroWidths
+    .map((width) => `/images/home/hero-escritorio-malaga-${width}.${format} ${width}w`)
+    .join(', ')
+const heroSizes = '(min-width: 64rem) 50vw, 100vw'
+---
+
+<figure class="hero-media">
+  <picture>
+    <source type="image/avif" srcset={heroSrcset('avif')} sizes={heroSizes} />
+    <source type="image/webp" srcset={heroSrcset('webp')} sizes={heroSizes} />
+    <img
+      src="/images/home/hero-escritorio-malaga-1280.webp"
+      width="1536"
+      height="1024"
+      alt="Escritorio de piedra con un portátil, una taza verde y una planta, junto a una ventana con vistas a Málaga. Imagen generada con IA."
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <figcaption>Imagen generada con IA.</figcaption>
+</figure>
+
+<style>
+  .hero-media { margin: 0; }
+  .hero-media picture { display: block; overflow: hidden; }
+  .hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transform: scale(1.02); transform-origin: 52% 48%; }
+  .hero-media figcaption { color: var(--ink-mute-strong); font-size: var(--text-eyebrow); margin-top: .625rem; }
+
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .hero-media img {
+        animation: home-opening-crop linear both;
+        animation-timeline: --home-opening;
+        animation-range: entry 10% exit 88%;
+        will-change: transform;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media img { transform: scale(1.02); }
+  }
+
+  @keyframes home-opening-crop {
+    from { transform: translate3d(0, 0, 0) scale(1.02); }
+    to { transform: translate3d(-1%, -.6%, 0) scale(1.045); }
+  }
+</style>

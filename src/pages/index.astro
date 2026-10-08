@@ -15,6 +15,7 @@
 import PageLayout from '../layouts/PageLayout.astro'
 import HomeHero from '../components/astro/home/HomeHero.astro'
 import HomePains from '../components/astro/home/HomePains.astro'
+import HomeHeroMedia from '../components/astro/home/HomeHeroMedia.astro'
 import HomePath from '../components/astro/home/HomePath.astro'
 import HomeSensitiveData from '../components/astro/home/HomeSensitiveData.astro'
 import HomeWhy from '../components/astro/home/HomeWhy.astro'
@@ -32,11 +33,59 @@ const jsonLd = [PROFESSIONAL_SERVICE, faqPage(HOME_FAQ)]
   page="home"
   jsonLd={jsonLd}
 >
-  <HomeHero />
-  <HomePains />
+  <div class="home-opening">
+    <HomeHero />
+    <HomeHeroMedia />
+    <HomePains />
+  </div>
   <HomePath />
   <HomeSensitiveData />
   <HomeWhy />
   <HomeFaq items={HOME_FAQ} />
   <HomeFinalCta />
 </PageLayout>
+
+<style is:global>
+  .home-opening {
+    max-width: var(--container-wide);
+    margin: 0 auto;
+    padding: var(--spacing-hero-y) var(--spacing-section-x) var(--home-section-gap);
+  }
+
+  .home-opening > .hero,
+  .home-opening > .pains,
+  .home-opening > .hero-media {
+    min-width: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .home-opening {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(30rem, 1.05fr);
+      column-gap: clamp(2.5rem, 5vw, 5rem);
+      row-gap: var(--home-section-gap);
+      align-items: start;
+      view-timeline-name: --home-opening;
+      view-timeline-axis: block;
+    }
+
+    .home-opening > .hero {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .home-opening > .hero-media {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--nav-clearance) + .75rem);
+    }
+
+    .home-opening > .pains {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+</style>

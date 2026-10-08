@@ -1,21 +1,11 @@
 ---
 /**
- * HomeHero.astro: única H1 y escena de ambiente generada con IA.
- *
- * La imagen se identifica de forma visible, no se presenta como una oficina real y
- * se sirve en AVIF/WebP con variantes responsive.
+ * HomeHero.astro: unica H1 de la apertura de la home.
  */
-const heroWidths = [640, 960, 1280, 1536]
-const heroSrcset = (format: 'avif' | 'webp') =>
-  heroWidths
-    .map((width) => `/images/home/hero-escritorio-malaga-${width}.${format} ${width}w`)
-    .join(', ')
-const heroSizes = '(min-width: 64rem) 50vw, 100vw'
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__copy">
-    <p class="hero__context">Tecnología e inteligencia artificial en Málaga.</p>
     <h1 id="hero-title" class="display hero__title">
       Claridad en tecnología e inteligencia artificial para las empresas de Málaga.
     </h1>
@@ -28,32 +18,12 @@ const heroSizes = '(min-width: 64rem) 50vw, 100vw'
     </div>
   </div>
 
-  <figure class="hero__media">
-    <picture>
-      <source type="image/avif" srcset={heroSrcset('avif')} sizes={heroSizes} />
-      <source type="image/webp" srcset={heroSrcset('webp')} sizes={heroSizes} />
-      <img
-        src="/images/home/hero-escritorio-malaga-1280.webp"
-        width="1536"
-        height="1024"
-        alt="Escritorio de piedra con un portátil, una taza verde y una planta, junto a una ventana con vistas a Málaga. Imagen generada con IA."
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <figcaption>Imagen generada con IA.</figcaption>
-  </figure>
 </section>
 
 <style>
-  .hero { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-hero-y) var(--spacing-section-x) var(--home-section-gap); display: grid; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
-  @media (min-width: 64rem) { .hero { grid-template-columns: minmax(0, .95fr) minmax(30rem, 1.05fr); } }
-  .hero__context { color: var(--ink-mute-strong); font-size: var(--text-body); margin: 0 0 1rem; }
-  .hero__title { color: var(--color-ink); font-size: var(--text-display); margin: 0 0 1.35rem; max-width: 16ch; }
+  .hero { margin: 0; }
+  .hero__title { color: var(--color-ink); font-size: var(--text-display); margin: 0 0 1.35rem; max-width: 15ch; }
   .hero__lede { color: var(--ink-soft); font-size: var(--text-lede); line-height: 1.5; max-width: 40ch; margin: 0 0 1.6rem; }
   .hero__cta { display: grid; justify-items: start; gap: .85rem; }
   .hero__cta-note { color: var(--ink-mute-strong); font-size: .95rem; line-height: 1.5; margin: 0; max-width: 43ch; }
-  .hero__media { margin: 0; }
-  .hero__media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-  .hero__media figcaption { color: var(--ink-mute-strong); font-size: var(--text-eyebrow); margin-top: .625rem; }
 </style>
