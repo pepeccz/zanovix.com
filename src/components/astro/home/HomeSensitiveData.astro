@@ -1,103 +1,77 @@
 ---
 /**
- * HomeSensitiveData.astro, despachos y asesorias: RGPD y AI Act con claridad.
- *
- * Primer vertical destacado, NO exclusivo (estrategia §1): se presenta como
- * ejemplo. Solo hechos conocidos: el encargo de tratamiento (art. 28 RGPD)
- * cuando Zanovix toca datos personales. Sin pretension de asesoramiento
- * juridico.
+ * HomeSensitiveData.astro: la unica interaccion activa de la pagina.
+ * Ofrece orientacion general, nunca autorizacion juridica o automatica.
  */
-const points = [
-  'Qué herramientas de IA puedes usar y con qué configuración.',
-  'Qué datos no conviene meter en una IA, y por qué.',
-  'Qué te pide el Reglamento europeo de IA (AI Act) según el uso que le des.',
-  'Cuando nosotros accedemos a datos personales, trabajamos con un contrato de encargo de tratamiento (art. 28 del RGPD).',
-]
 ---
+<section class="sensitive" aria-labelledby="sensitive-title">
+  <div class="sensitive__intro home-head">
+    <p class="sensitive__index">03 / CRITERIO</p>
+    <h2 id="sensitive-title" class="display home-title">¿Puedo meter esto en una IA?</h2>
+    <p class="home-lede">La respuesta depende de los datos, la herramienta y la configuración.</p>
+  </div>
 
-<section class="sens" aria-labelledby="sens-title">
-  <div class="sens__inner">
-    <div class="home-head" data-reveal>
-      <p class="sens__tag">Por ejemplo, en despachos y asesorías.</p>
-      <h2 id="sens-title" class="display home-title">
-        Datos sensibles e IA: qué se puede usar y qué no.
-      </h2>
-      <p class="home-lede">
-        Un despacho o una asesoría trabaja con datos de clientes que no pueden
-        acabar en cualquier herramienta. Antes de usar IA hay que saber qué
-        permite el RGPD y qué exige el AI Act.
-      </p>
+  <div class="sensitive__tool" data-sensitive-tool>
+    <fieldset>
+      <legend>Elige un tipo de información</legend>
+      <div class="sensitive__choices">
+        <button type="button" data-data-type="public" aria-pressed="false">Información pública</button>
+        <button type="button" data-data-type="invoices" aria-pressed="false">Facturas</button>
+        <button type="button" data-data-type="clients" aria-pressed="false">Datos de clientes</button>
+        <button type="button" data-data-type="contracts" aria-pressed="false">Contratos</button>
+        <button type="button" data-data-type="payroll" aria-pressed="false">Nóminas</button>
+      </div>
+    </fieldset>
+    <div class="sensitive__result" role="status" aria-live="polite" data-sensitive-result>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" /><path d="M16 10v7m0 5h.01" /></svg>
+      <p>Elige una opción para ver una orientación general.</p>
     </div>
-    <div class="sens__body">
-      <ul class="sens__list">
-        {points.map((p) => <li class="sens__item">{p}</li>)}
-      </ul>
-      <p class="sens__note">
-        Es un ejemplo, no el único sector: cualquier empresa que maneje datos de
-        sus clientes se hace estas preguntas. Te damos claridad técnica y de uso;
-        no sustituye el asesoramiento jurídico.
-      </p>
-      <a class="cta-ghost" href="/diagnostico">
-        Pide un diagnóstico con RGPD y AI Act
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
+    <p class="sensitive__note">Orientación general, no asesoramiento jurídico.</p>
+    <a class="home-link" href="/diagnostico">Revisar un caso con criterio <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
+<script>
+  const tool = document.querySelector<HTMLElement>('[data-sensitive-tool]')
+  const messages = {
+    public: { level: 'green', text: 'Puede ser un buen punto de partida si verificas la fuente y no añades datos personales ni información interna.' },
+    invoices: { level: 'amber', text: 'Revisa antes qué datos personales o fiscales contiene, qué proveedor usas y qué condiciones tienes contratadas.' },
+    clients: { level: 'red', text: 'No lo introduzcas sin revisar finalidad, base jurídica, configuración y las garantías del proveedor con quien trabajas.' },
+    contracts: { level: 'red', text: 'No lo introduzcas sin revisar datos personales, confidencialidad, finalidad y las condiciones de la herramienta.' },
+    payroll: { level: 'red', text: 'No lo introduzcas en una herramienta generalista. Requiere una revisión específica de datos, acceso y proveedor.' },
+  } as const
+
+  if (tool) {
+    const result = tool.querySelector<HTMLElement>('[data-sensitive-result]')
+    const buttons = Array.from(tool.querySelectorAll<HTMLButtonElement>('[data-data-type]'))
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const key = button.dataset.dataType as keyof typeof messages
+      const message = messages[key]
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+      if (result) {
+        result.dataset.level = message.level
+        result.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M10 16h12"/></svg><p>${message.text}</p>`
+      }
+    }))
+  }
+</script>
+
 <style>
-  .sens {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  .sens__inner {
-    display: grid;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  @media (min-width: 880px) {
-    .sens__inner {
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-    }
-  }
-  .sens__tag {
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.5;
-    color: var(--ink-mute-strong);
-    margin: 0 0 0.85rem;
-  }
-  .sens__list {
-    list-style: none;
-    margin: 0 0 1.5rem;
-    padding: 0;
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .sens__item {
-    position: relative;
-    padding: clamp(1rem, 2.5vw, 1.35rem) 0 clamp(1rem, 2.5vw, 1.35rem) 1.4rem;
-    border-top: 1px solid var(--color-rule);
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--color-ink);
-  }
-  .sens__item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: calc(clamp(1rem, 2.5vw, 1.35rem) + 0.6em);
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-teal-deep);
-  }
-  .sens__note {
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--ink-mute-strong);
-    margin: 0 0 1.75rem;
-    max-width: 52ch;
-  }
+  .sensitive { background: var(--color-surface); padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 6vw, 5rem); }
+  .sensitive > * { width: min(100%, var(--container-wide)); margin-inline: auto; }
+  @media (min-width: 60rem) { .sensitive { grid-template-columns: minmax(0, .75fr) minmax(0, 1.05fr); align-items: start; } .sensitive > * { width: auto; margin-inline: 0; } .sensitive__intro { justify-self: end; width: min(100%, 27rem); } .sensitive__tool { width: min(100%, 40rem); } }
+  .sensitive__index { font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .08em; color: var(--ink-mute-strong); margin: 0 0 1rem; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 540; letter-spacing: -.02em; margin-bottom: 1rem; }
+  .sensitive__choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .sensitive__choices button { appearance: none; background: var(--color-paper); border: 1px solid var(--color-rule-strong); border-radius: 999px; color: var(--color-ink); cursor: pointer; font: inherit; line-height: 1.2; min-height: 2.75rem; padding: .6rem .9rem; }
+  .sensitive__choices button:hover, .sensitive__choices button[aria-pressed="true"] { background: var(--color-forest); border-color: var(--color-forest); color: var(--paper-on-dark); }
+  .sensitive__choices button:focus-visible, .sensitive__tool a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  .sensitive__result { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 1rem; align-items: start; border-block: 1px solid var(--color-rule-strong); color: var(--ink-soft); margin: 1.25rem 0 .75rem; min-height: 8rem; padding: 1.25rem 0; }
+  .sensitive__result svg { width: 2rem; fill: none; stroke: var(--ink-mute-strong); stroke-linecap: round; stroke-width: 1.8; }
+  .sensitive__result p { font-size: var(--text-body); line-height: 1.55; margin: 0; max-width: 44ch; }
+  .sensitive__result[data-level="green"] svg { stroke: #2f7d57; } .sensitive__result[data-level="amber"] svg { stroke: #8a6417; } .sensitive__result[data-level="red"] svg { stroke: #a54242; }
+  .sensitive__result[data-level="green"]::after { content: 'Revisión básica'; } .sensitive__result[data-level="amber"]::after { content: 'Revisar antes'; } .sensitive__result[data-level="red"]::after { content: 'No usar sin revisión'; }
+  .sensitive__result[data-level]::after { grid-column: 2; color: var(--color-ink); font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .06em; margin-top: -.5rem; }
+  .sensitive__note { color: var(--ink-mute-strong); font-size: .9rem; line-height: 1.5; margin: 0 0 1rem; }
 </style>

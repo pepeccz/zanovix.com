@@ -1,44 +1,19 @@
 ---
-/**
- * HomeFinalCta.astro, cierre de la home: una frase y las dos puertas.
- *
- * Mundo claro (la banda drenched ya la usa HomeWhy). Email directo como
- * alternativa honesta, igual que el resto de cierres del sitio.
- */
+/** HomeFinalCta.astro: cierre breve que conserva las dos rutas de captacion. */
 ---
-
 <section class="final" aria-labelledby="final-title">
   <div class="final__inner">
-    <h2 id="final-title" class="display home-title">¿Por dónde empezamos?</h2>
-    <p class="home-lede final__lede">
-      Cuéntanos qué tienes entre manos y te decimos con claridad si la IA te
-      sirve y por dónde empezar.
-    </p>
+    <p class="final__index">SIGUIENTE PASO</p>
+    <h2 id="final-title" class="display home-title">Trae la pregunta. Buscamos el paso útil.</h2>
     <div class="cta-row">
       <a class="cta-primary" href="/diagnostico">Pide tu diagnóstico</a>
-      <a class="cta-ghost" href="/contacto">
-        Cuéntanos tu caso
-        <span aria-hidden="true">→</span>
-      </a>
+      <a class="cta-ghost" href="/contacto">Cuéntanos tu caso <span aria-hidden="true">→</span></a>
     </div>
-    <p class="cta-fallback">
-      Si lo prefieres, escríbenos a
-      <a href="mailto:info@zanovix.com">info@zanovix.com</a>.
-    </p>
   </div>
 </section>
-
 <style>
-  .final {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x) 0;
-  }
-  .final__inner {
-    padding-top: clamp(2rem, 5vw, 3.5rem);
-    border-top: 1px solid var(--color-rule-strong);
-  }
-  .final__lede {
-    margin-bottom: 2rem;
-  }
+  .final { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x) 0; }
+  .final__inner { border-top: 1px solid var(--color-rule-strong); padding-top: clamp(2rem, 5vw, 4rem); }
+  .final__index { color: var(--ink-mute-strong); font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .08em; margin: 0 0 1rem; }
+  .final .home-title { margin-bottom: 2rem; max-width: 19ch; }
 </style>
