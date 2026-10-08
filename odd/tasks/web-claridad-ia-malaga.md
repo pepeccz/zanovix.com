@@ -238,6 +238,26 @@ Scope:
 - Risk assessment for `4ba6f5c..4c8e5ad`: `medium`, `review_due=false`, reason `under_budget`. Receipt-driven review remains disabled, so ordinary verification applies.
 - Owner follow-up: restored the original AI-generated Málaga desk photograph in the hero while retaining the T19 copy and CTA hierarchy. The responsive AVIF/WebP variants, factual alt text and visible AI caption remain intact. Commit `cb4f43c` `feat(home): recupera la imagen ambiental del hero`; independent verification passed build, diff check, Impeccable `[]`, asset checks and 1440×900/390×844 visual inspection.
 
+### T20. Let the hero photograph accompany the opening scroll
+
+**Status: in progress (2026-10-08).**
+
+**Route:** delegated. Triggers: motion design across multiple components and preparation for writing. The owner approved one focal sequence: on desktop, the restored photograph stays sticky while the visitor moves from the hero through “¿Te suena?”, receives only a subtle crop shift, and releases before “Cuatro pasos”. Mobile keeps native document flow and a restrained crop response without sticky positioning.
+
+**Acceptance checklist:**
+
+- [ ] Treat hero plus pains as one semantic opening sequence without duplicating copy or media.
+- [ ] Keep the photograph sticky only on capable desktop viewports and release it before the path section.
+- [ ] Use transform or object-position for the scroll response; do not animate layout properties or add dependencies.
+- [ ] Preserve the visible AI caption, responsive AVIF/WebP sources, CTA hierarchy and complete no-JavaScript reading order.
+- [ ] Give `prefers-reduced-motion` an intentional static composition with no spatial tracking.
+- [ ] Keep mobile in normal flow with no sticky trap, horizontal overflow or oversized empty region.
+- [ ] Verify build, diff check, Impeccable, scroll behavior, resize, reduced motion, keyboard and 1440×900/390×844 renders.
+
+**Test-first exception:** the approved motion thesis and current static hero are the visual RED baseline; no meaningful deterministic unit test exists for scroll composition. Browser/runtime checks must prove the behavior and fallback.
+
+**Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
+
 ### Then (unordered backlog)
 
 - **T2** Encode the hybrid canon: radius scale tokens, a shadow rule limited to cards, Card and Grid primitives in `DESIGN.md` and `global.css`. Needed before the first card (trainings, store or cases list).
