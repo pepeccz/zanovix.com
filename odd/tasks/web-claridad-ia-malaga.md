@@ -270,6 +270,8 @@ Scope:
 
 **Commit de implementacion:** `f4130e3` `feat(home): acompana la apertura con la fotografia`.
 
+**Cierre:** `149ecf5` `docs(odd): registra la evidencia de T20`. Evaluacion de riesgo para `f7336f6..149ecf5`: `medium`, `review_due=false`, motivo `under_budget`. El readback visual del padre confirma que la linea contextual desaparecio y que el H1 aprovecha el ancho recuperado en 1440×900 y 390×844.
+
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 
 ### Then (unordered backlog)
