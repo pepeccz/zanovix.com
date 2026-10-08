@@ -199,6 +199,32 @@ Scope:
 - `a496123` `fix(home): corrige el enlace del diagnostico`
 - `599a5d4` `fix(home): mejora contraste y elimina etiquetas editoriales`
 
+### T19. Correct the home visual critique (branch `rework/s8-home-visual`)
+
+**Status: in progress (2026-10-08).**
+
+**Route:** delegated. Triggers: visual preparation for writing and a multi-file writer. The owner explicitly authorized correcting the complete visual critique through ODD.
+
+**Problem:** the T15 direction is clearer, but the live review still finds dead vertical space, an undersized and unbalanced four-step composition, mobile ordering that shows the diagram before its context, diagram labels that are too small, ambiguous primary actions, insufficiently tangible proof, and fixed-navigation overlap risk. The deterministic Impeccable detector reports `[]`; these are rendered-design findings.
+
+**Forecast and delivery:** 300-500 authored changed lines, generated files excluded. Keep the existing `feature-branch-chain` strategy and current T15/T19 slice. Preserve the current visual system, native scrolling, one active interaction, factual claims and WCAG 2.2 AA.
+
+**Acceptance checklist:**
+
+- [ ] Reduce dead vertical space between hero, pains, path, proof, FAQ and closing CTA without making the page dense or noisy.
+- [ ] Recompose the four-step section so its heading has a readable measure, its visual carries useful information and desktop space is balanced.
+- [ ] On mobile, show the path heading and context before its visual; simplify the visual so labels are legible at 390 px.
+- [ ] Simplify and enlarge the hero transformation so its informative labels remain legible on desktop and mobile.
+- [ ] Clarify the hierarchy and consequence of the primary and secondary calls to action, including the lower-friction formation route, without inventing dates or availability.
+- [ ] Replace abstract trust claims with honest, concrete proof of process or existing evidence; do not invent clients, results or metrics.
+- [ ] Prevent the fixed navigation from obscuring section headings or anchor targets.
+- [ ] Keep the sensitive-data selector as the only active page interaction and make its selected state and empty state visually explicit.
+- [ ] Verify build, `git diff --check`, Impeccable source/rendered findings, desktop 1440x900, mobile 390x844, keyboard focus and reduced motion.
+
+**Test-first exception:** visual composition has no meaningful deterministic unit RED. The dual visual critique, captured desktop/mobile evidence and its prioritized findings are the observed RED baseline. Functional DOM behavior of the existing selector remains subject to deterministic browser verification.
+
+**Recovery mirror:** pending. The runtime supplied no authoritative Engram session identity, so the task remains recoverable from this repository document and must be mirrored when session attribution is restored.
+
 ### Then (unordered backlog)
 
 - **T2** Encode the hybrid canon: radius scale tokens, a shadow rule limited to cards, Card and Grid primitives in `DESIGN.md` and `global.css`. Needed before the first card (trainings, store or cases list).
