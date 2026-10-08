@@ -233,7 +233,9 @@ Scope:
 - `impeccable detect --json src/pages/index.astro src/components/astro/home src/components/astro/ui/SiteNav.astro` — `[]`.
 - Local preview inspected at 1440×900 and 390×844, including mobile heading-before-path ordering, full-page desktop composition, selector state, FAQ affordances and final CTA. A headless 390×844 reduced-motion capture remained complete and readable.
 - Browser DOM checks — one H1; seven FAQ items; five selector buttons with `aria-pressed`; one `role=status`; no accented internal routes; no horizontal overflow; every homepage target reports `scroll-margin-top: 80px`; keyboard focus reached the visible skip link. The path's extra observer was removed; the only homepage observer comes from the existing global reveal enhancer.
-- Commit: work-unit `feat(home): aclara el recorrido de decisión` (the current T19 commit).
+- Work-unit commit: `4c8e5ad` `feat(home): aclara el recorrido de decisión`.
+- Parent visual readback: desktop full page and mobile 390×844 confirm the simplified hero, readable path, context-before-diagram ordering, explicit selector state, process-proof block, stronger FAQ affordances and reduced dead space. A normal mobile scroll also confirms the reveal content appears in sequence.
+- Risk assessment for `4ba6f5c..4c8e5ad`: `medium`, `review_due=false`, reason `under_budget`. Receipt-driven review remains disabled, so ordinary verification applies.
 
 ### Then (unordered backlog)
 
