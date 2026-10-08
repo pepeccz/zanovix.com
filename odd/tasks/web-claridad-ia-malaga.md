@@ -153,7 +153,15 @@ Scope:
 
 **Siguiente tarea:** T15, piloto visual de la portada con scroll nativo.
 
-### T15. Home visual pilot (storyscroll), branch based on the T14 branch
+### T15. Home visual pilot (storyscroll), branch `rework/s8-home-visual`
+
+**Status: complete (2026-10-08).**
+
+**Route:** delegated. Triggers: preparation for writing and a multi-file writer. The owner explicitly authorized the page-level visual narrative **"De una entrada confusa a una decision utilizable"**.
+
+**Scope and delivery:** hero, pains, path, sensitive-data, why and final CTA components, the home page and DESIGN.md. Forecast: 850–1,100 authored changed lines. Delivery strategy: `feature-branch-chain`; current slice: T15 page-level branch.
+
+**Test-first exception:** the existing visual audit and screenshots are the RED evidence. Astro content and motion have no meaningful deterministic unit runner; the data selector must receive deterministic DOM/runtime verification.
 
 1. Write the motion exception in `DESIGN.md` §6: allowed "sticky visual next to steps that change while the scroll stays native"; still forbidden: scroll hijacking, 200vh pins, word-by-word reveals. Reduced motion shows the final state.
 2. Cut home text first: each section one headline + max two lines per item.
@@ -165,6 +173,26 @@ Scope:
    - FAQ stays as text (SEO).
 4. Max one interactive element per page. Check performance (no heavy libraries; GSAP is available in `src/lib/motion/` but prefer CSS + IntersectionObserver).
 5. If the pilot is approved by the owner, apply the same pattern to the other pages.
+
+**Outcome T15**
+
+- The home now leads with a code-native input, criterion, output SVG instead of the generated-office image. Pains use four icon-led phrases; the path keeps HTML text beside a sticky SVG enhancement that resolves to its complete final state without JavaScript or with reduced motion.
+- The only active interaction is the accessible sensitive-data selector. It exposes button state, a live status result, text plus an icon for green, amber, red guidance, the required legal caution, and a `/diagnostico` link.
+- FAQ content and its JSON-LD source remain unchanged: seven visible items and one H1. The navigation and skip link remain ordinary semantic links.
+
+**Verification**
+
+- `npm run build`: passed, ending in `[build] Complete!`.
+- `git diff --check` on the authorized paths: passed.
+- Impeccable detector: passed with `[]` after documenting the three semantic status colors in `DESIGN.md`.
+- Chromium: 1440x900 and 390x844 rendered cleanly; full-page captures at `/tmp/t15-home-1440.png` and `/tmp/t15-home-390.png` show no clipping or horizontal overflow. Desktop keeps the path diagram sticky; mobile places it above the list without sticky positioning.
+- DOM and keyboard: one H1, seven FAQ items, FAQPage JSON-LD, skip target, nav links, `aria-pressed` selector state, `role=status`, and FAQ disclosure all verified. Reduced-motion capture and no-JavaScript source readback preserve complete content.
+- Source guardrails: no new runtime dependency, no scroll hijacking, no 200vh pin, and no forbidden positioning claims in the authorized implementation.
+
+**Commit evidence**
+
+- `c1d53ac` `feat(home): convierte la portada en un recorrido visual`
+- `827505b` `feat(home): añade orientacion visual sobre datos sensibles`
 
 ### Then (unordered backlog)
 
