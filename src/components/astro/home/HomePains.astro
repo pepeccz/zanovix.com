@@ -1,98 +1,41 @@
 ---
-/**
- * HomePains.astro, "¿Te suena?": los cuatro dolores en palabras del cliente.
- *
- * Orden de la estrategia (§3): primero la confusion (dolor 0, abre la puerta),
- * despues los tres que resuelve Construir. Listado con hairline en dos
- * columnas asimetricas, sin tarjetas.
- */
+/** HomePains.astro: cuatro entradas reconocibles, sin diagnosticar al visitante. */
 const pains = [
-  {
-    quote: 'Todo el mundo habla de IA y no sé por dónde empezar.',
-    detail:
-      'Ni qué puedo usar sin meterme en problemas con los datos de mis clientes.',
-  },
-  {
-    quote: 'No me encuentran donde ahora se busca.',
-    detail:
-      'Mis clientes preguntan a ChatGPT o a Google y mi empresa no sale. Y ni me entero.',
-  },
-  {
-    quote: 'Mi equipo hace a mano lo que ya no hace falta hacer a mano.',
-    detail:
-      'Responder siempre lo mismo, copiar datos de un programa a otro, perseguir confirmaciones.',
-  },
-  {
-    quote: 'Mis herramientas se han quedado cortas.',
-    detail:
-      'El negocio ha crecido y sigue sostenido por hojas de cálculo o por un programa que no encaja con cómo trabajamos.',
-  },
+  { title: 'La IA aparece por todas partes y no sabes por dónde empezar.', icon: 'spark' },
+  { title: 'No sabes qué datos pueden entrar en una herramienta.', icon: 'lock' },
+  { title: 'Tu equipo repite tareas que ya deberían tener un camino.', icon: 'loop' },
+  { title: 'Tus herramientas no encajan con cómo trabajáis ahora.', icon: 'grid' },
 ]
 ---
-
 <section class="pains" aria-labelledby="pains-title">
-  <div class="pains__inner">
-    <div class="home-head" data-reveal>
-      <h2 id="pains-title" class="display home-title">¿Te suena?</h2>
-      <p class="home-lede">
-        Son las situaciones más habituales cuando una empresa empieza a mirar la
-        IA. Si todavía no sabes cuál es la tuya, es normal: por ahí se empieza.
-      </p>
-    </div>
-    <ul class="pains__list">
-      {
-        pains.map((p, i) => (
-          <li class="pains__item" data-reveal data-reveal-i={i}>
-            <h3 class="pains__quote">«{p.quote}»</h3>
-            <p class="pains__detail">{p.detail}</p>
-          </li>
-        ))
-      }
-    </ul>
+  <div class="pains__intro home-head" data-reveal>
+    <p class="pains__index">01 / PUNTO DE PARTIDA</p>
+    <h2 id="pains-title" class="display home-title">¿Te suena?</h2>
+    <p class="home-lede">No hace falta tener la respuesta antes de empezar.</p>
   </div>
+  <ul class="pains__list">
+    {pains.map((pain, index) => (
+      <li class="pains__item" data-reveal data-reveal-i={index}>
+        <svg class="pains__icon" viewBox="0 0 48 48" aria-hidden="true">
+          {pain.icon === 'spark' && <><path d="M24 5v13m0 12v13M5 24h13m12 0h13M11 11l9 9m8 8 9 9m0-26-9 9m-8 8-9 9" /></>}
+          {pain.icon === 'lock' && <><rect x="10" y="21" width="28" height="20" rx="2" /><path d="M16 21v-5a8 8 0 0 1 16 0v5m-8 7v6" /></>}
+          {pain.icon === 'loop' && <><path d="M37 18a14 14 0 0 0-25-4m-1-5v8h8M11 30a14 14 0 0 0 25 4m1 5v-8h-8" /></>}
+          {pain.icon === 'grid' && <><rect x="8" y="8" width="13" height="13" rx="1" /><rect x="27" y="8" width="13" height="13" rx="1" /><rect x="8" y="27" width="13" height="13" rx="1" /><path d="M27 34h13m-6-6v12" /></>}
+        </svg>
+        <span class="pains__number" aria-hidden="true">0{index + 1}</span>
+        <h3>{pain.title}</h3>
+      </li>
+    ))}
+  </ul>
 </section>
-
 <style>
-  .pains {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  .pains__inner {
-    display: grid;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  @media (min-width: 880px) {
-    .pains__inner {
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-    }
-  }
-  .pains__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .pains__item {
-    padding: clamp(1.25rem, 3vw, 1.75rem) 0;
-    border-top: 1px solid var(--color-rule);
-  }
-  .pains__quote {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h3);
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
-    margin: 0 0 0.5rem;
-  }
-  .pains__detail {
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin: 0;
-    max-width: 52ch;
-  }
+  .pains { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 6vw, 5rem); }
+  @media (min-width: 60rem) { .pains { grid-template-columns: .72fr 1.28fr; align-items: start; } .pains__intro { position: sticky; top: 6rem; } }
+  .pains__index { font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .08em; color: var(--ink-mute-strong); margin: 0 0 1rem; }
+  .pains__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+  .pains__item { min-height: 7.5rem; display: grid; grid-template-columns: 2.5rem 2.25rem minmax(0, 1fr); gap: 1rem; align-items: center; border-bottom: 1px solid var(--color-rule); padding: 1.25rem 0; }
+  .pains__icon { width: 2rem; height: 2rem; fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .pains__number { color: var(--ink-mute-strong); font-family: var(--font-mono); font-size: .75rem; }
+  .pains__item h3 { color: var(--color-ink); font-family: var(--font-display); font-size: clamp(1.15rem, 1.1vw + .8rem, 1.55rem); font-weight: 540; letter-spacing: -.025em; line-height: 1.18; margin: 0; max-width: 26ch; }
+  @media (max-width: 32rem) { .pains__item { grid-template-columns: 2rem 1fr; gap: .75rem; } .pains__number { display: none; } }
 </style>

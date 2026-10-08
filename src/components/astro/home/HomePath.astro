@@ -1,128 +1,97 @@
 ---
 /**
- * HomePath.astro: el camino del cliente en cuatro pasos (estrategia §2).
- *
- * Aprender, Entender, Construir, Acompanar. Lista ordenada (es una secuencia
- * real) con hairline. Cada paso enlaza SOLO a rutas que existen hoy:
- * Aprender aun no tiene pagina (las formaciones se estan preparando), asi
- * que ofrece aviso via /contacto, sin fechas ni temas inventados.
+ * HomePath.astro: texto HTML y diagrama SVG que se mejora con scroll nativo.
+ * Sin JavaScript o con reduced motion, la figura comienza completa en el paso final.
  */
 const steps = [
-  {
-    name: 'Aprender',
-    desc: 'Formaciones gratuitas en Málaga para entender qué puede hacer la IA en un negocio de verdad. Las estamos preparando y todavía no tienen fecha.',
-    href: '/contacto',
-    cta: 'Avísame cuando haya fechas',
-  },
-  {
-    name: 'Entender',
-    desc: 'Un diagnóstico de pago que mira tu negocio y te dice qué te sirve, qué no y qué puedes usar sin meterte en problemas, con el RGPD y el AI Act incluidos.',
-    href: '/diagnostico',
-    cta: 'Ver cómo es el diagnóstico',
-  },
-  {
-    name: 'Construir',
-    desc: 'Implantación de IA, automatizaciones, software a medida, webs y migraciones de datos entre sistemas. Cosas que funcionan en producción, no un informe.',
-    href: '/servicios',
-    cta: 'Ver los servicios',
-  },
-  {
-    name: 'Acompañar',
-    desc: 'Una cuota mensual para mantener y mejorar lo construido, y para tener criterio cuando aparezca algo nuevo.',
-    href: '/contacto',
-    cta: 'Pregúntanos por el acompañamiento',
-  },
+  { name: 'Aprender', summary: 'Entender el terreno antes de comprar una solución.', href: '/contacto', cta: 'Recibir avisos de formaciones' },
+  { name: 'Entender', summary: 'Ver datos, procesos y riesgos con criterio.', href: '/diagnóstico', cta: 'Ver el diagnóstico' },
+  { name: 'Construir', summary: 'Convertir la decisión en algo que funciona.', href: '/servicios', cta: 'Ver los servicios' },
+  { name: 'Acompañar', summary: 'Mantener, ajustar y decidir el siguiente cambio.', href: '/contacto', cta: 'Hablar de acompañamiento' },
 ]
 ---
-
-<section class="path" aria-labelledby="path-title">
-  <div class="path__inner">
-    <div class="home-head path__head" data-reveal>
-      <h2 id="path-title" class="display home-title">Cuatro pasos, en este orden.</h2>
-      <p class="home-lede">
-        Primero entender, después construir y luego quedarnos para que siga
-        funcionando. Puedes entrar por el paso que necesites.
-      </p>
-    </div>
-    <ol class="path__list">
-      {
-        steps.map((s, i) => (
-          <li class="path__item" data-reveal data-reveal-i={i}>
-            <span class="path__num" aria-hidden="true">{i + 1}</span>
-            <div class="path__body">
-              <h3 class="path__name">{s.name}</h3>
-              <p class="path__desc">{s.desc}</p>
-              <a class="home-link" href={s.href}>{s.cta}</a>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+<section class="path" aria-labelledby="path-title" data-path>
+  <div class="path__heading home-head">
+    <p class="path__index">02 / RECORRIDO</p>
+    <h2 id="path-title" class="display home-title">Cuatro pasos. Una decisión cada vez.</h2>
+    <p class="home-lede">El orden evita saltar a una herramienta antes de entender el problema.</p>
   </div>
+
+  <div class="path__visual" aria-hidden="true">
+    <svg viewBox="0 0 260 510">
+      <path class="path__rail" d="M130 44V465" />
+      {steps.map((step, index) => (
+        <g class="path__node" data-path-node={index}>
+          <circle cx="130" cy={60 + index * 130} r="22" />
+          <text x="130" y={66 + index * 130}>{index + 1}</text>
+          <text class="path__svg-name" x={index % 2 ? 105 : 155} y={66 + index * 130} text-anchor={index % 2 ? 'end' : 'start'}>{step.name}</text>
+        </g>
+      ))}
+      <path class="path__arrow" d="M122 455l8 10 8-10" />
+    </svg>
+  </div>
+
+  <ol class="path__list">
+    {steps.map((step, index) => (
+      <li class="path__item" data-path-step={index}>
+        <span class="path__number" aria-hidden="true">0{index + 1}</span>
+        <div>
+          <h3>{step.name}</h3>
+          <p>{step.summary}</p>
+          <a class="home-link" href={step.href}>{step.cta}</a>
+        </div>
+      </li>
+    ))}
+  </ol>
 </section>
 
+<script>
+  const roots = document.querySelectorAll<HTMLElement>('[data-path]')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  roots.forEach((root) => {
+    const nodes = Array.from(root.querySelectorAll<SVGGElement>('[data-path-node]'))
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-path-step]'))
+    const setActive = (index: number) => {
+      nodes.forEach((node, nodeIndex) => node.toggleAttribute('data-active', nodeIndex <= index))
+    }
+    setActive(nodes.length - 1)
+    if (reducedMotion || !('IntersectionObserver' in window)) return
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+      if (!visible.length) return
+      const active = steps.indexOf(visible[0].target as HTMLElement)
+      if (active >= 0) setActive(active)
+    }, { rootMargin: '-32% 0px -50% 0px', threshold: 0.01 })
+
+    steps.forEach((step) => observer.observe(step))
+    window.addEventListener('pagehide', () => observer.disconnect(), { once: true })
+  })
+</script>
+
 <style>
-  .path {
-    max-width: var(--container-wide);
-    margin: 0 auto;
-    padding: var(--spacing-section-y) var(--spacing-section-x);
-  }
-  .path__inner {
-    display: grid;
-    gap: clamp(2rem, 4vw, 3.5rem);
-  }
-  @media (min-width: 880px) {
-    .path__inner {
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-    }
-    .path__head {
-      position: sticky;
-      top: 6rem;
-    }
-  }
-  .path__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .path__item {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem clamp(1.25rem, 3vw, 2.25rem);
-    align-items: baseline;
-    padding: clamp(1.5rem, 3.5vw, 2.25rem) 0;
-    border-top: 1px solid var(--color-rule);
-  }
-  .path__num {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 1.5vw + 1.5rem, 2.75rem);
-    line-height: 0.9;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--color-teal-deep);
-    font-variant-numeric: tabular-nums;
-  }
-  .path__body {
-    display: grid;
-    gap: 0.5rem;
-    justify-items: start;
-  }
-  .path__name {
-    font-family: var(--font-display);
-    font-weight: 540;
-    font-size: var(--text-h3);
-    letter-spacing: -0.025em;
-    color: var(--color-ink);
-    margin: 0;
-  }
-  .path__desc {
-    font-size: var(--text-body);
-    line-height: 1.6;
-    color: var(--ink-soft);
-    margin: 0 0 0.25rem;
-    max-width: 52ch;
-  }
+  .path { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  @media (min-width: 68rem) { .path { grid-template-columns: .74fr .3fr .96fr; align-items: start; } .path__heading, .path__visual { position: sticky; top: 6rem; } }
+  .path__index { font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .08em; color: var(--ink-mute-strong); margin: 0 0 1rem; }
+  .path__visual { order: -1; border-block: 1px solid var(--color-rule); padding: .75rem 0; }
+  .path__visual svg { display: block; width: min(100%, 15rem); height: auto; margin: 0 auto; }
+  .path__rail { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
+  .path__node circle { fill: var(--color-paper); stroke: var(--color-rule-strong); stroke-width: 1.5; transition: fill 180ms ease, stroke 180ms ease; }
+  .path__node text { fill: var(--ink-mute-strong); font-family: var(--font-mono); font-size: 12px; text-anchor: middle; }
+  .path__node .path__svg-name { font-family: var(--font-display); font-size: 14px; text-anchor: start; }
+  .path__node:nth-of-type(odd) .path__svg-name { text-anchor: end; }
+  .path__node[data-active] circle { fill: var(--color-teal-deep); stroke: var(--color-teal-deep); }
+  .path__node[data-active] text { fill: var(--color-paper); }
+  .path__node[data-active] .path__svg-name { fill: var(--color-ink); }
+  .path__arrow { fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; }
+  .path__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-rule); }
+  .path__item { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); padding: clamp(1.5rem, 4vw, 2.5rem) 0; border-bottom: 1px solid var(--color-rule); }
+  .path__number { color: var(--color-teal-deep); font-family: var(--font-mono); font-size: .78rem; padding-top: .35rem; }
+  .path__item h3 { color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 540; letter-spacing: -.025em; margin: 0 0 .5rem; }
+  .path__item p { color: var(--ink-soft); font-size: var(--text-body); line-height: 1.55; margin: 0 0 .9rem; max-width: 31ch; }
+  @media (max-width: 67.99rem) { .path__visual { margin-top: .25rem; } }
+  @media (prefers-reduced-motion: reduce) { .path__node circle { transition: none; } }
 </style>

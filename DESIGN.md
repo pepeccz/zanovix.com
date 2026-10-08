@@ -24,6 +24,9 @@ colors:
   rule: "color-mix(in oklch, #1F2A26 12%, transparent)"
   rule-strong: "color-mix(in oklch, #1F2A26 26%, transparent)"
   rule-invert: "color-mix(in oklch, #F4F1EA 16%, transparent)"
+  status-green: "#2F7D57"
+  status-amber: "#8A6417"
+  status-red: "#A54242"
 typography:
   display:
     fontFamily: "'League Spartan Variable', 'League Spartan', system-ui, sans-serif"
@@ -150,6 +153,13 @@ no pasaria sobre este fondo:
 - **paper-on-dark-soft** (82%): secundario sobre forest.
 - **paper-on-dark-mute** (64%): metadatos / placeholders sobre forest.
 
+### Estados de orientacion
+- **green** `#2F7D57`: orientacion de revision basica.
+- **amber** `#8A6417`: orientacion que requiere revision previa.
+- **red** `#A54242`: orientacion que no debe tratarse sin una revision especifica.
+
+Estos colores no son acentos de marca ni texto de cuerpo. Solo aparecen con icono y texto que expliquen el estado.
+
 ### Divisores
 - **rule** (12% ink) y **rule-strong** (26% ink): hairlines sobre claro.
 - **rule-invert** (16% paper): hairlines sobre superficies oscuras (forest).
@@ -269,6 +279,7 @@ cuerpo o el mailto con subrayado teal. No inventar botones con sombra sobre pape
 - **Reveals** sobrios via la isla `Reveal` (IntersectionObserver puro, 0KB de lib):
   enhance de contenido ya visible, nunca gate de visibilidad.
 - **Curva** expo-out `cubic-bezier(0.16, 1, 0.3, 1)`, duraciones 180-600ms.
+- **Sticky visual de pasos:** se permite junto a pasos HTML que cambian mientras el scroll sigue siendo nativo. No fija el documento, no usa pins de 200vh y en movil se muestra antes de la lista sin `sticky`. La mejora via IntersectionObserver siempre deja el estado final completo con reduced motion o sin JavaScript.
 - **Prohibido** (derogado de la v1): scroll secuestrado, pins de 200vh, reveals
   palabra a palabra, mascaras de scroll-jacking, contadores con numeros no atribuibles.
 - **reduced-motion** elimina la capa de motion: estado final directo, sin alternativa
