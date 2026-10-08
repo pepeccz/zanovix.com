@@ -9,7 +9,6 @@ const pains = [
 ---
 <section class="pains" aria-labelledby="pains-title">
   <div class="pains__intro home-head" data-reveal>
-    <p class="pains__index">01 / PUNTO DE PARTIDA</p>
     <h2 id="pains-title" class="display home-title">¿Te suena?</h2>
     <p class="home-lede">No hace falta tener la respuesta antes de empezar.</p>
   </div>
@@ -31,7 +30,6 @@ const pains = [
 <style>
   .pains { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 6vw, 5rem); }
   @media (min-width: 60rem) { .pains { grid-template-columns: .72fr 1.28fr; align-items: start; } .pains__intro { position: sticky; top: 6rem; } }
-  .pains__index { font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .08em; color: var(--ink-mute-strong); margin: 0 0 1rem; }
   .pains__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
   .pains__item { min-height: 7.5rem; display: grid; grid-template-columns: 2.5rem 2.25rem minmax(0, 1fr); gap: 1rem; align-items: center; border-bottom: 1px solid var(--color-rule); padding: 1.25rem 0; }
   .pains__icon { width: 2rem; height: 2rem; fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

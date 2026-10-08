@@ -12,7 +12,6 @@ const steps = [
 ---
 <section class="path" aria-labelledby="path-title" data-path>
   <div class="path__heading home-head">
-    <p class="path__index">02 / RECORRIDO</p>
     <h2 id="path-title" class="display home-title">Cuatro pasos. Una decisión cada vez.</h2>
     <p class="home-lede">El orden evita saltar a una herramienta antes de entender el problema.</p>
   </div>
@@ -75,7 +74,6 @@ const steps = [
 <style>
   .path { max-width: var(--container-wide); margin: 0 auto; padding: var(--spacing-section-y) var(--spacing-section-x); display: grid; gap: clamp(2rem, 5vw, 4rem); }
   @media (min-width: 68rem) { .path { grid-template-columns: .74fr .3fr .96fr; align-items: start; } .path__heading, .path__visual { position: sticky; top: 6rem; } }
-  .path__index { font-family: var(--font-brand); font-size: var(--text-eyebrow); letter-spacing: .08em; color: var(--ink-mute-strong); margin: 0 0 1rem; }
   .path__visual { order: -1; border-block: 1px solid var(--color-rule); padding: .75rem 0; }
   .path__visual svg { display: block; width: min(100%, 15rem); height: auto; margin: 0 auto; }
   .path__rail { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }

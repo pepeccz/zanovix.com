@@ -84,18 +84,18 @@
   .hero__context { color: var(--ink-mute-strong); font-size: var(--text-body); margin: 0 0 1rem; }
   .hero__title { color: var(--color-ink); font-size: var(--text-display); margin: 0 0 1.4rem; max-width: 16ch; }
   .hero__lede { color: var(--ink-soft); font-size: var(--text-lede); line-height: 1.5; max-width: 38ch; margin: 0 0 2rem; }
-  .hero__artifact { background: linear-gradient(145deg, color-mix(in oklab, var(--color-surface) 82%, transparent), transparent); border-block: 1px solid var(--color-rule); padding: clamp(1rem, 3vw, 2rem) 0; }
+  .hero__artifact { background: var(--color-surface); border-block: 1px solid var(--color-rule); padding: clamp(1rem, 3vw, 2rem) 0; }
   .hero__artifact svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .hero__artifact :global(.hero__label) { fill: var(--ink-mute-strong); font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
-  .hero__artifact :global(.hero__caption) { fill: var(--ink-soft); font-family: var(--font-sans); font-size: 13px; text-anchor: middle; }
+  .hero__artifact :global(.hero__label) { fill: #1F2A26; font-family: var(--font-brand); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
+  .hero__artifact :global(.hero__caption) { fill: #1F2A26; font-family: var(--font-sans); font-size: 13px; text-anchor: middle; }
   .hero__artifact :global(.hero__guide) { fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; }
   .hero__artifact :global(.hero__in rect), .hero__artifact :global(.hero__out rect) { fill: var(--color-paper); stroke: var(--color-rule-strong); }
   .hero__artifact :global(.hero__in path), .hero__artifact :global(.hero__out path) { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 1.5; }
-  .hero__artifact :global(.hero__in text), .hero__artifact :global(.hero__out text) { fill: var(--color-ink); font-family: var(--font-display); font-size: 13px; font-weight: 540; text-anchor: middle; }
+  .hero__artifact :global(.hero__in text), .hero__artifact :global(.hero__out text) { fill: #1F2A26; font-family: var(--font-display); font-size: 13px; font-weight: 540; text-anchor: middle; }
   .hero__artifact :global(.hero__criterion circle) { fill: none; stroke: var(--color-teal-deep); stroke-width: 1.5; }
   .hero__artifact :global(.hero__criterion circle:last-of-type) { fill: var(--color-teal-deep); }
   .hero__artifact :global(.hero__criterion path) { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
-  .hero__artifact :global(.hero__criterion text) { fill: var(--color-ink); font-family: var(--font-display); font-size: 15px; font-weight: 540; text-anchor: middle; }
+  .hero__artifact :global(.hero__criterion text) { fill: #1F2A26; font-family: var(--font-display); font-size: 15px; font-weight: 540; text-anchor: middle; }
   .hero__artifact :global(.hero__thread) { fill: none; stroke: var(--color-rule-strong); stroke-width: 1; }
   .hero__artifact :global(.hero__thread-dot) { fill: var(--color-teal-deep); }
   @media (max-width: 34rem) { .hero__artifact { margin-inline: -0.5rem; } .hero__artifact :global(.hero__caption) { font-size: 11px; } }

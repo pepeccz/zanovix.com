@@ -189,6 +189,8 @@ Scope:
 - DOM and keyboard: one H1, seven FAQ items, FAQPage JSON-LD, skip target, nav links, `aria-pressed` selector state, `role=status`, and FAQ disclosure all verified. Reduced-motion capture and no-JavaScript source readback preserve complete content.
 - Source guardrails: no new runtime dependency, no scroll hijacking, no 200vh pin, and no forbidden positioning claims in the authorized implementation.
 - Independent verification found an accented `/diagnóstico` href in the Entender CTA. Corrected it to the existing `/diagnostico` route; an exact scan of the current home found no other accented internal paths.
+- Fresh clean-server rendered detector found primary findings at 1440x900 and 390x844: editorial section labels and low-contrast informative hero SVG text. The correction removes the labels, replaces the hero artifact gradient with a solid surface, and uses a solid ink foreground for informative SVG text.
+- Final clean-server rendered detector: PASS at 1440x900 and 390x844, both `[]` and exit 0. The source detector also returns `[]`; screenshots `/tmp/t15-correction-1440.png` and `/tmp/t15-correction-390.png` confirm spacing remains clear after removing the labels.
 
 **Commit evidence**
 
