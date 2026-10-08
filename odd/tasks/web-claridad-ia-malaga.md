@@ -188,6 +188,7 @@ Scope:
 - Chromium: 1440x900 and 390x844 rendered cleanly; full-page captures at `/tmp/t15-home-1440.png` and `/tmp/t15-home-390.png` show no clipping or horizontal overflow. Desktop keeps the path diagram sticky; mobile places it above the list without sticky positioning.
 - DOM and keyboard: one H1, seven FAQ items, FAQPage JSON-LD, skip target, nav links, `aria-pressed` selector state, `role=status`, and FAQ disclosure all verified. Reduced-motion capture and no-JavaScript source readback preserve complete content.
 - Source guardrails: no new runtime dependency, no scroll hijacking, no 200vh pin, and no forbidden positioning claims in the authorized implementation.
+- Independent verification found an accented `/diagnóstico` href in the Entender CTA. Corrected it to the existing `/diagnostico` route; an exact scan of the current home found no other accented internal paths.
 
 **Commit evidence**
 
