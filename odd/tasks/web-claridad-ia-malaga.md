@@ -276,7 +276,7 @@ Scope:
 
 ### T2. Encode the hybrid visual canon
 
-**Status: in progress (2026-10-11).**
+**Status: complete (2026-10-11).**
 
 **Route:** delegated. Triggers: the change reconciles the visual contract across two non-trivial files and requires implementation verification. A read-only exploration found that the current site has no three same-intent card usages, so extracting `Card` or `Grid` components now would be premature.
 
@@ -292,15 +292,40 @@ Scope:
 
 **Acceptance checklist:**
 
-- [ ] Radius tokens express semantic intent without changing current rendering.
-- [ ] Elevation is available only through the documented card pattern.
-- [ ] The absolute shadow ban is reconciled without allowing decorative shadow elsewhere.
-- [ ] `DESIGN.md` states when cards are and are not appropriate.
-- [ ] No `Card` or `Grid` abstraction is created prematurely.
-- [ ] `npm run build`, `git diff --check` and the focused Impeccable detector pass.
-- [ ] The task closes with implementation and verification evidence plus a work-unit commit.
+- [x] Radius tokens express semantic intent without changing current rendering.
+- [x] Elevation is available only through the documented card pattern.
+- [x] The absolute shadow ban is reconciled without allowing decorative shadow elsewhere.
+- [x] `DESIGN.md` states when cards are and are not appropriate.
+- [x] No `Card` or `Grid` abstraction is created prematurely.
+- [x] `npm run build`, `git diff --check` and the focused Impeccable detector pass.
+- [x] The task closes with implementation and verification evidence plus a work-unit commit.
 
 **Test-first exception:** this task changes design tokens and documentation but intentionally does not change rendered behavior. There is no meaningful deterministic RED test; structural checks, build and focused design-system inspection are the proportionate proof.
+
+**Outcome:** `global.css` now declares semantic radii for focus, controls, panels,
+cards and pills, plus a soft card-only elevation token. `DESIGN.md` replaces the
+absolute flatness rule with a hybrid contract: narrative collections stay flat and
+use hairlines, while choosable trainings, store services and cases may use the bounded
+card treatment. Reusable `Card` and `Grid` components remain deferred until three
+same-intent usages exist. No current selector was migrated and no proof content was
+added.
+
+**Verification:**
+
+- `npm run build`: passed, ending in `[build] Complete!`. Node emitted the existing
+  `DEP0205` warning for `module.register()`.
+- `git diff --check -- DESIGN.md src/styles/global.css odd/tasks/web-claridad-ia-malaga.md`:
+  passed with no output.
+- `rg -n "box-shadow|shadow" src DESIGN.md`: passed as an inventory. Its only source
+  match is the new `--shadow-card` definition and its comment; the remaining matches
+  document the bounded rule in `DESIGN.md`.
+- `.agents/skills/impeccable/scripts/impeccable detect --json DESIGN.md src/styles/global.css`:
+  passed with `[]`.
+- Structural readback found the six new token definitions and no `var()` consumer in
+  `global.css`, components or pages. Existing hard-coded radius selectors remain
+  unchanged, proving no rendered surface was migrated.
+
+**Work-unit commit:** pending commit creation after this evidence update.
 
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 

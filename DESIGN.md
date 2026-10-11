@@ -61,6 +61,14 @@ spacing:
   section-y: "clamp(3rem, 4vw + 2rem, 7.5rem)"
   section-x: "clamp(1.25rem, 1.5vw + 1rem, 3rem)"
   stack: "clamp(1rem, 1vw + 0.75rem, 2rem)"
+radii:
+  focus: "6px"
+  control: "10px"
+  panel: "12px"
+  card: "16px"
+  pill: "999px"
+elevation:
+  card: "0 12px 32px -20px color-mix(in oklab, #1F2A26 32%, transparent)"
 components:
   emphasis-underline:
     backgroundColor: "{colors.teal-faint}"
@@ -79,17 +87,15 @@ components:
 > PRODUCT.md, docs/estrategia/01-estrategia-mensaje.md, y la decision de direccion
 > en engram (topic web/rediseno-direccion). Implementacion viva: src/styles/global.css.
 >
-> **Estado (2026-10-07):** la estrategia de mensaje se reescribio a la v3
+> **Estado (2026-10-11):** la estrategia de mensaje se reescribio a la v3
 > (posicionamiento Claridad: claridad en IA para las empresas de Malaga, con
 > "Constructor" como principio de entrega, camino de cuatro pasos Aprender, Entender,
 > Construir y Acompanar, formaciones gratuitas y Zanovix como marca paraguas). Este
-> documento se ha alineado SOLO en su capa narrativa (descripcion, estado, Do's and
-> Don'ts). **La capa visual sigue siendo la v2 y tiene una decision abierta:** la
-> referencia aspiracional del rework usa rejilla de tarjetas con sombra suave y radios
-> generosos, mientras este sistema declara plano absoluto, sin box-shadow, y el
-> listado con hairline como patron preferido frente al card-grid (§5, §7). Cambiar eso
-> es un cambio de canon deliberado, no una excepcion puntual: se decide y se documenta
-> antes de tocar `global.css`.
+> documento adopta un canon visual hibrido: las colecciones narrativas siguen planas y
+> separadas con hairlines, mientras los elementos elegibles pueden usar tarjetas con
+> radio y elevacion acotados. La distincion depende de la intencion, no de que una
+> rejilla resulte conveniente. Los tokens quedan disponibles para trabajo futuro sin
+> migrar ninguna superficie actual.
 
 ## 1. Overview
 
@@ -115,7 +121,8 @@ sin reveals palabra a palabra. `prefers-reduced-motion` salta siempre al estado 
 - Tres roles tipograficos: League Spartan (display de marca: titulares + nav + etiquetas, la tipo del logo) + Hanken Grotesk (cuerpo) + JetBrains Mono (tecnico puntual).
 - Paleta OKLCH tintada al verde de marca (~hue 165), no crema. Un acento (teal) con intencion.
 - WCAG 2.2 AA como requisito medido, no aspiracion.
-- Plano absoluto: sin box-shadow. Hairlines de 1px como unico separador superficial.
+- Plano narrativo: hairlines de 1px como separador superficial. Solo las tarjetas de
+  elementos elegibles admiten la elevacion acotada del sistema.
 - Escala fluid (clamp), display ≤4rem: la herramienta no grita.
 - Motion como capa opcional que dirige la atencion, nunca requisito de comprension.
 
@@ -230,16 +237,26 @@ eyebrow decorativo encima de cada seccion. Mono como disfraz de "tecnico" es un 
 
 ## 4. Elevation
 
-Plano por decision. Sin box-shadows estructurales. La profundidad se comunica con
-jerarquia tipografica, contraste de color entre superficie y contenido (paper /
-surface / forest), y separacion espacial fluid.
+El sistema es hibrido por intencion. Las superficies narrativas y las colecciones que
+explican un recorrido permanecen planas: jerarquia tipografica, contraste de color,
+separacion espacial fluid y hairlines de 1px. Una tarjeta representa un elemento que
+la persona puede elegir, comparar o abrir, como una formacion, un servicio de tienda o
+un caso.
 
-Las hairlines (`rule`, `rule-strong`, `rule-invert`) son el unico separador
-superficial: 1px a baja opacidad, nunca bordes gruesos ni sombras.
+Solo esas tarjetas pueden consumir `--shadow-card`, una sombra suave con desplazamiento
+y blur, junto con `--radius-card`. El token no se expone mediante una utilidad de sombra
+generica y no se aplica a paneles, CTA, bloques narrativos ni contenedores de seccion.
+No combinar la sombra con un borde ornamental: la tarjeta declara profundidad una sola
+vez. `--radius-focus`, `--radius-control`, `--radius-panel`, `--radius-card` y
+`--radius-pill` expresan intencion semantica; no son una escala decorativa intercambiable.
 
 ### Reglas nombradas
-**La Regla del Plano Absoluto.** Ningun elemento usa box-shadow como elevacion. Si
-algo destaca, lo hace por jerarquia o contraste, no por sombra.
+**La Regla del Plano Narrativo.** Los bloques que explican, orientan o cuentan una
+historia no usan box-shadow. Si destacan, lo hacen por jerarquia o contraste.
+
+**La Regla de la Tarjeta Elegible.** Solo los elementos elegibles pueden usar
+`--shadow-card` y `--radius-card`. Una tarjeta no convierte una coleccion narrativa en
+una rejilla ni autoriza sombras decorativas en otros componentes.
 
 **La Regla de la Hairline.** Divisores siempre de 1px. Mayor grosor decorativo
 prohibido. (Excepcion deliberada: el subrayado teal del mailto, 2px, como acento.)
@@ -255,9 +272,15 @@ de seccion. Padding horizontal `--spacing-section-x`.
 Padding vertical por escala (`sm`/`md`/`lg`) mapeado a `--spacing-section-y`.
 
 ### Listado con hairline (patron de seccion preferido)
-En vez de card-grid identico, las colecciones (servicios, principios) se listan con
-separadores hairline de 1px y composicion en dos columnas asimetricas. Evita el slop
-de "tarjetas iguales con icono + titulo + texto repetidas".
+Las colecciones narrativas, como principios, pasos o explicaciones de servicios, se
+listan con separadores hairline de 1px y composicion asimetrica. Evita el slop de
+"tarjetas iguales con icono + titulo + texto repetidas".
+
+### Tarjeta de elemento elegible
+Reservada para formaciones, servicios de tienda y casos cuando cada item sea una
+opcion que la persona pueda elegir, comparar o abrir. Puede consumir `--radius-card`
+y `--shadow-card`; el contenido narrativo alrededor permanece plano. No crear
+componentes `Card` o `Grid` hasta que existan al menos tres usos con la misma intencion.
 
 ### Eyebrow / etiqueta mono
 JetBrains Mono, uppercase, `--text-eyebrow`. Solo donde es etiqueta FUNCIONAL real (p.
@@ -300,7 +323,8 @@ cuerpo o el mailto con subrayado teal. No inventar botones con sombra sobre pape
 - **Do** llevar los titulares, el nav y las etiquetas en League Spartan (la tipo del logo); el cuerpo en Hanken Grotesk; el mono solo para dato tecnico real.
 - **Do** medir contraste: teal NO en texto de cuerpo; tintas ink-* en 85-88% sobre el nuevo paper.
 - **Do** reservar forest/forest-deep para superficies de contraste deliberado.
-- **Do** preferir listados con hairline a card-grids repetidos.
+- **Do** mantener planas las colecciones narrativas y usar hairlines para separar sus items.
+- **Do** reservar `--shadow-card` y `--radius-card` para formaciones, servicios de tienda y casos elegibles.
 - **Do** mantener el motion calmado (Lenis + Reveal) y reduced-motion siempre.
 - **Do** preservar la distincion logo SVG real (identidad) vs cualquier mark de animacion.
 - **Do** demostrar la autoridad con prueba visible: formaciones impartidas (fecha, lugar, tema), el caso SmartCatering con capturas de IA fechadas (2026-07-16) y contenido publicado.
@@ -311,7 +335,8 @@ cuerpo o el mailto con subrayado teal. No inventar botones con sombra sobre pape
 - **Don't** usar scroll secuestrado, pins de 200vh, reveals palabra a palabra ni mascaras de scroll-jacking.
 - **Don't** usar numeros no atribuibles (caso 80.000€, +31,8% impresiones) ni cifras sin ventana temporal declarada. Honestidad de marca.
 - **Don't** fabricar prueba social: contadores de clientes sin fuente, avatares o testimonios de banco de imagenes, estrellas sin origen, ni capturas de paneles o productos que Zanovix no vende. Ese hueco lo ocupa el caso real (capturas fechadas y, cuando exista el export, datos de Search Console).
-- **Don't** usar box-shadow como elevacion ni `border-width` >1px decorativo (salvo el subrayado teal de acento).
+- **Don't** usar box-shadow fuera del patron de tarjeta elegible ni `border-width` >1px decorativo (salvo el subrayado teal de acento).
+- **Don't** crear componentes `Card` o `Grid` antes de tener tres usos con la misma intencion.
 - **Don't** anadir una cuarta familia tipografica, usar League Spartan en el cuerpo, ni usar mono como disfraz "tecnico".
 - **Don't** usar `night` en produccion hasta que el dark mode este disenado.
 - **Don't** reintroducir la flor flotante ni los capitulos editoriales.

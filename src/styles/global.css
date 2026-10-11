@@ -77,6 +77,18 @@
   --home-section-gap:  clamp(2.75rem, 3vw + 1.5rem, 5rem);
   --nav-clearance:     5rem;
 
+  /* ── Forma y profundidad semanticas ────────────────────────────
+   * Estos tokens establecen el canon hibrido sin migrar los selectores
+   * actuales. La elevacion nombra la tarjeta de forma intencional para
+   * que no se convierta en una sombra decorativa generica.
+   */
+  --radius-focus:      6px;
+  --radius-control:    10px;
+  --radius-panel:      12px;
+  --radius-card:       16px;
+  --radius-pill:       999px;
+  --shadow-card:       0 12px 32px -20px color-mix(in oklab, #1F2A26 32%, transparent);
+
   /* ── Containers ─────────────────────────────────────────────── */
   --container-narrow:  720px;
   --container-wide:    1180px;
