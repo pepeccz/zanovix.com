@@ -327,6 +327,10 @@ added.
 
 **Work-unit commit:** `b1a2319` `feat(diseno): codifica el canon hibrido de tarjetas`.
 
+**Risk assessment:** `medium` for `8788974..943603f`, `review_due=false`, reason
+`under_budget`. Receipt-driven review remains disabled, so the writer verification and
+the parent `git diff --check` spot check are the verification of record.
+
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 
 ### Then (unordered backlog)
