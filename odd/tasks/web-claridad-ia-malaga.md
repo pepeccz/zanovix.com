@@ -274,9 +274,38 @@ Scope:
 
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 
+### T2. Encode the hybrid visual canon
+
+**Status: in progress (2026-10-11).**
+
+**Route:** delegated. Triggers: the change reconciles the visual contract across two non-trivial files and requires implementation verification. A read-only exploration found that the current site has no three same-intent card usages, so extracting `Card` or `Grid` components now would be premature.
+
+**Problem:** `DESIGN.md` records the approved hybrid direction but still contains an absolute shadow ban. The design tokens do not distinguish controls, panels, cards and pills. Future choosable items need a bounded card treatment without turning narrative sections into generic card grids.
+
+**Authorized scope:**
+
+- Add semantic radius tokens for focus, controls, panels, cards and pills in `src/styles/global.css`.
+- Add a card-only elevation token and rule. Do not introduce a generic shadow utility or migrate current surfaces.
+- Update `DESIGN.md` so narrative collections remain flat with hairlines, while cards are reserved for choosable items such as trainings, store services and cases.
+- Defer reusable `Card` and `Grid` components until at least three same-intent usages exist.
+- Do not add stars, ratings or testimonial-like proof. The owner confirmed on 2026-10-11 that Zanovix does not yet have verified reviews, and the honesty rule forbids fabricated social proof.
+
+**Acceptance checklist:**
+
+- [ ] Radius tokens express semantic intent without changing current rendering.
+- [ ] Elevation is available only through the documented card pattern.
+- [ ] The absolute shadow ban is reconciled without allowing decorative shadow elsewhere.
+- [ ] `DESIGN.md` states when cards are and are not appropriate.
+- [ ] No `Card` or `Grid` abstraction is created prematurely.
+- [ ] `npm run build`, `git diff --check` and the focused Impeccable detector pass.
+- [ ] The task closes with implementation and verification evidence plus a work-unit commit.
+
+**Test-first exception:** this task changes design tokens and documentation but intentionally does not change rendered behavior. There is no meaningful deterministic RED test; structural checks, build and focused design-system inspection are the proportionate proof.
+
+**Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
+
 ### Then (unordered backlog)
 
-- **T2** Encode the hybrid canon: radius scale tokens, a shadow rule limited to cards, Card and Grid primitives in `DESIGN.md` and `global.css`. Needed before the first card (trainings, store or cases list).
 - **T4** `/formaciones` (Aprender): content collection, listing, sign-up through `/api/lead`. Blocked on owner input: topics, approximate dates, format (in person in Málaga, online, both). Add it to the nav when it exists.
 - **T5** SmartCatering case as the first entry in `src/content/casos/` (rendered by `src/pages/casos/[...slug].astro`). Evidence: dated AI-answer captures from 2026-07-16 (ChatGPT recommends Smart Catering for corporate events in Málaga; Perplexity reads the brand correctly). The original screenshot files may be gone; recapture if needed. **Blocked on the Google Search Console export** from the owner (Performance, 16 months, queries and pages, plus the site launch date for before/after). Never use the "+31,8% impresiones" or "80.000€/año" figures (not attributable to Zanovix).
 - **T7** Store: decide whether to rescue `archive/tienda-n8n` (Stripe checkout, catalog, N8N audit) or rebuild. Only services with a visible price go in the store.
