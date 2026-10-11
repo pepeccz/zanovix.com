@@ -325,7 +325,7 @@ added.
   `global.css`, components or pages. Existing hard-coded radius selectors remain
   unchanged, proving no rendered surface was migrated.
 
-**Work-unit commit:** pending commit creation after this evidence update.
+**Work-unit commit:** `b1a2319` `feat(diseno): codifica el canon hibrido de tarjetas`.
 
 **Recovery mirror:** pending until the runtime restores an authoritative Engram session identity.
 
