@@ -56,6 +56,12 @@ const DEFAULT_SMTP_HOST = 'smtp.gmail.com'
 
 /** Puerto SMTP por defecto: 465 (SSL implicito). */
 const DEFAULT_SMTP_PORT = 465
+/** Puerto de respaldo con STARTTLS si el configurado no conecta. */
+const STARTTLS_PORT = 587
+/** Tiempo maximo para conectar y recibir el saludo del servidor SMTP. */
+const SMTP_CONNECTION_TIMEOUT_MS = 8_000
+/** Tiempo maximo de inactividad del socket durante el envio. */
+const SMTP_SOCKET_TIMEOUT_MS = 15_000
 
 /** Datos minimos de un lead listos para componer el email. */
 export interface LeadPayload {
@@ -153,32 +159,53 @@ export async function sendLead(lead: LeadPayload): Promise<SendResult> {
     return { delivered: false, reason: 'not-configured', fallbackEmail: to }
   }
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      // 465 => SSL implicito (secure). 587/otros => STARTTLS.
-      secure: port === 465,
-      auth: { user, pass },
-    })
+  // Puertos a probar, en orden. Si el configurado no conecta (algunos
+  // proveedores de hosting bloquean la salida por 465), se reintenta por 587
+  // con STARTTLS, el otro puerto oficial de Gmail.
+  const ports = port === STARTTLS_PORT ? [port] : [port, STARTTLS_PORT]
 
-    await transporter.sendMail({
-      from,
-      to,
-      replyTo: lead.email,
-      subject: buildSubject(),
-      text: buildText(lead),
-      html: buildHtml(lead),
-    })
+  // Nodemailer agrupa fallos de autenticacion/respuesta del servidor bajo
+  // codigos como EAUTH/EENVELOPE/EMESSAGE; los de socket/DNS bajo
+  // ECONNECTION/ETIMEDOUT/EDNS. Solo los de red justifican probar otro puerto.
+  const networkCodes = ['ECONNECTION', 'ETIMEDOUT', 'ESOCKET', 'EDNS', 'ECONNREFUSED']
+  let reason: SendResult['reason'] = 'network-error'
 
-    return { delivered: true, fallbackEmail: to }
-  } catch (err) {
-    // Nodemailer agrupa fallos de autenticacion/respuesta del servidor bajo
-    // codigos como EAUTH/EENVELOPE/EMESSAGE; los de socket/DNS bajo
-    // ECONNECTION/ETIMEDOUT/EDNS. Distinguimos solo para el motivo honesto.
-    const code = (err as { code?: string } | undefined)?.code ?? ''
-    const networkCodes = ['ECONNECTION', 'ETIMEDOUT', 'ESOCKET', 'EDNS', 'ECONNREFUSED']
-    const reason = networkCodes.includes(code) ? 'network-error' : 'provider-error'
-    return { delivered: false, reason, fallbackEmail: to }
+  for (const candidatePort of ports) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host,
+        port: candidatePort,
+        // 465 => SSL implicito (secure). 587/otros => STARTTLS obligatorio.
+        secure: candidatePort === 465,
+        requireTLS: candidatePort !== 465,
+        auth: { user, pass },
+        // Limites cortos: sin ellos un puerto bloqueado deja la peticion
+        // colgada ~2 minutos y el formulario se queda en "Enviando...".
+        connectionTimeout: SMTP_CONNECTION_TIMEOUT_MS,
+        greetingTimeout: SMTP_CONNECTION_TIMEOUT_MS,
+        socketTimeout: SMTP_SOCKET_TIMEOUT_MS,
+      })
+
+      await transporter.sendMail({
+        from,
+        to,
+        replyTo: lead.email,
+        subject: buildSubject(),
+        text: buildText(lead),
+        html: buildHtml(lead),
+      })
+
+      return { delivered: true, fallbackEmail: to }
+    } catch (err) {
+      const code = (err as { code?: string } | undefined)?.code ?? ''
+      // Solo el codigo y el puerto: nunca datos del lead en los logs.
+      console.error(`[lead] envio SMTP fallido por ${host}:${candidatePort} (${code || 'sin codigo'})`)
+      if (!networkCodes.includes(code)) {
+        return { delivered: false, reason: 'provider-error', fallbackEmail: to }
+      }
+      reason = 'network-error'
+    }
   }
+
+  return { delivered: false, reason, fallbackEmail: to }
 }
