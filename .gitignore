@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # impeccable critique snapshots (local tooling)
 .impeccable/
+
+# CodeGraph local index
+.codegraph/

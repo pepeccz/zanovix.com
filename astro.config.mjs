@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config'
+import { defineConfig, passthroughImageService } from 'astro/config'
 import node from '@astrojs/node'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
@@ -13,6 +13,10 @@ export default defineConfig({
   site: 'https://zanovix.com',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  // Sin procesado de imagenes de Astro: la web no usa astro:assets (las
+  // imagenes se optimizan a mano a AVIF/WebP en public/). Asi el build no
+  // necesita sharp, que es una dependencia nativa.
+  image: { service: passthroughImageService() },
   // sitemap: genera sitemap-index.xml para las rutas prerenderizadas.
   integrations: [react(), sitemap()],
   // La antigua "Auditoría AI Readiness" se promueve a /diagnostico (la puerta
